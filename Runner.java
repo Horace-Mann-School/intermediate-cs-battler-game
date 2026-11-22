@@ -1,6 +1,7 @@
 
 public class Runner {
      public static void main(String[] args) {
+        //creating character and enemy
         Character metagross = new Character(
 "Metagross",
             100,
@@ -20,7 +21,7 @@ public class Runner {
             true,
             10
         );
-
+        //calling battle method
         Battle fight = new Battle();
         fight.battlePokemon(articuno, metagross);
         

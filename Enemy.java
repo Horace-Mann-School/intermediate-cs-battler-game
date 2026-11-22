@@ -1,4 +1,5 @@
 public class Enemy {
+    //field or instance variables
     private String ename;
     private int ehealth;
     private boolean eisAlive;
@@ -11,6 +12,7 @@ public class Enemy {
  // Constructor
     public Enemy(String name, int health,
             double height, int level, String type, int attack, boolean isLegendary, int speed) {
+        //assigning values to enemy
         this.ename = name;
         this.ehealth = health;
         this.eheight = height;
@@ -50,7 +52,7 @@ public class Enemy {
     public int getSpeed(){
         return espeed;
     }
-
+    //validating that it's good input
     private void validateNonNegative(int num){
         if(num<0) {
             throw new IllegalArgumentException("number cannot be negative : " + num);
@@ -62,7 +64,7 @@ public class Enemy {
             throw new IllegalArgumentException("string cannot be null : " + x);
         }
     }
-
+///setters
     public void setAttack(int attack) {
         validateNonNegative(attack);
         this.eattack = attack;
@@ -133,9 +135,12 @@ public String toString() {
             + "|🔪ATTACK:    " + eattack + "\t\t\t|\n"
             + "+---------------------------------------+\n";
     }
+    //attack method
  public void attackCharacter(Character y){
         int charhealth = y.getHealth(); 
-        charhealth -= getAttack()-4+(int)(Math.random()*8);
+        //using random method from the Math class, multiplying by 8 to get 0-8 and turning it to an int to get 0-7
+        charhealth -= getAttack()-4+(int)(Math.random()*9);
+        //if health goes to low, set to 0
         if(charhealth < 0){
             charhealth = 0;
         }

@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 public class Battle {
+    //creating new scanner as instance var
     private Scanner kb;
 
     public Battle(){
@@ -8,6 +9,7 @@ public class Battle {
     }
 
     public void scannerTest() {
+        //method scanerTest() asks user to input
         System.out.print("Proceed battle? ");
         String option = kb.nextLine();
         System.out.print("Answer entered was: " + option);
@@ -15,13 +17,18 @@ public class Battle {
 
 
     public void battlePokemon(Enemy enemy, Character character){
+        //battlePokemon method, input enemy and character
     int cspeed = character.getSpeed();
     int espeed = enemy.getSpeed();
+    //string array of health bars
     String[] ecbar = {"🟩🟩🟩🟩🟩", "🟩🟩🟩🟩", "🟨🟨🟨", "🟥🟥", "🟥"};
+    //prints out dashboard
     System.out.println("|Go, " + character.getName() + "! \t\t\t\t|Go, " + enemy.getName() + "!");
+    //loop ends when health goes below 0
     System.out.println("|\t\t\t\t\t\t|\n|💎Character Health: " + character.getHealth() + "\t\t\t|👻Enemy Health: " + enemy.getHealth() + "\n🟩🟩🟩🟩🟩\t\t\t\t\t🟩🟩🟩🟩🟩");
     while(character.getHealth() >= 0 && enemy.getHealth() >=0){
-    if(cspeed > espeed){
+    //speeds to see who attacks first
+        if(cspeed > espeed){
         character.attackEnemy(enemy);
         enemy.attackCharacter(character);
         }else if(espeed > cspeed){
@@ -38,6 +45,7 @@ public class Battle {
         }
         int i = 0;
         int j = 0;
+        //update array index according to health
     if(character.getHealth() >= 80){
         i = 0;
     } else if(character.getHealth() >= 60){
@@ -61,6 +69,7 @@ public class Battle {
     } else if(enemy.getHealth() >= 0){
         j = 4;
     }
+    //prints out dashboard
         if(ecbar[i]=="🟩🟩🟩🟩🟩" || ecbar[i] == "🟩🟩🟩🟩"){
         System.out.println("\n|💎Character Health: " + character.getHealth() + "\t\t\t\t|👻Enemy Health: " + enemy.getHealth() + "\n" + ecbar[i] +"\t\t\t\t\t" + ecbar[j]);
         System.out.println("STATUS: " + (character.getisAlive() ? "✅ALIVE\t\t\t\t\t|" : "💀DEFEATED\t\t\t|") + "STATUS: " + (enemy.getisAlive() ? "✅ALIVE\t\t\t\t\t" : "💀DEFEATED\t\t\t"));
@@ -68,7 +77,9 @@ public class Battle {
         System.out.println("\n|💎Character Health: " + character.getHealth() + "\t\t\t\t|👻Enemy Health: " + enemy.getHealth() + "\n" + ecbar[i] +"\t\t\t\t\t\t" + ecbar[j]);
         System.out.println("STATUS: " + (character.getisAlive() ? "✅ALIVE\t\t\t\t\t|" : "💀DEFEATED\t\t\t\t|") + "STATUS: " + (enemy.getisAlive() ? "✅ALIVE\t\t\t\t\t" : "💀DEFEATED\t\t\t"));
         }
+        //calls scanner and asks for input here
         scannerTest();
+        //declares who won after loop ends
         if(character.getHealth() <= 0){
             System.out.println("\nYOU LOSE!! 👿 \n🌟🌟🌟🌟🌟🌟🌟🌟THE WINNER IS: " + enemy.getName()+ "!🌟🌟🌟🌟🌟🌟🌟🌟");
                 return;

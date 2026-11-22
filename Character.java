@@ -1,6 +1,6 @@
 
 public class Character {
-   
+   //instance variables
     private String name;
     private int health;
     private boolean isAlive;
@@ -48,7 +48,7 @@ public class Character {
     public int getSpeed(){
         return speed;
     }
-
+    //validaiting that it's good input
     private void validateNonNegative(int num){
         if(num<0) {
             throw new IllegalArgumentException("number cannot be negative : " + num);
@@ -60,7 +60,7 @@ public class Character {
             throw new IllegalArgumentException("string cannot be null : " + x);
         }
     }
-
+//setters
     public void setAttack(int attack) {
         validateNonNegative(attack);
         this.attack = attack;
@@ -125,9 +125,10 @@ public String toString() {
             + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
             + "+---------------------------------------+\n";
     }
-
+//attack method
      public void attackEnemy(Enemy x){
         int enemhealth = x.getHealth();
+        //using random method from the Math class, multiplying by 8 to get 0-8 and turning it to an int to get 0-7
         enemhealth -= getAttack()-4+(int)(Math.random()*8);
         if(enemhealth < 0){
             enemhealth = 0;
