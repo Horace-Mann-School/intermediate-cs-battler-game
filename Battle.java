@@ -21,10 +21,13 @@ public class Battle {
         this.player = c;
         this.enemy = e;
 
-        System.out.println("Battle start: " + player.getName() + " vs. " + enemy.getName());
+        System.out.println("Battle start!: " + player.getName() + " vs. " + enemy.getName() + "⚡️⚡️⚡️");
+        
+        // Display the full stats chart only once at the beginning
+        status();
 
         while (player.getHealth() > 0 && enemy.getHealth() > 0) {
-            System.out.println("\n- Turn " + turnCount + " -");
+            System.out.println("\n- Round " + turnCount + " -");
 
             if (player.getSpeed() >= enemy.getSpeed()) {
                 System.out.print("Type anything and press Enter for " + player.getName() + "'s attack 🥊: ");
@@ -48,7 +51,7 @@ public class Battle {
                 }
             }
 
-            status();
+            // distplays health status at the end of every round
             printStatus();
             turnCount++;
         }
@@ -78,7 +81,7 @@ public class Battle {
         return turnCount;
     }
 
-        public void printStatus() {
+    public void printStatus() {
         if (player.getHealth() >= 30) {
             System.out.println("🔋 " + player.getName() + " Health: " + player.getHealth());
         } else {
@@ -90,6 +93,9 @@ public class Battle {
         } else {
             System.out.println("🪫 " + enemy.getName() + " Health: " + enemy.getHealth());
         }
+
+    
     }
 
 }
+

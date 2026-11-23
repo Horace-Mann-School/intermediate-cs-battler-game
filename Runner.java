@@ -19,8 +19,8 @@ public class Runner {
             20,
             "Attacker",
             18,
-            true,
-            60
+            false,
+            40
         );
 
         Battle battle = new Battle();
