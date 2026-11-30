@@ -1,17 +1,17 @@
 
 public class Runner {
     static Character metagross = new Character(
-"Metagross",
+            "Metagross",
             100,
             5.9,
             10,
             "Defender",
             20,
-            (int)(Math.random() * 100)//randomly generating an integer from 0-99
-            
-        );
+            (int) (Math.random() * 100)// randomly generating an integer from 0-99
 
-        static Enemy articuno = new Enemy(
+    );
+
+    static Enemy articuno = new Enemy(
             "Articuno",
             100,
             23.5,
@@ -19,14 +19,12 @@ public class Runner {
             "Attacker",
             18,
             true,
-            (int)(Math.random() * 100)//randomly generating an integer from 0-99
-        );
-     public static void main(String[] args) {
-Battle b = new Battle();
-b.scannerTest();
+            (int) (Math.random() * 100)// randomly generating an integer from 0-99
+    );
 
-        
-        
+    public static void main(String[] args) {
+        Battle b = new Battle();
+        b.scannerTest();
 
         articuno.attackCharacter(metagross);
         metagross.attackEnemy(articuno);
@@ -38,4 +36,4 @@ b.scannerTest();
 
     }
 
-    }
+}
