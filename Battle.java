@@ -2,13 +2,14 @@ import java.util.Scanner;
 
 public class Battle {
     private Scanner kb;
+
     public Battle() {
         kb = new Scanner(System.in);
     }
 
-    //battle method
+    // battle method
     public void battle(Character c, Enemy e) {
-        int turn = 1;   //when turn equals 1 player goes first and when 2 enemy goes first
+        int turn = 1; // when turn equals 1 player goes first and when 2 enemy goes first
 
         int c_speed = c.getSpeed();
         int e_speed = e.getSpeed();
@@ -19,14 +20,14 @@ public class Battle {
         System.out.println(c_health);
         System.out.println(e_health);
 
-        //battle loop
+        // battle loop
         while (c_health > 0 && e_health > 0) {
             if (c_speed > e_speed) {
                 turn = 1;
             } else if (e_speed > c_speed) {
                 turn = 0;
             } else {
-                turn = (int)(Math.random());
+                turn = (int) (Math.random());
             }
 
             if (turn == 1) {
@@ -44,7 +45,7 @@ public class Battle {
             }
             c_health = c.getHealth();
             e_health = e.getHealth();
-            
+
             System.out.println(c_health);
             System.out.println(e_health);
         }
