@@ -21,6 +21,9 @@ public class Battle {
             System.out.println("Option entered was " + option);
             //decide speed
             turnOrder(c,e);
+            //While loop using variables currentTurn and numberOfTurns to run loop twice 
+            //(adds to currentTurn every loop, but to numberOfTurns every two loops), 
+            //switching whose turn it is based on the turn order
             while(getCurrentTurn()/2 == getNumberOfTurns() && c.getisAlive() && e.getisAlive()) {
                 if (playerTurn) {
                     c.attackEnemy(e);
@@ -34,6 +37,7 @@ public class Battle {
             numberOfTurns += 1;
             
         }
+        //When the battle loop stops, prints that the battle is over
         System.out.println("Battle Over!");
         if (e.getHealth() == 0) {
             System.out.println("Winner is " + c.getName());
@@ -45,6 +49,7 @@ public class Battle {
     }
 
     public void turnOrder(Character c, Enemy e) {
+        //Decides turn order, using whichever has more speed, if it's tied, it becomes a 50/50 (could change in the future)
         if (c.getSpeed() > e.getSpeed()) {
                 setPlayerTurn(true);
             } else if (c.getSpeed() > e.getSpeed()) {
