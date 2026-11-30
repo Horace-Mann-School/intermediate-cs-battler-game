@@ -8,8 +8,10 @@ public class Battle {
     }
 
     // battle method
+    // the code checks to see who has a higher speed and then whoever is faster attacks first. if the speeds are the same it's a 50/50 chance.
+    // when it's the player's turn the code asks the player to input an attack which we can use later.
     public void battle(Character c, Enemy e) {
-        int turn = 1; // when turn equals 1 player goes first and when 2 enemy goes first
+        int turn = 1;
 
         int c_speed = c.getSpeed();
         int e_speed = e.getSpeed();
