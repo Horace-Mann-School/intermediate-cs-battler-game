@@ -1,14 +1,13 @@
+
 import java.util.Scanner;
 
 public class Battle {
     private Scanner kb;
-    private Character player;
-    private Enemy enemy;
     private int turnCount;
-
+ // initializes the scanner and starts the round at 1
     public Battle() {
         kb = new Scanner(System.in);
-        this.turnCount = 1;
+        turnCount = 1;
     }
 
     public void scannerTest() {
@@ -16,86 +15,74 @@ public class Battle {
         int option = kb.nextInt();
         System.out.print("Option entered was " + option);
     }
-
+// runs the battle between the character (c) and enemy (e)
     public void battle(Character c, Enemy e) {
-        this.player = c;
-        this.enemy = e;
+        System.out.println("Battle start!: " + c.getName() + " vs. " + e.getName() + "⚡️⚡️⚡️");
 
-        System.out.println("Battle start!: " + player.getName() + " vs. " + enemy.getName() + "⚡️⚡️⚡️");
-        
-        // Display the full stats chart only once at the beginning
-        status();
-
-        while (player.getHealth() > 0 && enemy.getHealth() > 0) {
+        status(c, e);
+  // Continues the battle until either the character or enemy runs out of health
+        while (c.getHealth() > 0 && e.getHealth() > 0) {
             System.out.println("\n- Round " + turnCount + " -");
 
-            if (player.getSpeed() >= enemy.getSpeed()) {
-                System.out.print("Type anything and press Enter for " + player.getName() + "'s attack 🥊: ");
+            // the character attacks first if its speed is equal to or greater than the enemy's
+            if (c.getSpeed() >= e.getSpeed()) {
+                System.out.print("Type anything and press Enter for " + c.getName() + "'s attack 🥊: ");
                 kb.nextLine();
-                player.attackEnemy(enemy);
+                c.attackEnemy(e);
 
-                if (enemy.getHealth() > 0) {
-                    System.out.print("Type anything and press Enter for " + enemy.getName() + "'s attack 🥊: ");
+                // teh enemy only attacks if it still has health remaining
+                if (e.getHealth() > 0) {
+                    System.out.print("Type anything and press Enter for " + e.getName() + "'s attack 🥊: ");
                     kb.nextLine();
-                    enemy.attackCharacter(player);
+                    e.attackCharacter(c);
                 }
             } else {
-                System.out.print("Type anything and press Enter for " + enemy.getName() + "'s attack 🥊: ");
+                // enemy attacks first if its speed is greater than the character's
+                System.out.print("Type anything and press Enter for " + e.getName() + "'s attack 🥊: ");
                 kb.nextLine();
-                enemy.attackCharacter(player);
+                e.attackCharacter(c);
 
-                if (player.getHealth() > 0) {
-                    System.out.print("Type anything and press Enter for " + player.getName() + "'s attack 🥊: ");
+                // character only attacks if it still has health remaining
+                if (c.getHealth() > 0) {
+                    System.out.print("Type anything and press Enter for " + c.getName() + "'s attack 🥊: ");
                     kb.nextLine();
-                    player.attackEnemy(enemy);
+                    c.attackEnemy(e);
                 }
             }
 
-            // distplays health status at the end of every round
-            printStatus();
+            printStatus(c, e);
             turnCount++;
         }
 
         System.out.println("\nBattle Over!");
-        if (player.getHealth() > 0) {
-            System.out.println(player.getName() + " wins!~ 🎉⭐️🎉⭐️");
+// simply determines the winner based on which character still has health
+        if (c.getHealth() > 0) {
+            System.out.println(c.getName() + " wins!~ 🎉⭐️🎉⭐️");
         } else {
-            System.out.println(enemy.getName() + " wins! 😈👹😈👹");
+            System.out.println(e.getName() + " wins! 😈👹😈👹");
         }
     }
 
-    public void status() {
-        System.out.println(player);
-        System.out.println(enemy);
-    }
-
-    public Character getPlayer() {
-        return player;
-    }
-
-    public Enemy getEnemy() {
-        return enemy;
+    public void status(Character c, Enemy e) {
+        System.out.println(c);
+        System.out.println(e);
     }
 
     public int getTurnCount() {
         return turnCount;
     }
-
-    public void printStatus() {
-        if (player.getHealth() >= 30) {
-            System.out.println("🔋 " + player.getName() + " Health: " + player.getHealth());
+// display each health with a different icon depending on their remaining health (if the health is >30 then it displays a green battery, but if it is <30, then a red battery is dispalyed)
+    public void printStatus(Character c, Enemy e) {
+        if (c.getHealth() >= 30) {
+            System.out.println("🔋 " + c.getName() + " Health: " + c.getHealth());
         } else {
-            System.out.println("🪫 " + player.getName() + " Health: " + player.getHealth());
+            System.out.println("🪫 " + c.getName() + " Health: " + c.getHealth());
         }
 
-        if (enemy.getHealth() >= 30) {
-            System.out.println("🔋 " + enemy.getName() + " Health: " + enemy.getHealth());
+        if (e.getHealth() >= 30) {
+            System.out.println("🔋 " + e.getName() + " Health: " + e.getHealth());
         } else {
-            System.out.println("🪫 " + enemy.getName() + " Health: " + enemy.getHealth());
+            System.out.println("🪫 " + e.getName() + " Health: " + e.getHealth());
         }
-
-    
     }
-
 }
-

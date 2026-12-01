@@ -24,7 +24,7 @@ public class Character {
         this.isLegendary = true;
     }
 
-    //mutators and accessors
+    //these accessors return the character private instance variables
     public int getAttack() {
         return attack;
     }
@@ -52,12 +52,13 @@ public class Character {
     public boolean getisLegendary() {
     return isLegendary;
 }
+ // checks that a # is not negative before it is assigned
     private void validateNonNegative(int num){
         if(num<0) {
             throw new IllegalArgumentException("number cannot be negative : " + num);
         }
     }
-
+    // checks that a String is not null
     private void validateNotNull(String x){
         if(x == " " || x == null || x == "") {
             throw new IllegalArgumentException("string cannot be null : " + x);
@@ -91,7 +92,7 @@ public class Character {
         validateNotNull(type);
         this.type = type;
     }
-
+  // calculates the remaining health after an attack
     public void attackEnemy(Enemy x){
         int attack = getAttack();
         int charhealth = x.getHealth();
@@ -105,6 +106,7 @@ public class Character {
     validateNonNegative(speed);
     this.speed = speed;
 }
+ // determines legendary boolean status based on the character's speed. (if only the set speed is greater than 50)
 public void setisLegendary(boolean legendary) {
     if (speed > 50) {
         isLegendary = true;
