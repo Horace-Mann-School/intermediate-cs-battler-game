@@ -72,6 +72,7 @@ public class Character {
         }
         this.health = health;
     }
+    //throwing illegal argument if value entered is <0
     public void setHeight(double height) {
         if(height < 0) {
             throw new IllegalArgumentException("number cannot be negative : " + height);
@@ -130,6 +131,7 @@ public String toString() {
         int enemhealth = x.getHealth();
         //using random method from the Math class, multiplying by 8 to get 0-8 and turning it to an int to get 0-7
         enemhealth -= getAttack()-4+(int)(Math.random()*8);
+        //updating health accordingly
         if(enemhealth < 0){
             enemhealth = 0;
         }

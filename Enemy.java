@@ -98,7 +98,7 @@ public class Enemy {
     public void setLegendary(boolean x){
         this.eisLegendary = x;
     }
-
+    //throwing illegal argument if value entered is <0
     public void setSpeed(int x){
         validateNonNegative(espeed);
         this.espeed = x;
@@ -144,6 +144,7 @@ public String toString() {
         if(charhealth < 0){
             charhealth = 0;
         }
+        //updating health accordingly
         y.setHealth(charhealth);
         }
 }
