@@ -8,10 +8,11 @@ public class Character {
     private int level;
     private String type;
     private int attack;
+    private int speed;
 
     // Constructor
     public Character(String name, int health,
-            double height, int level, String type, int attack) {
+            double height, int level, String type, int attack, int speed) {
         setName(name);
         setHealth(health);
         this.isAlive = true;
@@ -19,6 +20,7 @@ public class Character {
         setLevel(level);
         setType(type);
         setAttack(attack);
+        setSpeed(speed);
     }
 
     //mutators and accessors
@@ -27,6 +29,9 @@ public class Character {
     }
     public int getHealth() {
         return health;
+    }
+    public int getSpeed() {
+        return speed;
     }
     public double getHeight() {
         return height;
@@ -43,21 +48,9 @@ public class Character {
     public boolean getisAlive(){
         return isAlive;
     }
-
-    private void validateNonNegative(int num){
-        if(num<0) {
-            throw new IllegalArgumentException("number cannot be negative : " + num);
-        }
-    }
-
-    private void validateNotNull(String x){
-        if(x == " " || x == null || x == "") {
-            throw new IllegalArgumentException("string cannot be null : " + x);
-        }
-    }
-
+    
     public void setAttack(int attack) {
-        validateNonNegative(attack);
+        Utility.validateNonNegative(attack);
         this.attack = attack;
     }
     public void setHealth(int health) {
@@ -74,22 +67,26 @@ public class Character {
         this.height = height;
     }
     public void setLevel(int level) {
-        validateNonNegative(level);
+        Utility.validateNonNegative(level);
         this.level = level;
     }
+    public void setSpeed(int speed) {
+        Utility.validateNonNegative(speed);
+        this.speed = speed;
+    }
     public void setName(String name) {
-        validateNotNull(name);
+        Utility.validateNotNull(name);
         this.name = name;
     }
     public void setType(String type) {
-        validateNotNull(type);
+        Utility.validateNotNull(type);
         this.type = type;
     }
 
     public void attackEnemy(Enemy x){
         int attack = getAttack();
         int charhealth = x.getHealth();
-        charhealth -= attack;
+        charhealth -= attack * (((int)((Math.random() * 15.0) + 86.0))/100.0);
         if(charhealth < 0){
             charhealth = 0;
         }

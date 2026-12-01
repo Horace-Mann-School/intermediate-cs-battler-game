@@ -6,10 +6,11 @@ public class Enemy {
     private int elevel;
     private String etype;
     private int eattack;
+    private int espeed;
     private boolean eisLegendary;
  // Constructor
     public Enemy(String name, int health,
-            double height, int level, String type, int attack, boolean isLegendary) {
+            double height, int level, String type, int attack, boolean isLegendary, int speed) {
         this.ename = name;
         this.ehealth = health;
         this.eheight = height;
@@ -18,6 +19,7 @@ public class Enemy {
         this.etype = type;
         this.eattack = attack;
         this.eisLegendary = isLegendary;
+        setSpeed(speed);
     }
 
       //mutators and accessors
@@ -33,6 +35,9 @@ public class Enemy {
     public int getLevel() {
         return elevel;
     }
+    public int getSpeed() {
+        return espeed;
+    }
     public String getName() {
         return ename;
     }
@@ -46,20 +51,8 @@ public class Enemy {
         return eisLegendary;
     }
 
-    private void validateNonNegative(int num){
-        if(num<0) {
-            throw new IllegalArgumentException("number cannot be negative : " + num);
-        }
-    }
-
-    private void validateNotNull(String x){
-        if(x == " " || x == null || x == "") {
-            throw new IllegalArgumentException("string cannot be null : " + x);
-        }
-    }
-
     public void setAttack(int attack) {
-        validateNonNegative(attack);
+        Utility.validateNonNegative(attack);
         this.eattack = attack;
     }
     public void setHealth(int health) {
@@ -76,30 +69,34 @@ public class Enemy {
         this.eheight = height;
     }
     public void setLevel(int level) {
-        validateNonNegative(level);
+        Utility.validateNonNegative(level);
         this.elevel = level;
     }
+    public void setSpeed(int speed) {
+        Utility.validateNonNegative(speed);
+        this.espeed = speed;
+    }
     public void setName(String name) {
-        validateNotNull(name);
+        Utility.validateNotNull(name);
         this.ename = name;
     }
     public void setType(String type) {
-        validateNotNull(type);
+        Utility.validateNotNull(type);
         this.etype = type;
     }
 
     public void setLegendary(boolean x){
         this.eisLegendary = x;
     }
-  public void attackCharacter(Character y){
+    public void attackCharacter(Character y){
         int attack = this.getAttack();
         int charhealth = y.getHealth(); 
-        charhealth -= attack;
+        charhealth -= attack * (((int)((Math.random() * 15.0) + 86.0))/100.0);
         if(charhealth < 0){
             charhealth = 0;
         }
         y.setHealth(charhealth);
-        }
+    }
 
 public String toString() {
     return "\n"

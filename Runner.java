@@ -7,7 +7,8 @@ public class Runner {
             5.9,
             10,
             "Defender",
-            20
+            20,
+            65
         );
         Enemy articuno = new Enemy(
             "Articuno",
@@ -16,15 +17,12 @@ public class Runner {
             20,
             "Attacker",
             18,
-            true
+            true,
+            70
         );
 
-        articuno.attackCharacter(metagross);
-        metagross.attackEnemy(articuno);
-
-        System.out.println(metagross);
-        System.out.println(articuno);
-
+        Battle firstBattle = new Battle();
+        firstBattle.startBattle(metagross, articuno);
     }
 
     }
