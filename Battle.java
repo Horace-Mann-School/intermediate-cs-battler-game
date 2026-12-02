@@ -1,17 +1,11 @@
 import java.util.Scanner;
 public class Battle {
-    private Scanner kb;
-    private int numberOfTurns;
-    private int currentTurn;
-    private boolean playerTurn;
-
-    public Battle() {
-        kb = new Scanner(System.in);
-        numberOfTurns = 1;
-        currentTurn = 2;
-    }
     
-    public void startBattle(Character c, Enemy e) {
+    public static void startBattle(Character c, Enemy e) {
+        Scanner kb = new Scanner(System.in);
+        int numberOfTurns = 1;
+        int currentTurn = 2;
+        boolean playerTurn = false;
 
         while(c.getisAlive() && e.getisAlive()) {
             System.out.print(c.toString());
@@ -21,7 +15,7 @@ public class Battle {
             System.out.println("Option entered was " + option);
             //decide speed
             turnOrder(c,e);
-            while(getCurrentTurn()/2 == getNumberOfTurns() && c.getisAlive() && e.getisAlive()) {
+            while(currentTurn/2 == numberOfTurns && c.getisAlive() && e.getisAlive()) { 
                 if (playerTurn) {
                     c.attackEnemy(e);
                 } else {
@@ -44,41 +38,18 @@ public class Battle {
 
     }
 
-    public void turnOrder(Character c, Enemy e) {
+    private static boolean turnOrder(Character c, Enemy e) {
         if (c.getSpeed() > e.getSpeed()) {
-                setPlayerTurn(true);
+                return true;
             } else if (c.getSpeed() > e.getSpeed()) {
                 //Math.random to generate a number from 0-1, making the turn order a fifty-fifty chance for either to move first
                 if (Math.random() >= 0.5) {
-                    setPlayerTurn(true);
+                    return true;
                 } else {
-                    setPlayerTurn(false);
+                    return false;
                 }
             } else {
-                setPlayerTurn(false);
+                return false;
             }
     } 
-
-    //Accessors and Mutators
-    public int getNumberOfTurns() {
-        return numberOfTurns;
-    }
-    public int getCurrentTurn() {
-        return currentTurn;
-    }
-    public boolean getPlayerTurn() {
-        return playerTurn;
-    }
-
-    public void setNumberOfTurns(int numberOfTurns) {
-        Utility.validateNonNegative(numberOfTurns);
-        this.numberOfTurns = numberOfTurns;
-    }
-    public void setCurrentTurn(int currentTurn) {
-        Utility.validateNonNegative(currentTurn);
-        this.currentTurn = currentTurn;
-    }
-    public void setPlayerTurn(boolean playerTurn) {
-        this.playerTurn = playerTurn;
-    }
 }
