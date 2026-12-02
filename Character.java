@@ -9,7 +9,13 @@
  * every team.
  */
 public class Character {
+<<<<<<< HEAD
+   //instance variables
+||||||| 60748c7
+   
+=======
 
+>>>>>>> origin/main
     private String name;
     private int health;
     private int maxHp;
@@ -19,6 +25,15 @@ public class Character {
     private int attack;
     private int speed;
 
+<<<<<<< HEAD
+    // Constructor
+    public Character(String name, int health,
+            double height, int level, String type, int attack, int speed) {
+||||||| 60748c7
+    // Constructor
+    public Character(String name, int health,
+            double height, int level, String type, int attack) {
+=======
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
@@ -26,6 +41,7 @@ public class Character {
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
             String type, int attack, int speed) {
+>>>>>>> origin/main
         setName(name);
         setMaxHp(maxHp);
         this.health = maxHp;
@@ -65,21 +81,50 @@ public class Character {
     public int getAttack() {
         return attack;
     }
+<<<<<<< HEAD
+    public int getSpeed(){
+        return speed;
+    }
+    //validaiting that it's good input
+    private void validateNonNegative(int num){
+        if(num<0) {
+            throw new IllegalArgumentException("number cannot be negative : " + num);
+        }
+||||||| 60748c7
+
+    private void validateNonNegative(int num){
+        if(num<0) {
+            throw new IllegalArgumentException("number cannot be negative : " + num);
+        }
+=======
 
     public int getSpeed() {
         return speed;
+>>>>>>> origin/main
     }
 
     /** True when this Character has 0 health. */
     public boolean isFainted() {
         return health == 0;
     }
+<<<<<<< HEAD
+//setters
+    public void setAttack(int attack) {
+        validateNonNegative(attack);
+        this.attack = attack;
+||||||| 60748c7
+
+    public void setAttack(int attack) {
+        validateNonNegative(attack);
+        this.attack = attack;
+=======
 
     // ----- mutators -----
 
     public void setName(String name) {
         Utility.validateNotNull(name);
         this.name = name;
+>>>>>>> origin/main
     }
 
     /** Sets health, kept between 0 and maxHp. */
@@ -92,6 +137,10 @@ public class Character {
             this.health = health;
         }
     }
+<<<<<<< HEAD
+    //throwing illegal argument if value entered is <0
+||||||| 60748c7
+=======
 
     public void setMaxHp(int maxHp) {
         if (maxHp <= 0) {
@@ -100,6 +149,7 @@ public class Character {
         this.maxHp = maxHp;
     }
 
+>>>>>>> origin/main
     public void setHeight(double height) {
         if (height < 0) {
             throw new IllegalArgumentException("height cannot be negative: " + height);
@@ -117,16 +167,100 @@ public class Character {
         this.type = type;
     }
 
+<<<<<<< HEAD
+    public void setSpeed(int x){
+        validateNonNegative(speed);
+        this.speed = x;
+||||||| 60748c7
+    public void attackEnemy(Enemy x){
+        int attack = getAttack();
+        int charhealth = x.getHealth();
+        charhealth -= attack;
+        if(charhealth < 0){
+            charhealth = 0;
+        }
+        x.setHealth(charhealth);
+=======
     public void setAttack(int attack) {
         Utility.validateNonNegative(attack);
         this.attack = attack;
+>>>>>>> origin/main
     }
 
+<<<<<<< HEAD
+    // public void attackEnemy(Enemy x){
+    //     int attack = getAttack();
+    //     int charhealth = x.getHealth();
+    //     charhealth -= attack;
+    //     if(charhealth < 0){
+    //         charhealth = 0;
+    //     }
+    //     x.setHealth(charhealth);
+    // }
+
+public String toString() {
+    return "\n"
+            + "+---------------------------------------+\n"
+            + "|           CHARACTER PROFILE \t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|\t\t\t\t\t|\n"
+            + "|🔷NAME:      " + name + "\t\t\t|\n" 
+            + "|🔥TYPE:      " + type + "\t\t\t|\n"           
+            + "|🌊LEVEL:     " + level + "\t\t\t|\n"
+            + "|\t\t\t\t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|            Vital Statistics\t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
+            + "|✅STATUS:    " + (isAlive ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+            + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
+            + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
+            + "+---------------------------------------+\n";
+||||||| 60748c7
+public String toString() {
+    return "\n"
+            + "+---------------------------------------+\n"
+            + "|           CHARACTER PROFILE \t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|\t\t\t\t\t|\n"
+            + "|🔷NAME:      " + name + "\t\t\t|\n" 
+            + "|🔥TYPE:      " + type + "\t\t\t|\n"           
+            + "|🌊LEVEL:     " + level + "\t\t\t|\n"
+            + "|\t\t\t\t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|            Vital Statistics\t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
+            + "|✅STATUS:    " + (isAlive ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+            + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
+            + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
+            + "+---------------------------------------+\n";
+=======
     public void setSpeed(int speed) {
         Utility.validateNonNegative(speed);
         this.speed = speed;
+>>>>>>> origin/main
+    }
+//attack method
+     public void attackEnemy(Enemy x){
+        int enemhealth = x.getHealth();
+        //using random method from the Math class, multiplying by 8 to get 0-8 and turning it to an int to get 0-7
+        enemhealth -= getAttack()-4+(int)(Math.random()*8);
+        //updating health accordingly
+        if(enemhealth < 0){
+            enemhealth = 0;
+        }
+        x.setHealth(enemhealth);
     }
 
+<<<<<<< HEAD
+}
+||||||| 60748c7
+
+
+}
+
+=======
     // ----- provided battle methods -----
 
     /** Lowers health by amount, never below 0. */
@@ -229,3 +363,4 @@ public class Character {
                 + "+---------------------------------------+\n";
     }
 }
+>>>>>>> origin/main

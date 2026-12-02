@@ -1,113 +1,104 @@
 import java.util.Scanner;
 
-/**
- * Runs a battle between the human player and the enemy.
- *
- * The battle loop is provided. Each fighter's turn happens in takeTurn(), which
- * has one
- * labeled hook per step. Teams add their code only at their own hooks.
- */
 public class Battle {
+    // initializes new scanner as instance var
+    private Scanner kb;
 
-    private Player player; // the human, who types choices
-    private Player enemy; // the computer, which picks at random
-    private Scanner input;
-    private int roundNumber;
-
-    public Battle(Player player, Player enemy) {
-        Utility.validateNotNull(player);
-        Utility.validateNotNull(enemy);
-        this.player = player;
-        this.enemy = enemy;
-        this.input = new Scanner(System.in);
-        this.roundNumber = 1;
+    public Battle() {
+        kb = new Scanner(System.in);
     }
 
-    /** Runs rounds until one Character faints, then announces the winner. */
-    public void start() {
-        System.out.println(player.getName() + " vs. " + enemy.getName() + "!");
+    public void scannerTest() {
+        // method scanerTest() asks user to input
+        System.out.print("Proceed battle? ");
+        String option = kb.nextLine();
+        System.out.print("Answer entered was: " + option);
+    }
 
-        while (!isOver()) {
-            System.out.println("\n========== ROUND " + roundNumber + " ==========");
-            System.out.print(player.getCharacter());
-            System.out.print(enemy.getCharacter());
-
-            if (playerGoesFirst()) {
-                takeTurn(player, enemy, true);
-                if (!isOver()) {
-                    takeTurn(enemy, player, false);
-                }
-            } else {
-                takeTurn(enemy, player, false);
-                if (!isOver()) {
-                    takeTurn(player, enemy, true);
+    public void battlePokemon(Enemy enemy, Character character) {
+        // battlePokemon method, input enemy and character
+        //gets speeds and sets it to a int that's easier to acess
+        int cspeed = character.getSpeed(); 
+        int espeed = enemy.getSpeed();
+        // string array of health bars
+        String[] ecbar = { "🟩🟩🟩🟩🟩", "🟩🟩🟩🟩", "🟨🟨🟨", "🟥🟥", "🟥" };
+        // prints out dashboard
+        System.out.println("|Go, " + character.getName() + "! \t\t\t\t|Go, " + enemy.getName() + "!");
+        System.out.println("|\t\t\t\t\t\t|\n|💎Character Health: " + character.getHealth() + "\t\t\t|👻Enemy Health: "
+                + enemy.getHealth() + "\n🟩🟩🟩🟩🟩\t\t\t\t\t🟩🟩🟩🟩🟩");
+                //health bar always starts at full
+                //while loop holds as long as they are both alive
+        while (character.getHealth() >= 0 && enemy.getHealth() >= 0) {
+            // speeds to see who attacks first
+            if (cspeed > espeed) {
+                character.attackEnemy(enemy);
+                enemy.attackCharacter(character);
+            } else if (espeed > cspeed) {
+                enemy.attackCharacter(character);
+                character.attackEnemy(enemy);
+            } else { // Math.random refers to random in math class
+                if (Math.random() > 0.5) {
+                    //50/50 chance that either will attack first
+                    character.attackEnemy(enemy);
+                    enemy.attackCharacter(character);
+                } else {
+                    enemy.attackCharacter(character);
+                    character.attackEnemy(enemy);
                 }
             }
-            roundNumber++;
+            //initialize index in the array that corresponds to a certain health
+            int i = 0;
+            int j = 0;
+            // update array index according to health
+
+            if (character.getHealth() >= 80) {
+                i = 0;
+            } else if (character.getHealth() >= 60) {
+                i = 1;
+            } else if (character.getHealth() >= 40) {
+                i = 2;
+            } else if (character.getHealth() >= 20) {
+                i = 3;
+            } else if (character.getHealth() >= 0) {
+                i = 4;
+            }
+
+            if (enemy.getHealth() >= 80) {
+                j = 0;
+            } else if (enemy.getHealth() >= 60) {
+                j = 1;
+            } else if (enemy.getHealth() >= 40) {
+                j = 2;
+            } else if (enemy.getHealth() >= 20) {
+                j = 3;
+            } else if (enemy.getHealth() >= 0) {
+                j = 4;
+            }
+            // prints out dashboard
+            if (ecbar[i] == "🟩🟩🟩🟩🟩" || ecbar[i] == "🟩🟩🟩🟩") {
+                System.out.println("\n|💎Character Health: " + character.getHealth() + "\t\t\t\t|👻Enemy Health: "
+                        + enemy.getHealth() + "\n" + ecbar[i] + "\t\t\t\t\t" + ecbar[j]);
+                System.out.println("STATUS: " + (character.getisAlive() ? "✅ALIVE\t\t\t\t\t|" : "💀DEFEATED\t\t\t|")
+                        + "STATUS: " + (enemy.getisAlive() ? "✅ALIVE\t\t\t\t\t" : "💀DEFEATED\t\t\t"));
+            } else {
+                System.out.println("\n|💎Character Health: " + character.getHealth() + "\t\t\t\t|👻Enemy Health: "
+                        + enemy.getHealth() + "\n" + ecbar[i] + "\t\t\t\t\t\t" + ecbar[j]);
+                System.out.println("STATUS: " + (character.getisAlive() ? "✅ALIVE\t\t\t\t\t|" : "💀DEFEATED\t\t\t\t|")
+                        + "STATUS: " + (enemy.getisAlive() ? "✅ALIVE\t\t\t\t\t" : "💀DEFEATED\t\t\t"));
+            }
+            // calls scanner and asks for input here
+            scannerTest();
+            // declares who won after loop ends
+            if (character.getHealth() <= 0) {
+                System.out.println(
+                        "\nYOU LOSE!! 👿 \n🌟🌟🌟🌟🌟🌟🌟🌟THE WINNER IS: " + enemy.getName() + "!🌟🌟🌟🌟🌟🌟🌟🌟");
+                return;
+            } else if (enemy.getHealth() <= 0) {
+                System.out.println(
+                        "\nYOU WIN!! 🏆\n🌟🌟🌟🌟🌟🌟🌟🌟THE WINNER IS: " + character.getName() + "!🌟🌟🌟🌟🌟🌟🌟🌟");
+                return;
+            }
         }
-
-        System.out.println("\nBattle over!");
-        System.out.println("The winner is " + getWinner().getName() + "!");
     }
 
-    /**
-     * One fighter's turn.
-     * 
-     * @param attacker the Player whose turn it is
-     * @param defender the other Player
-     * @param isHuman  true for the human player, false for the enemy
-     */
-    private void takeTurn(Player attacker, Player defender, boolean isHuman) {
-        Character user = attacker.getCharacter();
-        Character target = defender.getCharacter();
-        System.out.println("\n-- " + user.getName() + "'s turn --");
-
-        // STEP 1 (StatusEffect team): call user.canAct(). If it returns false, the turn
-        // is skipped.
-
-        // STEP 2 (StatusEffect team): if user fainted from status damage, end the turn
-        // here.
-
-        // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
-        // The enemy always attacks. Until this is written, everyone attacks.
-
-        // STEP 4 (Move team): show the three moves, the human picks one (the enemy
-        // picks
-        // at random), then call move.execute(user, target).
-        user.basicAttack(target); // TEMPORARY: Move team deletes this line
-
-        // STEP 5 (UsableItem team): show the remaining items, the human picks one,
-        // and uses it on their own Character.
-    }
-
-    /** True if the player's Character is faster. A tie is a coin flip. */
-    private boolean playerGoesFirst() {
-        int playerSpeed = player.getCharacter().getSpeed();
-        int enemySpeed = enemy.getCharacter().getSpeed();
-        if (playerSpeed > enemySpeed) {
-            return true;
-        } else if (playerSpeed < enemySpeed) {
-            return false;
-        } else {
-            return Math.random() < 0.5;
-        }
-    }
-
-    /** True when either Character has fainted. */
-    public boolean isOver() {
-        return player.getCharacter().isFainted() || enemy.getCharacter().isFainted();
-    }
-
-    /**
-     * The Player whose Character is still standing, or null if the battle isn't
-     * over.
-     */
-    public Player getWinner() {
-        if (enemy.getCharacter().isFainted()) {
-            return player;
-        } else if (player.getCharacter().isFainted()) {
-            return enemy;
-        }
-        return null;
-    }
 }
