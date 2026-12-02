@@ -1,12 +1,6 @@
 /**
  * One fighter in a battle. Both the player's fighter and the enemy's fighter
  * are Characters.
- *
- * The methods at the bottom of this file are STUBS: they compile and return a
- * safe default,
- * so the game runs on day 1. Each team replaces the body of only its own stubs.
- * Do not change a stub's name, parameters, or return type without agreeing with
- * every team.
  */
 public class Character {
 
