@@ -1,21 +1,50 @@
-
+/**
+ * One fighter in a battle. Both the player's fighter and the enemy's fighter
+ * are Characters.
+ *
+ * The methods at the bottom of this file are STUBS: they compile and return a
+ * safe default,
+ * so the game runs on day 1. Each team replaces the body of only its own stubs.
+ * Do not change a stub's name, parameters, or return type without agreeing with
+ * every team.
+ */
 public class Character {
+<<<<<<< HEAD
    //instance variables
+||||||| 60748c7
+   
+=======
+
+>>>>>>> origin/main
     private String name;
     private int health;
-    private boolean isAlive;
+    private int maxHp;
     private double height;
     private int level;
-    private String type;
+    private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
 
+<<<<<<< HEAD
     // Constructor
     public Character(String name, int health,
             double height, int level, String type, int attack, int speed) {
+||||||| 60748c7
+    // Constructor
+    public Character(String name, int health,
+            double height, int level, String type, int attack) {
+=======
+    // TODO (Move team): move1, move2, move3
+    // TODO (StatusEffect team): status
+    // TODO (HeldItem team): heldItem
+
+    /** Creates a Character at full health (health starts equal to maxHp). */
+    public Character(String name, int maxHp, double height, int level,
+            String type, int attack, int speed) {
+>>>>>>> origin/main
         setName(name);
-        setHealth(health);
-        this.isAlive = true;
+        setMaxHp(maxHp);
+        this.health = maxHp;
         setHeight(height);
         setLevel(level);
         setType(type);
@@ -23,28 +52,36 @@ public class Character {
         setSpeed(speed);
     }
 
-    //mutators and accessors
-    public int getAttack() {
-        return attack;
-    }
-    public int getHealth() {
-        return health;
-    }
-    public double getHeight() {
-        return height;
-    }
-    public int getLevel() {
-        return level;
-    }
+    // ----- accessors -----
+
     public String getName() {
         return name;
     }
-    public String getType() {
+
+    public int getHealth() {
+        return health;
+    }
+
+    public int getMaxHp() {
+        return maxHp;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public String getType() { // TODO (Type team): return a Type
         return type;
     }
-    public boolean getisAlive(){
-        return isAlive;
+
+    public int getAttack() {
+        return attack;
     }
+<<<<<<< HEAD
     public int getSpeed(){
         return speed;
     }
@@ -53,50 +90,104 @@ public class Character {
         if(num<0) {
             throw new IllegalArgumentException("number cannot be negative : " + num);
         }
+||||||| 60748c7
+
+    private void validateNonNegative(int num){
+        if(num<0) {
+            throw new IllegalArgumentException("number cannot be negative : " + num);
+        }
+=======
+
+    public int getSpeed() {
+        return speed;
+>>>>>>> origin/main
     }
 
-    private void validateNotNull(String x){
-        if(x == " " || x == null || x == "") {
-            throw new IllegalArgumentException("string cannot be null : " + x);
-        }
+    /** True when this Character has 0 health. */
+    public boolean isFainted() {
+        return health == 0;
     }
+<<<<<<< HEAD
 //setters
     public void setAttack(int attack) {
         validateNonNegative(attack);
         this.attack = attack;
+||||||| 60748c7
+
+    public void setAttack(int attack) {
+        validateNonNegative(attack);
+        this.attack = attack;
+=======
+
+    // ----- mutators -----
+
+    public void setName(String name) {
+        Utility.validateNotNull(name);
+        this.name = name;
+>>>>>>> origin/main
     }
+
+    /** Sets health, kept between 0 and maxHp. */
     public void setHealth(int health) {
-        if(health <= 0){
+        if (health < 0) {
             this.health = 0;
-            isAlive = false;
+        } else if (health > maxHp) {
+            this.health = maxHp;
+        } else {
+            this.health = health;
         }
-        this.health = health;
     }
+<<<<<<< HEAD
     //throwing illegal argument if value entered is <0
+||||||| 60748c7
+=======
+
+    public void setMaxHp(int maxHp) {
+        if (maxHp <= 0) {
+            throw new IllegalArgumentException("maxHp must be greater than 0: " + maxHp);
+        }
+        this.maxHp = maxHp;
+    }
+
+>>>>>>> origin/main
     public void setHeight(double height) {
-        if(height < 0) {
-            throw new IllegalArgumentException("number cannot be negative : " + height);
+        if (height < 0) {
+            throw new IllegalArgumentException("height cannot be negative: " + height);
         }
         this.height = height;
     }
+
     public void setLevel(int level) {
-        validateNonNegative(level);
+        Utility.validateNonNegative(level);
         this.level = level;
     }
-    public void setName(String name) {
-        validateNotNull(name);
-        this.name = name;
-    }
-    public void setType(String type) {
-        validateNotNull(type);
+
+    public void setType(String type) { // TODO (Type team): take a Type
+        Utility.validateNotNull(type);
         this.type = type;
     }
 
+<<<<<<< HEAD
     public void setSpeed(int x){
         validateNonNegative(speed);
         this.speed = x;
+||||||| 60748c7
+    public void attackEnemy(Enemy x){
+        int attack = getAttack();
+        int charhealth = x.getHealth();
+        charhealth -= attack;
+        if(charhealth < 0){
+            charhealth = 0;
+        }
+        x.setHealth(charhealth);
+=======
+    public void setAttack(int attack) {
+        Utility.validateNonNegative(attack);
+        this.attack = attack;
+>>>>>>> origin/main
     }
 
+<<<<<<< HEAD
     // public void attackEnemy(Enemy x){
     //     int attack = getAttack();
     //     int charhealth = x.getHealth();
@@ -125,6 +216,30 @@ public String toString() {
             + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
             + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
             + "+---------------------------------------+\n";
+||||||| 60748c7
+public String toString() {
+    return "\n"
+            + "+---------------------------------------+\n"
+            + "|           CHARACTER PROFILE \t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|\t\t\t\t\t|\n"
+            + "|🔷NAME:      " + name + "\t\t\t|\n" 
+            + "|🔥TYPE:      " + type + "\t\t\t|\n"           
+            + "|🌊LEVEL:     " + level + "\t\t\t|\n"
+            + "|\t\t\t\t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|            Vital Statistics\t\t|\n"
+            + "+---------------------------------------+\n"
+            + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
+            + "|✅STATUS:    " + (isAlive ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+            + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
+            + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
+            + "+---------------------------------------+\n";
+=======
+    public void setSpeed(int speed) {
+        Utility.validateNonNegative(speed);
+        this.speed = speed;
+>>>>>>> origin/main
     }
 //attack method
      public void attackEnemy(Enemy x){
@@ -138,4 +253,114 @@ public String toString() {
         x.setHealth(enemhealth);
     }
 
+<<<<<<< HEAD
 }
+||||||| 60748c7
+
+
+}
+
+=======
+    // ----- provided battle methods -----
+
+    /** Lowers health by amount, never below 0. */
+    public void takeDamage(int amount) {
+        Utility.validateNonNegative(amount);
+        // TODO (HeldItem team): reduce amount with the held item before subtracting
+        setHealth(health - amount);
+    }
+
+    /**
+     * TEMPORARY so the battle runs on day 1: deals about this Character's attack in
+     * damage.
+     * Move team: delete this method, and its call in Battle, once execute() works.
+     */
+    public void basicAttack(Character target) {
+        int damage = (int) (attack * (0.85 + Math.random() * 0.15));
+        System.out.println(name + " attacks " + target.getName() + " for " + damage + " damage!");
+        target.takeDamage(damage);
+    }
+
+    // =====================================================================
+    // STUBS: each team replaces the body of its own methods below.
+    // =====================================================================
+
+    // ----- Move team -----
+
+    /**
+     * Returns move 1, 2, or 3. Throws an IllegalArgumentException for any other
+     * number.
+     */
+    public Move getMove(int number) {
+        // TODO (Move team)
+        return null;
+    }
+
+    /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
+    public void increaseStat(StatType stat, int amount) {
+        // TODO (Move team)
+    }
+
+    // ----- UsableItem team -----
+
+    /**
+     * Raises health by amount, never above maxHp. A fainted Character can't be
+     * healed.
+     */
+    public void heal(int amount) {
+        // TODO (UsableItem team)
+    }
+
+    // ----- StatusEffect team -----
+
+    /** Gives this Character a copy of effect. Returns false if it didn't work. */
+    public boolean applyStatus(StatusEffect effect) {
+        // TODO (StatusEffect team)
+        // TODO (HeldItem team): add the blocking check at the very top
+        return false;
+    }
+
+    /** Removes this Character's status. */
+    public void clearStatus() {
+        // TODO (StatusEffect team)
+    }
+
+    /**
+     * Runs the status at the start of this Character's turn. False means skip the
+     * turn.
+     */
+    public boolean canAct() {
+        // TODO (StatusEffect team)
+        return true;
+    }
+
+    // ----- HeldItem team -----
+
+    /** Returns this Character's held item, or null if it has none. */
+    public HeldItem getHeldItem() {
+        // TODO (HeldItem team)
+        return null;
+    }
+
+    /** Gives this Character a held item (null means no item). */
+    public void setHeldItem(HeldItem item) {
+        // TODO (HeldItem team)
+    }
+
+    // =====================================================================
+
+    public String toString() {
+        // TODO (StatusEffect team and HeldItem team): add a line for your field
+        return "\n"
+                + "+---------------------------------------+\n"
+                + "  " + name + "  (" + type + ", level " + level + ")\n"
+                + "+---------------------------------------+\n"
+                + "  HEALTH:  " + health + " / " + maxHp + " HP"
+                + (isFainted() ? "  (FAINTED)" : "") + "\n"
+                + "  ATTACK:  " + attack + "\n"
+                + "  SPEED:   " + speed + "\n"
+                + "  HEIGHT:  " + height + " m\n"
+                + "+---------------------------------------+\n";
+    }
+}
+>>>>>>> origin/main
