@@ -3,13 +3,14 @@ import java.util.Scanner;
 /**
  * Runs a battle between the human player and the enemy.
  *
- * The battle loop is provided. Each fighter's turn happens in takeTurn(), which has one
+ * The battle loop is provided. Each fighter's turn happens in takeTurn(), which
+ * has one
  * labeled hook per step. Teams add their code only at their own hooks.
  */
 public class Battle {
 
-    private Player player;   // the human, who types choices
-    private Player enemy;    // the computer, which picks at random
+    private Player player; // the human, who types choices
+    private Player enemy; // the computer, which picks at random
     private Scanner input;
     private int roundNumber;
     private Screen screen;
@@ -52,6 +53,7 @@ public class Battle {
 
     /**
      * One fighter's turn.
+     * 
      * @param attacker the Player whose turn it is
      * @param defender the other Player
      * @param isHuman  true for the human player, false for the enemy
@@ -62,19 +64,22 @@ public class Battle {
         screen.render();
         System.out.println("\n-- " + user.getName() + "'s turn --");
 
-        // STEP 1 (StatusEffect team): call user.canAct(). If it returns false, the turn is skipped.
+        // STEP 1 (StatusEffect team): call user.canAct(). If it returns false, the turn
+        // is skipped.
 
-        // STEP 2 (StatusEffect team): if user fainted from status damage, end the turn here.
+        // STEP 2 (StatusEffect team): if user fainted from status damage, end the turn
+        // here.
 
         // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
-        //         The enemy always attacks. Until this is written, everyone attacks.
+        // The enemy always attacks. Until this is written, everyone attacks.
 
-        // STEP 4 (Move team): show the three moves, the human picks one (the enemy picks
-        //         at random), then call move.execute(user, target).
-        user.basicAttack(target);   // TEMPORARY: Move team deletes this line
+        // STEP 4 (Move team): show the three moves, the human picks one (the enemy
+        // picks
+        // at random), then call move.execute(user, target).
+        user.basicAttack(target); // TEMPORARY: Move team deletes this line
 
         // STEP 5 (UsableItem team): show the remaining items, the human picks one,
-        //         and uses it on their own Character.
+        // and uses it on their own Character.
     }
 
     /** True if the player's Character is faster. A tie is a coin flip. */
@@ -95,7 +100,10 @@ public class Battle {
         return player.getCharacter().isFainted() || enemy.getCharacter().isFainted();
     }
 
-    /** The Player whose Character is still standing, or null if the battle isn't over. */
+    /**
+     * The Player whose Character is still standing, or null if the battle isn't
+     * over.
+     */
     public Player getWinner() {
         if (enemy.getCharacter().isFainted()) {
             return player;
