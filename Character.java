@@ -210,16 +210,22 @@ public class Character {
     // =====================================================================
 
     public String toString() {
-        // TODO (StatusEffect team and HeldItem team): add a line for your field
         return "\n"
                 + "+---------------------------------------+\n"
-                + "  " + name + "  (" + type + ", level " + level + ")\n"
+                + "|           CHARACTER PROFILE \t\t|\n"
                 + "+---------------------------------------+\n"
-                + "  HEALTH:  " + health + " / " + maxHp + " HP"
-                + (isFainted() ? "  (FAINTED)" : "") + "\n"
-                + "  ATTACK:  " + attack + "\n"
-                + "  SPEED:   " + speed + "\n"
-                + "  HEIGHT:  " + height + " m\n"
+                + "|\t\t\t\t\t|\n"
+                + "|🔷NAME:      " + name + "\t\t\t|\n"
+                + "|🔥TYPE:      " + type + "\t\t\t|\n"
+                + "|🌊LEVEL:     " + level + "\t\t\t|\n"
+                + "|\t\t\t\t\t|\n"
+                + "+---------------------------------------+\n"
+                + "|            Vital Statistics\t\t|\n"
+                + "+---------------------------------------+\n"
+                + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
+                + "|✅STATUS:    " + (!isFainted() ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+                + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
+                + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
     }
 }
