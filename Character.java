@@ -115,6 +115,15 @@ public void setisLegendary(boolean legendary) {
     }
 }
 
+// dsiplays the character's health with battery (if the health is <30, then a red battery shows up but if >30, then a green battery)
+public void printHealth() {
+    if (health >= 30) {
+        System.out.println("🔋 " + name + " Health: " + health);
+    } else {
+        System.out.println("🪫 " + name + " Health: " + health);
+    }
+}
+
 public String toString() {
     return "\n"
             + "+---------------------------------------+\n"

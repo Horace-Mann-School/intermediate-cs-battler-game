@@ -50,7 +50,8 @@ public class Battle {
                 }
             }
 
-            printStatus(c, e);
+            c.printHealth();
+            e.printHealth();
             turnCount++;
         }
 
@@ -71,18 +72,5 @@ public class Battle {
     public int getTurnCount() {
         return turnCount;
     }
-// display each health with a different icon depending on their remaining health (if the health is >30 then it displays a green battery, but if it is <30, then a red battery is dispalyed)
-    public void printStatus(Character c, Enemy e) {
-        if (c.getHealth() >= 30) {
-            System.out.println("🔋 " + c.getName() + " Health: " + c.getHealth());
-        } else {
-            System.out.println("🪫 " + c.getName() + " Health: " + c.getHealth());
-        }
 
-        if (e.getHealth() >= 30) {
-            System.out.println("🔋 " + e.getName() + " Health: " + e.getHealth());
-        } else {
-            System.out.println("🪫 " + e.getName() + " Health: " + e.getHealth());
-        }
-    }
 }
