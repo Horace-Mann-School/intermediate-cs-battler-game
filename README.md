@@ -36,40 +36,6 @@ Each test file prints `PASS` or `FAIL` for each test. Test 0 already passes and 
 
 Until step 4 is written, Battle calls a temporary `basicAttack()` so the game still runs. The Move team deletes it.
 
-Pocket monster turn-based combat game! 
-
-> The assignments from earlier in the year (Character, Enemy, Battle loop) are in [archived/README.md](archived/README.md).
-
-## Running the game
-
-From the project folder:
-
-```sh
-javac -d bin src/*.java
-java -cp bin Runner
-```
-
-To run your team's tests, compile `src/` and your test file together, then run the test class, like so:
-
-```sh
-javac -d bin src/*.java tests/TestMove.java
-java -cp bin TestMove
-```
-
-Each test file prints `PASS` or `FAIL` for each test. Test 0 already passes and shows the pattern. The others are comments that describe the test: you write the code for them.
-
-## How a turn works
-
-`Battle.start()` runs rounds until a Character faints. Each round, the faster Character goes first (a tie is a coin flip). Each fighter's turn is `Battle.takeTurn()`, which has one step for each team:
-
-1. **StatusEffect team:** call `user.canAct()`. If it returns false, skip the turn.
-2. **StatusEffect team:** if the user fainted from status damage, end the turn.
-3. **UsableItem team:** the human chooses 1) Attack or 2) Item. The enemy always attacks.
-4. **Move team:** show the three moves. The human picks one, the enemy picks one at random, then call `move.execute(user, target)`.
-5. **UsableItem team:** show the remaining items. The human picks one and uses it on their own Character.
-
-Until step 4 is written, Battle calls a temporary `basicAttack()` so the game still runs. The Move team deletes it.
-
 Use `Utility.readChoice(input, min, max)` whenever the human picks something. It keeps asking until they type a valid number.
 
 ---
@@ -466,6 +432,7 @@ classDiagram
         +getMove(number: int) Move
         +increaseStat(stat: StatType, amount: int) void
         +applyStatus(effect: StatusEffect) boolean
+        +takeDamage(amount: int) void
     }
 
     class Type {
@@ -526,7 +493,7 @@ classDiagram
     Character "1" --> "1" Type
     Character "1" *-- "0..1" StatusEffect : own copy
     Character "1" o-- "0..1" HeldItem
-    Character "1" *-- "1" Sprite
+    Character "1" *-- "1" Sprite : takeDamage()
     Type --> ElementTypes
     Move --> Type
     Move --> AttackCategories
