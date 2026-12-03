@@ -102,11 +102,19 @@ public class Move {
 
         if (getCategory() == AttackCategories.ATTACK) {
             //ATTACK move
-
+            int damage = (int) ((((power * user.getAttack())/50 + 2) * Type.calculateMultiplier(type, target.getType()))
+            * (0.85 + Math.random() * 0.15));
+            target.takeDamage(damage);
         } else if (getCategory() == AttackCategories.BUFF) {
             //BUFF move
+            user.increaseStat(stat, amount);
+            //stat.name().toLowerCase() makes the enum lowercase
+            System.out.println(user.getName() + "'s " + stat.name().toLowerCase() + " rose!");
         } else if (getCategory() == AttackCategories.INFLICT) {
             //INFLICT move
+            if(target.applyStatus(effect)) {
+                System.out.println("But it failed!");
+            }
         }
     }
 }

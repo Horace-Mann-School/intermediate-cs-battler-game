@@ -69,7 +69,6 @@ public class Battle {
 
         // STEP 4 (Move team): show the three moves, the human picks one (the enemy picks
         //         at random), then call move.execute(user, target).
-        user.basicAttack(target);   // TEMPORARY: Move team deletes this line
 
         // STEP 5 (UsableItem team): show the remaining items, the human picks one,
         //         and uses it on their own Character.

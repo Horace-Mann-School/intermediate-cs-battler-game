@@ -138,17 +138,6 @@ public class Character {
         setHealth(health - amount);
     }
 
-    /**
-     * TEMPORARY so the battle runs on day 1: deals about this Character's attack in
-     * damage.
-     * Move team: delete this method, and its call in Battle, once execute() works.
-     */
-    public void basicAttack(Character target) {
-        int damage = (int) (attack * (0.85 + Math.random() * 0.15));
-        System.out.println(name + " attacks " + target.getName() + " for " + damage + " damage!");
-        target.takeDamage(damage);
-    }
-
     // =====================================================================
     // STUBS: each team replaces the body of its own methods below.
     // =====================================================================
