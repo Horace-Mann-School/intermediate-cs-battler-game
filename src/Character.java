@@ -1,12 +1,6 @@
 /**
  * One fighter in a battle. Both the player's fighter and the enemy's fighter
  * are Characters.
- *
- * The methods at the bottom of this file are STUBS: they compile and return a
- * safe default,
- * so the game runs on day 1. Each team replaces the body of only its own stubs.
- * Do not change a stub's name, parameters, or return type without agreeing with
- * every team.
  */
 public class Character {
 
@@ -18,7 +12,7 @@ public class Character {
     private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
-    // TODO (Sprite): sprite
+    // TODO (Sprites): sprite
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
@@ -229,16 +223,22 @@ public class Character {
     // =====================================================================
 
     public String toString() {
-        // TODO (StatusEffect team and HeldItem team): add a line for your field
         return "\n"
                 + "+---------------------------------------+\n"
-                + "  " + name + "  (" + type + ", level " + level + ")\n"
+                + "|           CHARACTER PROFILE \t\t|\n"
                 + "+---------------------------------------+\n"
-                + "  HEALTH:  " + health + " / " + maxHp + " HP"
-                + (isFainted() ? "  (FAINTED)" : "") + "\n"
-                + "  ATTACK:  " + attack + "\n"
-                + "  SPEED:   " + speed + "\n"
-                + "  HEIGHT:  " + height + " m\n"
+                + "|\t\t\t\t\t|\n"
+                + "|🔷NAME:      " + name + "\t\t\t|\n"
+                + "|🔥TYPE:      " + type + "\t\t\t|\n"
+                + "|🌊LEVEL:     " + level + "\t\t\t|\n"
+                + "|\t\t\t\t\t|\n"
+                + "+---------------------------------------+\n"
+                + "|            Vital Statistics\t\t|\n"
+                + "+---------------------------------------+\n"
+                + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
+                + "|✅STATUS:    " + (!isFainted() ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+                + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
+                + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
     }
 }

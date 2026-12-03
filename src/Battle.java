@@ -30,7 +30,8 @@ public class Battle {
 
         while (!isOver()) {
             System.out.println("\n========== ROUND " + roundNumber + " ==========");
-
+            System.out.print(player.getCharacter());
+            System.out.print(enemy.getCharacter());
             if (playerGoesFirst()) {
                 takeTurn(player, enemy, true);
                 if (!isOver()) {
