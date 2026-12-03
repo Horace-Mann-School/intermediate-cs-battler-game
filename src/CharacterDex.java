@@ -2,6 +2,7 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
+            new Character("Ears", 100, .75, 1, "WATER", 2, 4)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -10,8 +11,11 @@ public class CharacterDex {
                     "   /r )",
                     "  >r./",
                     " / '  ",
-                    "c_/   " // from ms.feng 
-            }
+                    "c_/   " // from ms.feng
+            },
+            new String[] { "\\ '.           .'/",
+                    " \\  \\ .---. .-' /  ", " "
+            } // pokemon eevee - joan stark https://asciiart.website/art/6659 
     };
 
     public static void main(String[] args) {
@@ -28,7 +32,7 @@ public class CharacterDex {
             for (String line : ALL_SPRITES[i]) {
                 System.out.println(line);
             }
-            
+
         }
     }
 }
