@@ -19,7 +19,9 @@ public class Character {
     private int attack;
     private int speed;
 
-    // TODO (Move team): move1, move2, move3
+    private Move move1;
+    private Move move2;
+    private Move move3;
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
 
@@ -158,13 +160,24 @@ public class Character {
      * number.
      */
     public Move getMove(int number) {
-        // TODO (Move team)
-        return null;
+        Utility.validateInRange(number, 1, 3);
+        if (number == 1) {
+            return move1;
+        } else if (number == 2) {
+            return move2;
+        } else {
+            return move3;
+        }
     }
 
     /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
-    public void increaseStat(StatType stat, int amount) {
-        // TODO (Move team)
+    public void increaseStat(StatTypes stat, int amount) {
+        if (stat == StatTypes.ATTACK) {
+            setAttack((int)(attack + (((amount * 0.5)) * attack)));
+        } else if (stat == StatTypes.SPEED) {
+            setSpeed((int)(speed + (((amount * 0.5)) * speed)));
+        }
+        
     }
 
     // ----- UsableItem team -----

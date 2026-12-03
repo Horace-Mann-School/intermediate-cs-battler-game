@@ -31,10 +31,6 @@ public class Move {
     public ElementTypes getType() {
         return type;
     }
-
-    public int getPower() {
-        return power;
-    }
     
     public String getName() {
         return name;
@@ -44,20 +40,9 @@ public class Move {
         return category;
     }
 
-    public double getAccuracy() {
-        return accuracy;
-    }
-
-    public StatTypes getStat() {
-        return stat;
-    }
-
-    public int getAmount() {
-        return amount;
-    }
-
-    public StatusEffect getEffect() {
-        return effect;
+    @Override
+    public String toString() {
+        return getName() + " (" + getType() + ", " + getCategory() + ", " + power + ")";
     }
 
     // ----- mutators -----
@@ -101,4 +86,27 @@ public class Move {
         this.effect = effect;
     }
 
+    // ------ battle methods ------
+
+    public void execute(Character user, Character target) {
+
+        //accuracy check
+        if (Math.random() >= accuracy) {
+            System.out.println(user.getName() + "'s " + getName() + " missed!");
+            return;
+        } else {
+            System.out.println(user.getName() + " used " + getName() + "!");
+        }
+
+        //Check whether the move is an attack, buff, or status move
+
+        if (getCategory() == AttackCategories.ATTACK) {
+            //ATTACK move
+
+        } else if (getCategory() == AttackCategories.BUFF) {
+            //BUFF move
+        } else if (getCategory() == AttackCategories.INFLICT) {
+            //INFLICT move
+        }
+    }
 }
