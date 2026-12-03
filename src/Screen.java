@@ -120,10 +120,12 @@ public class Screen {
     private void draw(char[][] canvas, Sprite sprite, int x, int y) {
         // TODO (Sprites): load the sprite art onto the canvas at (x, y)
         String[] art = {
-                "LOAD",
-                "SPRITE",
-                "o.o",
-                "HERE" };
+                "     \\)/",
+                    "    --v ",
+                    "   /r )",
+                    "  >r./",
+                    " / '  ",
+                    "c_/   " };
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
                 char c = art[row].charAt(col);
