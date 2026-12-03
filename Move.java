@@ -14,8 +14,16 @@ public class Move {
     private int amount;
     private StatusEffect effect;
     
-    public Move() {
-
+    public Move(String name, AttackCategories category, ElementTypes type, 
+        double accuracy, int power, StatTypes stat, int amount, StatusEffect effect) {
+            setName(name);
+            setCategory(category);
+            setType(type);
+            setAccuracy(accuracy);
+            setPower(power);
+            setStat(stat);
+            setAmount(amount);
+            setEffect(effect);
     }
 
     // ----- accessors -----
@@ -55,6 +63,7 @@ public class Move {
     // ----- mutators -----
 
     public void setType(ElementTypes type) {
+        Utility.validateNotNull(type);
         this.type = type;
     }
 
@@ -69,6 +78,7 @@ public class Move {
     }
 
     public void setCategory(AttackCategories category) {
+        Utility.validateNotNull(category);
         this.category = category;
     }
 
