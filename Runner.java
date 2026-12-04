@@ -11,7 +11,13 @@ public class Runner {
 
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
-        // TODO (Move team): give each Character three moves
+        sproutle.setMove(1,null,null,null,0,0,null,0,null);
+        sproutle.setMove(2,null,null,null,0,0,null,0,null);
+        sproutle.setMove(3,null,null,null,0,0,null,0,null);
+        emberpup.setMove(1,null,null,null,0,0,null,0,null);
+        emberpup.setMove(2,null,null,null,0,0,null,0,null);
+        emberpup.setMove(3,null,null,null,0,0,null,0,null);
+
         // TODO (HeldItem team): give each Character a held item
 
         Player you = new Player("You", sproutle);
