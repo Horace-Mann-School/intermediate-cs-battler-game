@@ -1,12 +1,6 @@
 /**
  * One fighter in a battle. Both the player's fighter and the enemy's fighter
  * are Characters.
- *
- * The methods at the bottom of this file are STUBS: they compile and return a
- * safe default,
- * so the game runs on day 1. Each team replaces the body of only its own stubs.
- * Do not change a stub's name, parameters, or return type without agreeing with
- * every team.
  */
 public class Character {
 
@@ -36,6 +30,7 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
+        // TODO (Sprite): can choose a default sprite
     }
 
     // ----- accessors -----
@@ -136,6 +131,7 @@ public class Character {
         Utility.validateNonNegative(amount);
         // TODO (HeldItem team): reduce amount with the held item before subtracting
         setHealth(health - amount);
+        // TODO (Sprites): animate the hit for the sprites
     }
 
     // =====================================================================
@@ -226,20 +222,37 @@ public class Character {
     public void setHeldItem(HeldItem item) {
         // TODO (HeldItem team)
     }
+    
+    // ------ Sprite ------ 
+    public Sprite getSprite() {
+        // TODO (Sprites)
+        return null;
+    }
+
+    /** Gives this Character new art. */
+    public void setSprite(Sprite sprite) {   
+        // TODO (Sprites): and make sure you validate! 
+    }
 
     // =====================================================================
 
     public String toString() {
-        // TODO (StatusEffect team and HeldItem team): add a line for your field
         return "\n"
                 + "+---------------------------------------+\n"
-                + "  " + name + "  (" + type + ", level " + level + ")\n"
+                + "|           CHARACTER PROFILE \t\t|\n"
                 + "+---------------------------------------+\n"
-                + "  HEALTH:  " + health + " / " + maxHp + " HP"
-                + (isFainted() ? "  (FAINTED)" : "") + "\n"
-                + "  ATTACK:  " + attack + "\n"
-                + "  SPEED:   " + speed + "\n"
-                + "  HEIGHT:  " + height + " m\n"
+                + "|\t\t\t\t\t|\n"
+                + "|🔷NAME:      " + name + "\t\t\t|\n"
+                + "|🔥TYPE:      " + type + "\t\t\t|\n"
+                + "|🌊LEVEL:     " + level + "\t\t\t|\n"
+                + "|\t\t\t\t\t|\n"
+                + "+---------------------------------------+\n"
+                + "|            Vital Statistics\t\t|\n"
+                + "+---------------------------------------+\n"
+                + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
+                + "|✅STATUS:    " + (!isFainted() ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+                + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
+                + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
     }
 }
