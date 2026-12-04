@@ -16,15 +16,24 @@ public StatusEffect(StatusTypes type, int turnsRemaining, int damagePerTurn, dou
 
 public boolean onTurnStart(Character c){
     return false;
+    
 
 }
 
 public boolean isExpired(){
     return false;
+    if(turnsRemaining <= 0){
+        return true;
+    }
 }
 
 public int getTurnsRemaining(){
     return 0;
+
+}
+
+public StatusTypes type(){
+
 }
 
 @Override
