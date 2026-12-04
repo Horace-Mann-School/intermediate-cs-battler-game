@@ -4,7 +4,32 @@
  * and TestHeldItem.java for the scenarios your class must pass.
  */
 public class HeldItem {
-
     // TODO (HeldItem team): instance variables, constructor(s), methods, toString()
+    private String name;
+    private double attackMultiplier = 1.0;
+    private double damageReduction = 0.0;
+    private StatusTypes protectsAgainst;
 
+    public HeldItem(String name, double attackMultiplier, double damageReduction, StatusTypes protectsAgainst) {
+        this.name = name;
+        this.attackMultiplier = attackMultiplier;
+        this.damageReduction = damageReduction;
+        this.protectsAgainst = protectsAgainst;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int modifyAttack(int damage) {
+        return (int)(damage * attackMultiplier);
+    }
+
+    public int modifyDefense(int damage) {
+        return (int)(damage * (1 - damageReduction));
+    }
+
+    public boolean blocksStatus(StatusEffect effect) {
+
+    }
 }
