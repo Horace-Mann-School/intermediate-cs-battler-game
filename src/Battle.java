@@ -13,6 +13,8 @@ public class Battle {
     private Player enemy; // the computer, which picks at random
     private Scanner input;
     private int roundNumber;
+    // TODO: Battle has a Screen to handle UI
+    private Screen screen;
 
     public Battle(Player player, Player enemy) {
         Utility.validateNotNull(player);
@@ -21,6 +23,7 @@ public class Battle {
         this.enemy = enemy;
         this.input = new Scanner(System.in);
         this.roundNumber = 1;
+        this.screen = new Screen(player, enemy);
     }
 
     /** Runs rounds until one Character faints, then announces the winner. */
@@ -29,9 +32,10 @@ public class Battle {
 
         while (!isOver()) {
             System.out.println("\n========== ROUND " + roundNumber + " ==========");
-            System.out.print(player.getCharacter());
-            System.out.print(enemy.getCharacter());
-
+            // System.out.print(player.getCharacter());
+            // System.out.print(enemy.getCharacter());
+            screen.render();
+            Screen.pause(90);
             if (playerGoesFirst()) {
                 takeTurn(player, enemy, true);
                 if (!isOver()) {
@@ -46,6 +50,7 @@ public class Battle {
             roundNumber++;
         }
 
+        // TODO (Sprite): render screen
         System.out.println("\nBattle over!");
         System.out.println("The winner is " + getWinner().getName() + "!");
     }
@@ -60,6 +65,7 @@ public class Battle {
     private void takeTurn(Player attacker, Player defender, boolean isHuman) {
         Character user = attacker.getCharacter();
         Character target = defender.getCharacter();
+        // TODO (Sprite): render screen
         System.out.println("\n-- " + user.getName() + "'s turn --");
 
         // STEP 1 (StatusEffect team): call user.canAct(). If it returns false, the turn

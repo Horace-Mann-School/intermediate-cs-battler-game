@@ -14,7 +14,9 @@ replay_pid*
 # ==========================================
 # Visual Studio Code Settings
 # ==========================================
-.vscode/
+.vscode/*
+!.vscode/settings.json
+# allows for workspace specific settings to be shared with the team
 .code-workspace
 
 # ==========================================
