@@ -5,6 +5,36 @@
  */
 public class StatusEffect {
 
+    private StatusTypes type;
+    private int turnsRemaining;
+    private int damagePerTurn;
+    private double selfHitChance;
+
+public StatusEffect(StatusTypes type, int turnsRemaining, int damagePerTurn, double selfHitChange){
+
+}
+
+public boolean onTurnStart(Character c){
+    return false;
+
+}
+
+public boolean isExpired(){
+    return false;
+}
+
+public int getTurnsRemaining(){
+    return 0;
+}
+
+@Override
+public String toString() {
+    // TODO Auto-generated method stub
+    return super.toString();
+}
+
+
+
     // TODO (StatusEffect team): instance variables, constructor(s), methods, toString()
 
 }

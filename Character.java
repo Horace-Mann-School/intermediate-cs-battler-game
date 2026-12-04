@@ -19,7 +19,6 @@ public class Character {
     private int attack;
     private int speed;
 
-    // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
 
