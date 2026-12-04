@@ -32,4 +32,9 @@ public class HeldItem {
     public boolean blocksStatus(StatusEffect effect) {
 
     }
+
+    public String toString() {
+        String item = name + "";
+        return item;
+    }
 }
