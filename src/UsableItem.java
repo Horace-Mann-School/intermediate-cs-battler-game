@@ -39,7 +39,12 @@ public class UsableItem {
             }
         }
         public String toString(){ 
-            if(); 
+            if(itemType == ItemType.HEAL){
+                return name + "(heals " + amount + "hp)";
+            }else if (itemType == ItemType.BUFF){
+                return name + "(+" + amount + stat;
+            }
+            return name;
+        } 
 
         } 
-    }
