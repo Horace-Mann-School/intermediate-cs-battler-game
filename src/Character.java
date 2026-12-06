@@ -170,7 +170,11 @@ public class Character {
      * healed.
      */
     public void heal(int amount) {
-        // TODO (UsableItem team)
+        health += amount;
+        if(health > maxHp){
+            health = maxHp;
+        }
+        System.out.println("Character's New Health: " + health); 
     }
 
     // ----- StatusEffect team -----
