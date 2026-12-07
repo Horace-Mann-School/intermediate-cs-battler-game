@@ -3,8 +3,8 @@ public class CharacterDex {
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Ears", 100, .75, 1, "WATER", 2, 4),
-            new Character("Woodstock", 100, 1.0, 1, "WIND", 1, 25),
-            new Character("Batterina", 100, 1.0, 2, "WIND", 4, 10)
+            new Character("Woodstock", 100, 1.0, 1, "GRASS", 1, 25),
+            new Character("Batterina", 100, 1.0, 2, "FIRE", 4, 10)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -20,16 +20,16 @@ public class CharacterDex {
             }, // pokemon eevee - joan stark https://asciiart.website/art/6659 
 
             new String[] {
-            "       ", //Woodstock
+            "       ", //Original ASCII art by Sofia Cafagna / Woodstock (from Peanuts by Charles M. Schulz) 
             " _(\\(_",
             " <  '_)",
             "   ) (",
             "  </  )",
-            "   √√",
+            "   √√", 
             },
         
             new String[] {
-            "       ", //bat
+            "       ", //Original ASCII art by Sofia Cafagna / Batterina
             "    (\\_/\\",
             "\\\\ ( '_>')",
             "  \\( <  /",
