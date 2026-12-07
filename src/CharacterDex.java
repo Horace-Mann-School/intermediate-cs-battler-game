@@ -4,7 +4,7 @@ public class CharacterDex {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Ears", 100, .75, 1, "WATER", 2, 4),
             new Character("Slug", 80, .5, 1, "GRASS", 200, 150),
-            new Character("Worm of Doom", 1, 0.5, 1, "FIRE", 255, 10),
+            new Character("Worm of Doom", 1, 0.5, 1, "FIRE", 255, 255),
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -21,8 +21,8 @@ public class CharacterDex {
             new String[]{
             " \\     /",
              "  o   o ",
-              "/     \\ ", 
-            " (       ) ", 
+             " /     \\ ", 
+            "(       ) ", 
              "--------- ~~~~ " //from Lark Deaton      
             } ,
             new String[]{
