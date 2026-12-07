@@ -28,7 +28,7 @@ public StatusEffect(StatusTypes type, int turnsRemaining, int damagePerTurn, dou
     this.type = type;
     this.turnsRemaining = turnsRemaining;
     this.damagePerTurn = damagePerTurn;
-    this.selfHitChance = selfHitChance
+    this.selfHitChance = selfHitChance;
 
 }
 
@@ -39,14 +39,14 @@ public boolean onTurnStart(Character c){
     if (type == StatusTypes.POISON){
 
         c.takeDamage(damagePerTurn);
-        System.out.println(c.getName() + "is poisoned!🤮");
+        System.out.println(c.getName() + " is hurt by poison!🤮");
 
         return true;
 
     }
 
     if(type == StatusTypes.SLEEP) {
-        System.out.println(c.getName() + "is asleep😴");
+        System.out.println(c.getName() + "is fast asleep😴");
         return false;
 
 
@@ -56,13 +56,18 @@ public boolean onTurnStart(Character c){
         if (Math.random() < selfHitChance){
             c.takeDamage(damagePerTurn);
 
-        System.out.println(c.getName() + "hurt in confusion");
+        System.out.println(c.getName() + " is hurt in confusion");
         return false;
     
     } else {
-        
+
         return true;
 
+    }
+
+}
+
+return true;
 }
         
 
@@ -79,13 +84,12 @@ public int getTurnsRemaining(){
 
 }
 
-public StatusTypes type(){
+public StatusTypes getType(){
     return type;
 }
 
 @Override
 public String toString() {
-    POISON
     // TODO Auto-generated method stub
     return type + "(" + turnsRemaining + "turns left)";
 }
