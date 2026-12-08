@@ -4,7 +4,7 @@ public class CharacterDex {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Ears", 100, .75, 1, "WATER", 2, 4),
             new Character("Woodstock", 100, 1.0, 1, "GRASS", 1, 25),
-            new Character("Tartufo", 100, 1.0, 2, "WATER", 5, 2)
+            new Character("Tartufo", 100, 1.0, 2, "WATER", 10, 2)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -30,14 +30,14 @@ public class CharacterDex {
         
             new String[] { 
             "      \\\\_______       ", //Original ASCII art by Sofia Cafagna / Tartufo
-            "       /=======\\|     ",
+            "       /=======\\     ",
             "      |  -   -  |     ",
             "       \\  ###  /      ",
             "        XXXXXXX       ",
             " /XXXXX/       \\XXXXX\\",
             " |   /     _     \\   |",
             " |  /     |@|     \\  |",
-            " | X      -       X |",
+            " | X       -       X |",
             " | X               X |",
             " | X               X |",
             " | X_______________X |",
@@ -45,8 +45,9 @@ public class CharacterDex {
             "    \\             //   ",
             "   / \\           / \\  ",
             "  /   XX       XX   \\ ",
-            " (    / XXXXXXX \\   ) ",
-            "  XXXX           XXXX "
+            " (    / XXXXXXX \\    ) ",
+            "  XXXX           XXXX ",
+            "                         "
             
             }
     };
