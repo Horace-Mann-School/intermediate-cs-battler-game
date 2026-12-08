@@ -61,6 +61,9 @@ if (attacking == ElementTypes.FIRE) {
     }
 }
 
+public String toString() {
+    return element.toString();
+}
 
 }
 
