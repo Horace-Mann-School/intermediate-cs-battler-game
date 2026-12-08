@@ -30,11 +30,24 @@ public class HeldItem {
     }
 
     public boolean blocksStatus(StatusEffect effect) {
-
+        if (effect != null && effect == protectsAgainst) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public String toString() {
-        String item = name + "";
+        String info;
+        if (attackMultiplier > 1.0) {
+            info = " does " + attackMultiplier*100 + "& damage)";
+        } else if (damageReduction > 0.0) {
+            info = " (blocks " + damageReduction*100 + "% damage)";
+        } else if (protectsAgainst != null) {
+            info = " (blocks attacks from " + protectsAgainst + ")";
+        }
+
+        String item = name + info;
         return item;
     }
 }
