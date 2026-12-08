@@ -30,7 +30,7 @@ public class CharacterDex {
         " * /---\\ *",
         "  * \\-/ *",
         "   *****"
-//from ascii art assignment - original from me
+//from ascii art assignment - original from Iva
     },
 
     new String[] {  
@@ -42,7 +42,7 @@ public class CharacterDex {
         " |         | ",
         "-------------",
         "|||||||||||||"
-//original art by me
+//original art by Iva
     }
 };
 
