@@ -3,7 +3,7 @@ public class CharacterDex {
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Magikarp", 20, .9, 1, "WATER", 10, 80),
-            new Character("Torchic", 20, .9, 1, "WATER", 10, 80)
+            new Character("Torchic", 45, .4, 1, "FIRE", 60, 45)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
