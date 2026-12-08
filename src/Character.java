@@ -12,6 +12,7 @@ public class Character {
     private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
+    
     // TODO (Sprites): sprite
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
