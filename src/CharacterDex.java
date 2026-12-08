@@ -2,6 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
+            new Character("Dog", 100, 1.0, 3, "FIRE", 10, 15),
+            new Character("Flying Cat", 100, 0.75, 3, "WATER", 7, 20),
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -10,7 +12,27 @@ public class CharacterDex {
                     "   /r )",
                     "  >r./",
                     " / '  ",
-                    "c_/   " // from ms.feng 
+                    "c_/   ", // from ms.feng
+            },
+            new String[] {
+                    "        ,___    ",
+                    "   ___/     \\   ",
+                    " o|    0  ## )  ",
+                    "   \\___  |## )  ",
+                    "      /   \\     ",
+                    "      |   |#|-- ",
+                    "       \\  \\#|\\-)",
+                    "     __| |      ",
+                    "     /_____|    ", // from jane
+            },
+            new String[] {
+                    "        ______________     ",
+                    "___----/ ___________  \\    ",
+                    "___----| | o  *  /\\_|_|_/\\ ",
+                    "___--/ | |*  o  /         \\",
+                    "___--\\_| |______| 0  ^  0 |",
+                    "___----\\_________\\_______/ ",
+                    "       |_/|_|     |_| |_|  ", // from jane
             }
     };
 
