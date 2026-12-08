@@ -5,5 +5,6 @@
  * Calls Screen's render() and pause() for the animateHit()
  */
 public class Sprite {
-    // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
+    
+
 }
