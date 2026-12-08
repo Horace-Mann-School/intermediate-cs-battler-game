@@ -3,7 +3,7 @@ public class CharacterDex {
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Ears", 100, .75, 1, "WATER", 2, 4),
-            new Character("Turtle", 100, 1.25, 1, "WATER", 3, 3), //what does this mean do i just add the heigh, why is it in decimals
+            new Character("Turtle", 100, 1.25, 1, "WATER", 3, 3), 
             new Character("Fish", 100, 1.0, 1, "WATER", 4, 2)
     };
     public static final String[][] ALL_SPRITES = {
@@ -61,5 +61,3 @@ public class CharacterDex {
         }
     }
 }
-//add your characters there add your string arrays there 
-//control f for the TODOs
