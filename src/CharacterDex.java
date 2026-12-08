@@ -2,7 +2,9 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
-            new Character("Ears", 100, .75, 1, "WATER", 2, 4)
+            new Character("Ears", 100, .75, 1, "WATER", 2, 4),
+            new Character("Turtle", 100, 1.25, 1, "WATER", 3, 3), 
+            new Character("Fish", 100, 1.0, 1, "WATER", 4, 2)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -15,8 +17,31 @@ public class CharacterDex {
             },
             new String[] { "\\ '.           .'/",
                     " \\  \\ .---. .-' /  ", " "
-            } // pokemon eevee - joan stark https://asciiart.website/art/6659 
+            }, // pokemon eevee - joan stark https://asciiart.website/art/6659 
+            new String[] {
+                    "   ___",
+                    "  /@ @\\",
+                    "  \\   /",
+                    "__//|\\\\__",
+                    "/ /\\|//\\ \\",
+                    "\\/\\/|\\\\/\\/",
+                    "  \\\\|//",
+                    "   //\\\\ "
+            },//turtle - viola cafagna - original art
+            new String[] {
+                    "     O",
+                    "    O",
+                    "  /\\/\\",
+                    " / @  \\",
+                    " \\    /",
+                    "  \\  /",
+                    "  /  \\",
+                    " /    \\ ",
+                    " ------"
+            }//fish - viola cafagna - original art
     };
+
+
 
     public static void main(String[] args) {
         System.out.println("Available Characters:");
