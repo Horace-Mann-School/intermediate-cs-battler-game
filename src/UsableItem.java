@@ -27,8 +27,6 @@ public class UsableItem {
         public ItemType getItemType(){
             return itemType;
         }
-        //validators
-
         public void use(Character target){ 
             if (itemType == ItemType.HEAL){
                 target.heal(amount);
