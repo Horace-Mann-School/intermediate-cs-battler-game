@@ -26,8 +26,10 @@ public class CharacterDex {
              "--------- ~~~~ " //from Lark Deaton      
             } ,
             new String[]{
-            " ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ (`o   o')",
-            " ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  (   V   )",    
+            "     _____",
+            " ___/ ___ \\__ ",
+            "(_((_/   \\__o)" ,
+                //from reddit user StoneStoryRPG on their post: https://www.reddit.com/r/IndieDev/comments/eozmpl/ascii_wurm_walk_cycle/
             
             }
     };
