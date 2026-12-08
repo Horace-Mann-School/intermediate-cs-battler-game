@@ -8,8 +8,6 @@ Pocket monster turn-based combat game!
 
 ## Running the game
 
-From the project folder:
-
 ```sh
 javac -d bin src/*.java
 java -cp bin Runner
@@ -23,6 +21,15 @@ java -cp bin TestMove
 ```
 
 Each test file prints `PASS` or `FAIL` for each test. Test 0 already passes and shows the pattern. The others are comments that describe the test: you write the code for them.
+
+## CharacterDex 
+
+You can print a database of all Characters in CharacterDex. This will eventually be a separate program that you can sort and filter through all the characters.
+
+```sh
+javac -d bin src/*.java
+java -cp bin CharacterDex
+```
 
 ## How a turn works
 
@@ -122,6 +129,7 @@ classDiagram
 ```
 
 - A Character has up to 3 moves. `getMove(number)` returns move 1, 2, or 3, and throws an `IllegalArgumentException` for any other number.
+- `maxHp`, `attack`, and `speed` should be set in the range of 0 to 255. 
 
 ### Type
 
@@ -368,7 +376,8 @@ classDiagram
         +getArt() String[]
         +getWidth() int
         +getHeight() int
-        +setOffset(dx: int, dy: int) void
+        +getOffsetX() int
+        +getOffsetY() int
         +animateHit() void
     }
 
@@ -481,6 +490,8 @@ classDiagram
 
     class Sprite {
         +animateHit() void
+        +getOffsetX() int
+        +getOffsetY() int
     }
 
     Battle "1" o-- "2" Player
@@ -505,7 +516,7 @@ classDiagram
     UsableItem --> ItemCategory
     UsableItem --> StatType
     UsableItem ..> Character : used on
-    Sprite ..> Screen : animateHit
+    Sprite ..> Screen : animateHit, getOffsetX/Y
 ```
 
 **Key:** `*--` composition (owned) · `o--` aggregation (held) · `-->` association · `..>` dependency · `<..` "example of" (the example points up to its class) · `$` static
