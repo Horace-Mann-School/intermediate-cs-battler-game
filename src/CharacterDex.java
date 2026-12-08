@@ -3,8 +3,8 @@ public class CharacterDex {
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Ears", 100, .75, 1, "WATER", 2, 4),
-            new Character("Woodstock", 100, 1.0, 1, "GRASS", 1, 25),
-            new Character("Tartufo", 100, 1.0, 2, "WATER", 10, 2)
+            new Character("Woodstock", 100, 1.0, 1, "GRASS", 5, 15),
+            new Character("Tartufo", 100, 50.0, 3, "WATER", 20, 4)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
