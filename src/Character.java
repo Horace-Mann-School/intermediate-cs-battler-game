@@ -170,7 +170,7 @@ public class Character {
      * healed.
      */
     public void heal(int amount) {
-        if (health < 0) {
+        if (health > 0) {
             health += amount;
             if (health > maxHp) {
                 health = maxHp;
