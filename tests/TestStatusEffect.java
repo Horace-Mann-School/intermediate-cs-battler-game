@@ -1,3 +1,5 @@
+import javax.net.ssl.SSLEngineResult.Status;
+
 /**
  * Tests for the StatusEffect team. Run this file on its own before you merge.
  *
@@ -15,7 +17,11 @@ public class TestStatusEffect {
         check("new Character is not fainted", !sample.isFainted());
 
         // Test 1: poison (5 turns, 8 damage) lowers health by 8 and onTurnStart returns true
-
+        
+        StatusEffect poison = new StatusEffect(StatusTypes, 5, 8, 0);
+        check(" ", !poison.onTurnStart(Character));
+    
+        
         // Test 2: sleep makes onTurnStart return false and does no damage
 
         // Test 3: confused with selfHitChance 1.0 always does damage and returns false

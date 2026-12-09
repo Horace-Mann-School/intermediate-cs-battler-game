@@ -189,7 +189,7 @@ public class Character {
         return false;
     }
 
-    status = new StatusEffect(effect);
+    status = new StatusEffect(StatusTypes., int , int, double );
 
     return true;
     }
