@@ -3,6 +3,7 @@ public class CharacterDex {
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
             new Character("Voltorb", 120, 0.5, 50, "ELECTRIC", 35, 95),
+            new Character("Azurill", 165, 0.2, 75, "WATER", 50, 45)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -24,6 +25,17 @@ public class CharacterDex {
                 "   \\               /",
                 "    '-.         .-' " ,
                 "       '-------' "       // from Ella Yang
+            },
+
+            new String[] {
+                "   ,-.       ,-.              ",
+                "  (   )-----(   )             ",
+                "   / '       ` \\              ",
+                "  /,-.@     @,-.\\             ",
+                " ((   )  O  (   ))    |\\,---. ",
+                "  \\`-'       `-'/\\ |\\ |(     )",
+                "   `.         ,'  \\| `| `---' ",
+                "     '-------'                " // from Ella Yang
             }
     };
 
