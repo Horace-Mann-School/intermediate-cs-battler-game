@@ -71,8 +71,26 @@ public class Battle {
         // STEP 1 (StatusEffect team): call user.canAct(). If it returns false, the turn
         // is skipped.
 
+        boolean canAct = user.canAct();
+
+        if(user.canAct()) {
+            return;
+        }
+
+        if(!canAct) {
+            return;
+        }
+
         // STEP 2 (StatusEffect team): if user fainted from status damage, end the turn
         // here.
+
+        if (user.isFainted()) {
+            return;
+        }
+
+        if(!canAct) {
+            return;
+        }
 
         // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
         // The enemy always attacks. Until this is written, everyone attacks.
