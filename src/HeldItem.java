@@ -40,7 +40,7 @@ public class HeldItem {
     public String toString() {
         String info;
         if (attackMultiplier > 1.0) {
-            info = " does " + attackMultiplier*100 + "& damage)";
+            info = " does " + attackMultiplier*100 + "% damage)";
         } else if (damageReduction > 0.0) {
             info = " (blocks " + damageReduction*100 + "% damage)";
         } else if (protectsAgainst != null) {
