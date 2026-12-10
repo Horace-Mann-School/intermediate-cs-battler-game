@@ -9,7 +9,7 @@ public class Character {
     private int maxHp;
     private double height;
     private int level;
-    private String type; // TODO (Type team): change to Type
+    private Type type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
 
@@ -21,7 +21,7 @@ public class Character {
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
-            String type, int attack, int speed) {
+            Type type, int attack, int speed) {
         setName(name);
         setMaxHp(maxHp);
         this.health = maxHp;
@@ -55,7 +55,7 @@ public class Character {
         return level;
     }
 
-    public String getType() { // TODO (Type team): return a Type
+    public Type getType() { // TODO (Type team): return a Type
         return type;
     }
 
@@ -109,10 +109,10 @@ public class Character {
         this.level = level;
     }
 
-    public void setType(String type) { // TODO (Type team): take a Type
-        Utility.validateNotNull(type);
-        this.type = type;
-    }
+    public void setType(Type type) {
+    Utility.validateNotNull(type);
+    this.type = type;
+}
 
     public void setAttack(int attack) {
         Utility.validateNonNegative(attack);
@@ -156,14 +156,14 @@ public class Character {
     }
 
     //to set the character's move, number is which move and then all the inputs
-    public void setMove(int number, String name, AttackCategories category, ElementTypes type, 
+    public void setMove(int number, String name, MoveTypes moveType, ElementTypes type, 
         double accuracy, int power, StatTypes stat, int amount, StatusEffect effect) {
             if (number == 1) {
-            move1 = new Move(name, category, type, accuracy, power, stat, amount, effect);
+            move1 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
         } else if (number == 2) {
-            move2 = new Move(name, category, type, accuracy, power, stat, amount, effect);
+            move2 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
         } else {
-            move3 = new Move(name, category, type, accuracy, power, stat, amount, effect);
+            move3 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
         }
         }
 
