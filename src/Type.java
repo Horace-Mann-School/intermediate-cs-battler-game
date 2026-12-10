@@ -55,7 +55,7 @@ if (attacking == ElementTypes.FIRE) {
     double multiplier = calculateMultiplier(attacking, defending);
 //prints effectiveness of attack (effective = 2.0, not effective = 0.5 and returns no message for 1.0)
     if (multiplier == 2.0) {
-        System.out.println("It's SUPA effective ⭐️!");
+        System.out.println("It's super effective ⭐️!");
     } else if (multiplier == 0.5) {
         System.out.println("It's not very effective 🤨...");
     }

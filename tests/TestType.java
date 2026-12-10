@@ -1,42 +1,102 @@
-/**
- * Tests for the Type team. Run this file on its own before you merge.
- *
- * For each test: build the objects you need, call your method, and use check()
- * to print PASS or FAIL. Test 0 shows the pattern using code that's already provided.
- */
+
 public class TestType {
 
-    public static void main(String[] args) {
-        // Test 0 (example): a new Character starts at full health
-        Character sample = new Character("Sample", 100, 1.0, 1, "FIRE", 10, 10);
-        check("new Character starts at full health", sample.getHealth() == 100);
+      public static void main(String[] args) {
 
-        // Test 1: calculateMultiplier(FIRE, GRASS) returns 2.0
+        // Test 0: A new Character starts at full health
+         Character sample = new Character(
+                  "Sample", 100, 1.0, 1,
+                  new Type(ElementTypes.FIRE), 10, 10);
 
-        // Test 2: calculateMultiplier(GRASS, FIRE) returns 0.5
+         check("new Character starts at full health",
+                  sample.getHealth() == 100);
 
-        // Test 3: calculateMultiplier(WATER, WATER) returns 1.0
+        // Test 1: F beats G
+         check("FIRE vs GRASS = 2.0",
+                  Type.calculateMultiplier(
+                        ElementTypes.FIRE, ElementTypes.GRASS) == 2.0);
 
-        // Test 4: all nine attacking/defending pairs match the type chart in the handout
+        // Test 2: G is weak against F
+         check("GRASS vs FIRE = 0.5",
+                  Type.calculateMultiplier(
+                        ElementTypes.GRASS, ElementTypes.FIRE) == 0.5);
 
-        // Test 5: printTypeInteraction(FIRE, GRASS) prints "It's super effective!"
-        //         (no check() here: run it and read the output)
+        // Test 3: W vs W = 1.0
+         check("WATER vs WATER = 1.0",
+                  Type.calculateMultiplier(
+                        ElementTypes.WATER, ElementTypes.WATER) == 1.0);
 
-        // Test 6: printTypeInteraction(FIRE, FIRE) prints nothing
+        // Test 4: all nine combos
+         check("FIRE vs FIRE = 1.0",
+                  Type.calculateMultiplier(ElementTypes.FIRE, ElementTypes.FIRE) == 1.0);
 
-        // Test 7: new Type(ElementTypes.WATER).getElement() returns WATER
+         check("FIRE vs WATER = 0.5",
+                  Type.calculateMultiplier(ElementTypes.FIRE, ElementTypes.WATER) == 0.5);
 
-        // Test 8: new Type(null) throws an IllegalArgumentException
-        //         (hint: put it in a try block and call check() in the catch)
+         check("FIRE vs GRASS = 2.0",
+                  Type.calculateMultiplier(ElementTypes.FIRE, ElementTypes.GRASS) == 2.0);
 
-        // Test 9: toString() of a FIRE Type returns "FIRE"
+         check("WATER vs FIRE = 2.0",
+                  Type.calculateMultiplier(ElementTypes.WATER, ElementTypes.FIRE) == 2.0);
 
-        // Test 10 (after your Character changes): a Character made with
-        //          new Type(ElementTypes.GRASS) returns a Type whose element is GRASS
-    }
+         check("WATER vs WATER = 1.0",
+                  Type.calculateMultiplier(ElementTypes.WATER, ElementTypes.WATER) == 1.0);
 
-    /** Prints PASS or FAIL next to the test's name. */
-    private static void check(String testName, boolean passed) {
-        System.out.println((passed ? "PASS  " : "FAIL  ") + testName);
-    }
+         check("WATER vs GRASS = 0.5",
+                  Type.calculateMultiplier(ElementTypes.WATER, ElementTypes.GRASS) == 0.5);
+
+         check("GRASS vs FIRE = 0.5",
+                  Type.calculateMultiplier(ElementTypes.GRASS, ElementTypes.FIRE) == 0.5);
+
+         check("GRASS vs WATER = 2.0",
+                  Type.calculateMultiplier(ElementTypes.GRASS, ElementTypes.WATER) == 2.0);
+
+         check("GRASS vs GRASS = 1.0",
+                  Type.calculateMultiplier(ElementTypes.GRASS, ElementTypes.GRASS) == 1.0);
+
+        // Test 5: Super effective message
+         System.out.println("\nTest 5: Expected: It's super effective!");
+         Type.printTypeInteraction(ElementTypes.FIRE, ElementTypes.GRASS);
+
+        // Test 6: no message
+         System.out.println("\nTest 6: Expected: No message below");
+         Type.printTypeInteraction(ElementTypes.FIRE, ElementTypes.FIRE);
+
+        // Test 7: getElement()
+         Type water = new Type(ElementTypes.WATER);
+
+         check("getElement returns WATER",
+                  water.getElement() == ElementTypes.WATER);
+
+        // Test 8: Null constructor validation
+         boolean exceptionThrown = false;
+
+         try {
+            new Type(null);
+         } catch (IllegalArgumentException e) {
+            exceptionThrown = true;
+         }
+
+         check("Type(null) throws IllegalArgumentException",
+                  exceptionThrown);
+
+        // Test 9: toString()
+         Type fire = new Type(ElementTypes.FIRE);
+
+         check("FIRE Type toString returns FIRE",
+                  fire.toString().equals("FIRE"));
+
+        // Test 10: Character stores a Type correctly
+         Character grass = new Character(
+                  "Grass", 100, 1.0, 1,
+                  new Type(ElementTypes.GRASS), 10, 10);
+
+         check("Character stores GRASS Type",
+                  grass.getType().getElement() == ElementTypes.GRASS);
+      }
+
+      private static void check(String testName, boolean passed) {
+         System.out.println(
+            (passed ? "PASS  " : "FAIL  ") + testName);
+      }
 }
