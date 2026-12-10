@@ -16,7 +16,7 @@ public class Character {
     // TODO (Sprites): sprite
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
-    // TODO (HeldItem team): heldItem
+    private String heldItem;
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
