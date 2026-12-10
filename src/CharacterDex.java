@@ -2,7 +2,9 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
-            new Character("Ears", 100, .75, 1, "WATER", 2, 4)
+            new Character("Ears", 100, .75, 1, "WATER", 2, 4),
+            new Character("Pumpkin", 100, 1.5, 1, "GRASS", 2, 3),
+            new Character("Frog-Bacteria", 100, .75, 1, "WATER", 1, 6)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
@@ -15,8 +17,34 @@ public class CharacterDex {
             },
             new String[] { "\\ '.           .'/",
                     " \\  \\ .---. .-' /  ", " "
-            } // pokemon eevee - joan stark https://asciiart.website/art/6659 
-    };
+            }, // pokemon eevee - joan stark https://asciiart.website/art/6659 
+
+            new String[] {  
+        "     /\\",
+        "     ||",
+        "   *****",
+        "  *     *",
+        " *(#) (#)*",
+        "*         *",
+        "*    L    *",
+        " * /---\\ *",
+        "  * \\-/ *",
+        "   *****"
+//from ascii art assignment - original from Iva
+    },
+
+    new String[] {  
+        "   ^     ^   ",
+        "   @     @   ",
+        " ( ------- ) ",
+        " (         ) ",
+        "  ( >   < )  ",
+        " |         | ",
+        "-------------",
+        "|||||||||||||"
+//original art by Iva
+    }
+};
 
     public static void main(String[] args) {
         System.out.println("Available Characters:");
