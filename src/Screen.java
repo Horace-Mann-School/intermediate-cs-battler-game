@@ -41,6 +41,9 @@ public class Screen {
         this.player = player;
         this.enemy = enemy;
         this.log = new ArrayList<String>();
+        // TODO (Sprites): you have to give THIS SCREEN to each sprite so it can make render animations. 
+        // find both sprites by looking at the player.
+        // for example: sprite.setScreen(this);
 
         // From now on, everything printed still goes to the terminal, and a copy of
         // each line is saved to the log.
