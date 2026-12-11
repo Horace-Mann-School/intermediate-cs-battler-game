@@ -25,18 +25,21 @@ public class Battle {
         this.roundNumber = 1;
         this.screen = new Screen(player, enemy);
     }
-     public void scannerPrompt(){
+     public int scannerPrompt(){
         //method scannerPrompt() asks user to choose between attack and item
         System.out.println("You may choose to attack the opponent or to use an item. Type '1' for the first option and '2' for the second.");
         int option = input.nextInt();
         if(option == 1){
             System.out.println("You have chosen to attack the opponent.");
+            return 1;
         }else if(option == 2){
             System.out.println("You have chosen to use an item.");
+            return 2;
         }else{
             System.out.println("You must enter a valid option.");
             scannerPrompt();
         }
+        return 0;
     }
 
     /** Runs rounds until one Character faints, then announces the winner. */
@@ -102,14 +105,14 @@ public class Battle {
 
         // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
         // The enemy always attacks. Until this is written, everyone attacks.
-        scannerPrompt();
+        
         // STEP 4 (Move team): show the three moves, the human picks one (the enemy
         // picks
         // at random), then call move.execute(user, target).
-        if (isHuman) {
-            attacker.getCharacter().getMove(1).toString();
-            attacker.getCharacter().getMove(2).toString();
-            attacker.getCharacter().getMove(3).toString();
+        if (isHuman && scannerPrompt() == 1) {
+            System.out.println(attacker.getCharacter().getMove(1).toString());
+            System.out.println(attacker.getCharacter().getMove(2).toString());
+            System.out.println(attacker.getCharacter().getMove(3).toString());
             System.out.println("Choose your move! (1, 2, or 3)");
             int moveChoice = input.nextInt();
             Utility.validateInRange(moveChoice, 1, 3);

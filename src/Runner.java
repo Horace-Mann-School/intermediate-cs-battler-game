@@ -8,8 +8,7 @@ public class Runner {
         // name, maxHp, height (m), level, type, attack, speed
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, new Type(ElementTypes.GRASS), 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, new Type(ElementTypes.FIRE), 20, 50);
-        // TODO (Sprites): give each character a Sprite
-        // TODO (Type team): create each Character with a Type, like new
+        // TODO (Sprites): give each character a Sprite1
         // Type(ElementTypes.GRASS)
         sproutle.setMove(1,"Vine Whip", MoveTypes.ATTACK,ElementTypes.GRASS,1.0,60,null,0,null);
         sproutle.setMove(2,"Sleep Powder", MoveTypes.INFLICT,ElementTypes.GRASS,0.75,0,null,0,new StatusEffect(StatusTypes.SLEEP, 2, 0, 0));
