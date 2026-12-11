@@ -191,7 +191,13 @@ public class Character {
      * healed.
      */
     public void heal(int amount) {
-        // TODO (UsableItem team)
+        if (health > 0) {
+            health += amount;
+            if (health > maxHp) {
+                health = maxHp;
+            }
+        }
+        System.out.println("Character's New Health: " + health);
     }
 
     // ----- StatusEffect team -----
@@ -247,16 +253,16 @@ public class Character {
     public void setHeldItem(HeldItem item) {
         // TODO (HeldItem team)
     }
-    
-    // ------ Sprite ------ 
+
+    // ------ Sprite ------
     public Sprite getSprite() {
         // TODO (Sprites)
         return null;
     }
 
     /** Gives this Character new art. */
-    public void setSprite(Sprite sprite) {   
-        // TODO (Sprites): and make sure you validate! 
+    public void setSprite(Sprite sprite) {
+        // TODO (Sprites): and make sure you validate!
     }
 
     // =====================================================================
