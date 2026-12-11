@@ -41,7 +41,13 @@ public class Move {
     }
 
     public String toString() {
-        return getName() + " (" + getType() + ", " + getMoveType() + ", " + power + ")";
+        if (getMoveType() == MoveTypes.ATTACK) {
+            return getName() + " (" + getType() + ", " + getMoveType() + ", " + power + ")";
+        } else if (getMoveType() == MoveTypes.BUFF) {
+            return getName() + " (" + getType() + ", " + getMoveType() + ", " + stat + ", " + amount + ")";
+        } 
+        return getName() + " (" + getType() + ", " + getMoveType() + ", " + effect.getType() + ")";
+        
     }
 
     // ----- mutators -----

@@ -92,6 +92,19 @@ public class Battle {
 
         // STEP 4 (Move team): show the three moves, the human picks one (the enemy picks
         //         at random), then call move.execute(user, target).
+        if (isHuman) {
+            attacker.getCharacter().getMove(1).toString();
+            attacker.getCharacter().getMove(2).toString();
+            attacker.getCharacter().getMove(3).toString();
+            System.out.println("Choose your move! (1, 2, or 3)");
+            int moveChoice = input.nextInt();
+            Utility.validateInRange(moveChoice, 1, 3);
+            attacker.getCharacter().getMove(moveChoice).execute(attacker.getCharacter(), defender.getCharacter());
+        } else {
+            int computerChoice = (int) (Math.random()*3 + 1);
+            attacker.getCharacter().getMove(computerChoice).execute(attacker.getCharacter(), defender.getCharacter());
+        }
+        
         
 
         // STEP 5 (UsableItem team): show the remaining items, the human picks one,
