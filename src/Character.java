@@ -168,6 +168,7 @@ public class Character {
         }
 
     /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
+    //for every amount, the stat increases by 0.5 of the base
     public void increaseStat(StatTypes stat, int amount) {
         if (stat == StatTypes.ATTACK) {
             setAttack((int)(attack + (((amount * 0.5)) * attack)));

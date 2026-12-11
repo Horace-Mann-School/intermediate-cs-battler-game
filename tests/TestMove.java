@@ -13,37 +13,68 @@ public class TestMove {
 
     public static void main(String[] args) {
         // Test 0 (example): takeDamage lowers health
-        Character sample = new Character("Sample", 100, 1.0, 1, "FIRE", 50, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 50, 10);
         sample.takeDamage(30);
         check("takeDamage(30) leaves 70 health", sample.getHealth() == 70);
 
         // Test 1: an ATTACK move with accuracy 1.0 lowers the target's health
         boolean test1;
-        Character sample2 = new Character("Sample", 100, 1.0, 1, "WATER", 50, 10);
-        sample.setMove(1, "Ember", MoveTypes.ATTACK, ElementType.FIRE, 1.0, 40, null, null, null);
+        Character sample2 = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.GRASS), 50, 10);
+        sample.setMove(1, "Ember", MoveTypes.ATTACK, ElementTypes.FIRE, 1.0, 40, null, 0, null);
         if (sample2.getHealth() < 100) {
             test1 = true;
         }
         check("Test 1", test1);
+
         // Test 2: a move with accuracy 0.0 never changes the target's health
         //         (run it 20 times in a loop)
+        boolean test2;
+        sample.getMove(1).setAccuracy(0.0);
         for(int i = 0; i < 20; i++) {
-
+            sample.getMove(1).execute(sample, sample2);
+            if (sample2.getHealth() < 100) {
+                test2 = false;
+            }
         }
         check("Test 2", test2);
+        
         // Test 3: a super effective move (FIRE vs GRASS) does more damage than the same
         //         move against a neutral target (needs the Type team's code)
 
+        boolean test3;
+        int health1;
+        sample2.setHealth(100);
+        sample.getMove(1).execute(sample, sample2);
+        health1 = sample2.getHealth();
+        sample2.setHealth(100);
+        sample2.setType(new Type(ElementTypes.FIRE));
+        sample.getMove(1).execute(sample, sample2);
+        if (health1 < sample2.getHealth()) {
+            test3 = true;
+        }
         check("Test 3", test3);
+
         // Test 4: a BUFF move raises the user's attack by its amount
 
+        boolean test4;
+        sample.setMove(2, "Growth", MoveTypes.BUFF, ElementTypes.GRASS, 1.0, 0, StatTypes.ATTACK, 1, null);
+        sample.getMove(2).execute(sample, sample);
+        if (sample.getAttack() > 50) {
+            test4 = true;
+        }
         check("Test 4", test4);
-        // Test 5: a BUFF move does not change the target at all
 
+        // Test 5: a BUFF move does not change the target at all
+        boolean test5;
+        if (sample2.getAttack() == 50) {
+            test5 = true;
+        }
         check("Test 5", test5);
         // Test 6: an INFLICT move with accuracy 1.0 gives the target a status
         //         (needs the StatusEffect team's code)
 
+        boolean test6;
+        sample.setMove(3, "Sleep Powder", MoveTypes.INFLICT, ElementTypes.GRASS, 1.0, 0, null, 0, StatusEffect.SLEEP);
         check("Test 6", test6);
         // Test 7: the constructor throws an IllegalArgumentException for accuracy 1.5
 

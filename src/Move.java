@@ -40,7 +40,6 @@ public class Move {
         return MoveType;
     }
 
-    @Override
     public String toString() {
         return getName() + " (" + getType() + ", " + getMoveType() + ", " + power + ")";
     }
@@ -73,7 +72,6 @@ public class Move {
     }
 
     public void setStat(StatTypes stat) {
-        Utility.validateNotNull(stat);
         this.stat = stat;
     }
 

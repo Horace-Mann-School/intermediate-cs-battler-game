@@ -8,7 +8,7 @@ public class TestUsableItem {
 
     public static void main(String[] args) {
         // Test 0 (example): health never goes below 0
-        Character sample = new Character("Sample", 100, 1.0, 1, "FIRE", 10, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 10, 10);
         sample.takeDamage(500);
         check("health stops at 0", sample.getHealth() == 0);
         check("a Character at 0 health is fainted", sample.isFainted());
