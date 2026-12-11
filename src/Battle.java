@@ -73,9 +73,6 @@ public class Battle {
 
         boolean canAct = user.canAct();
 
-        if(user.canAct()) {
-            return;
-        }
 
         if(!canAct) {
             return;
@@ -88,9 +85,7 @@ public class Battle {
             return;
         }
 
-        if(!canAct) {
-            return;
-        }
+      
 
         // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
         // The enemy always attacks. Until this is written, everyone attacks.
