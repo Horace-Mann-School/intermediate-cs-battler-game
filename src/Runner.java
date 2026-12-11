@@ -11,9 +11,9 @@ public class Runner {
         // TODO (Sprites): give each character a Sprite
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
-        sproutle.setMove(1,null,null,null,0,0,null,0,null);
-        sproutle.setMove(2,null,null,null,0,0,null,0,null);
-        sproutle.setMove(3,null,null,null,0,0,null,0,null);
+        sproutle.setMove(1,"Vine Whip",null,null,0,0,null,0,null);
+        sproutle.setMove(2,"Sleep Powder",null,null,0,0,null,0,null);
+        sproutle.setMove(3,"",null,null,0,0,null,0,null);
         emberpup.setMove(1,null,null,null,0,0,null,0,null);
         emberpup.setMove(2,null,null,null,0,0,null,0,null);
         emberpup.setMove(3,null,null,null,0,0,null,0,null);

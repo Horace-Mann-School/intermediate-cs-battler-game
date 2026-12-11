@@ -19,8 +19,9 @@ public class TestMove {
 
         // Test 1: an ATTACK move with accuracy 1.0 lowers the target's health
         boolean test1 = false;
-        Character sample2 = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.GRASS), 50, 10);
+        Character sample2 = new Character("Sample2", 100, 1.0, 1, new Type(ElementTypes.GRASS), 50, 10);
         sample.setMove(1, "Ember", MoveTypes.ATTACK, ElementTypes.FIRE, 1.0, 40, null, 0, null);
+        sample.getMove(1).execute(sample, sample2);
         if (sample2.getHealth() < 100) {
             test1 = true;
         }
@@ -28,9 +29,10 @@ public class TestMove {
 
         // Test 2: a move with accuracy 0.0 never changes the target's health
         //         (run it 20 times in a loop)
-        boolean test2 = false;
+        boolean test2 = true;
         sample.getMove(1).setAccuracy(0.0);
         for(int i = 0; i < 20; i++) {
+            sample2.setHealth(100);
             sample.getMove(1).execute(sample, sample2);
             if (sample2.getHealth() < 100) {
                 test2 = false;
@@ -44,6 +46,7 @@ public class TestMove {
         boolean test3 = false;
         int health1;
         sample2.setHealth(100);
+        sample.getMove(1).setAccuracy(1.0);
         sample.getMove(1).execute(sample, sample2);
         health1 = sample2.getHealth();
         sample2.setHealth(100);

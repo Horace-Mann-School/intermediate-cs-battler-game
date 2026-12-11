@@ -10,12 +10,12 @@ public class Move {
     private String name;
     private MoveTypes MoveType;
     private double accuracy;
-    private StatTypes stat;
+    private StatType stat;
     private int amount;
     private StatusEffect effect;
     
     public Move(String name, MoveTypes MoveType, ElementTypes type, 
-        double accuracy, int power, StatTypes stat, int amount, StatusEffect effect) {
+        double accuracy, int power, StatType stat, int amount, StatusEffect effect) {
             setName(name);
             setMoveType(MoveType);
             setType(type);
@@ -77,7 +77,7 @@ public class Move {
         this.accuracy = accuracy;
     }
 
-    public void setStat(StatTypes stat) {
+    public void setStat(StatType stat) {
         this.stat = stat;
     }
 

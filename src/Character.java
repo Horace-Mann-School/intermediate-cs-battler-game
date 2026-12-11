@@ -163,7 +163,7 @@ public class Character {
 
     //to set the character's move, number is which move and then all the inputs
     public void setMove(int number, String name, MoveTypes moveType, ElementTypes type, 
-        double accuracy, int power, StatTypes stat, int amount, StatusEffect effect) {
+        double accuracy, int power, StatType stat, int amount, StatusEffect effect) {
             if (number == 1) {
             move1 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
         } else if (number == 2) {
@@ -175,10 +175,10 @@ public class Character {
 
     /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
     //for every amount, the stat increases by 0.5 of the base
-    public void increaseStat(StatTypes stat, int amount) {
-        if (stat == StatTypes.ATTACK) {
+    public void increaseStat(StatType stat, int amount) {
+        if (stat == StatType.ATTACK) {
             setAttack((int)(attack + (((amount * 0.5)) * attack)));
-        } else if (stat == StatTypes.SPEED) {
+        } else if (stat == StatType.SPEED) {
             setSpeed((int)(speed + (((amount * 0.5)) * speed)));
         }
         
