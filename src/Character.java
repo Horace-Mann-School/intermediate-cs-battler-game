@@ -12,8 +12,10 @@ public class Character {
     private Type type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
-    // TODO (Sprites): sprite
-    // TODO (Move team): move1, move2, move3
+
+    private Move move1;
+    private Move move2;
+    private Move move3;
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
 
@@ -132,17 +134,6 @@ public class Character {
         // TODO (Sprites): animate the hit for the sprites
     }
 
-    /**
-     * TEMPORARY so the battle runs on day 1: deals about this Character's attack in
-     * damage.
-     * Move team: delete this method, and its call in Battle, once execute() works.
-     */
-    public void basicAttack(Character target) {
-        int damage = (int) (attack * (0.85 + Math.random() * 0.15));
-        System.out.println(name + " attacks " + target.getName() + " for " + damage + " damage!");
-        target.takeDamage(damage);
-    }
-
     // =====================================================================
     // STUBS: each team replaces the body of its own methods below.
     // =====================================================================
@@ -154,13 +145,36 @@ public class Character {
      * number.
      */
     public Move getMove(int number) {
-        // TODO (Move team)
-        return null;
+        Utility.validateInRange(number, 1, 3);
+        if (number == 1) {
+            return move1;
+        } else if (number == 2) {
+            return move2;
+        } else {
+            return move3;
+        }
     }
 
+    //to set the character's move, number is which move and then all the inputs
+    public void setMove(int number, String name, AttackCategories category, ElementTypes type, 
+        double accuracy, int power, StatTypes stat, int amount, StatusEffect effect) {
+            if (number == 1) {
+            move1 = new Move(name, category, type, accuracy, power, stat, amount, effect);
+        } else if (number == 2) {
+            move2 = new Move(name, category, type, accuracy, power, stat, amount, effect);
+        } else {
+            move3 = new Move(name, category, type, accuracy, power, stat, amount, effect);
+        }
+        }
+
     /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
-    public void increaseStat(StatType stat, int amount) {
-        // TODO (Move team)
+    public void increaseStat(StatTypes stat, int amount) {
+        if (stat == StatTypes.ATTACK) {
+            setAttack((int)(attack + (((amount * 0.5)) * attack)));
+        } else if (stat == StatTypes.SPEED) {
+            setSpeed((int)(speed + (((amount * 0.5)) * speed)));
+        }
+        
     }
 
     // ----- UsableItem team -----
@@ -170,7 +184,13 @@ public class Character {
      * healed.
      */
     public void heal(int amount) {
-        // TODO (UsableItem team)
+        if (health > 0) {
+            health += amount;
+            if (health > maxHp) {
+                health = maxHp;
+            }
+        }
+        System.out.println("Character's New Health: " + health);
     }
 
     // ----- StatusEffect team -----
@@ -208,16 +228,16 @@ public class Character {
     public void setHeldItem(HeldItem item) {
         // TODO (HeldItem team)
     }
-    
-    // ------ Sprite ------ 
+
+    // ------ Sprite ------
     public Sprite getSprite() {
         // TODO (Sprites)
         return null;
     }
 
     /** Gives this Character new art. */
-    public void setSprite(Sprite sprite) {   
-        // TODO (Sprites): and make sure you validate! 
+    public void setSprite(Sprite sprite) {
+        // TODO (Sprites): and make sure you validate!
     }
 
     // =====================================================================
