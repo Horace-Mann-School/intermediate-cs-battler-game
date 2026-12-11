@@ -37,6 +37,7 @@ public class HeldItem {
         }
     }
 
+    //message for toString. I just check to see what parameters have been tweaked in the held item and make a string based on that.
     public String toString() {
         String info;
         if (attackMultiplier > 1.0) {

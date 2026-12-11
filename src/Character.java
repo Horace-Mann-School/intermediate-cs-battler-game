@@ -16,7 +16,7 @@ public class Character {
     // TODO (Sprites): sprite
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
-    private String heldItem;
+    private HeldItem heldItem;
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
@@ -133,7 +133,7 @@ public class Character {
     /** Lowers health by amount, never below 0. */
     public void takeDamage(int amount) {
         Utility.validateNonNegative(amount);
-        // TODO (HeldItem team): reduce amount with the held item before subtracting
+        heldItem.modifyDefense(amount);
         setHealth(health - amount);
         // TODO (Sprites): animate the hit for the sprites
     }
@@ -184,7 +184,7 @@ public class Character {
     /** Gives this Character a copy of effect. Returns false if it didn't work. */
     public boolean applyStatus(StatusEffect effect) {
         // TODO (StatusEffect team)
-        // TODO (HeldItem team): add the blocking check at the very top
+        heldItem.blocksStatus(effect);
        if(status != null){
         return false;
     }
