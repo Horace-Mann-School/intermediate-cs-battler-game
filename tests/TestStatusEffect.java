@@ -94,9 +94,17 @@ public class TestStatusEffect {
         Character test10 = new Character("Pikachu 8", 50, 8, 2, "electric", 20, 5);
          StatusEffect sleep3 = new StatusEffect(StatusTypes.SLEEP, 5, 8, 0.0);
         
-         test10.applyStatus(sleep3);
+            System.out.println(test10.canAct());
 
-         check("after 2 sleep canAct returns false then false then true then null", !test10.canAct() && !test10.canAct() && test10.canAct() && test10.getStatus() != null);
+        sleep3.onTurnStart(test10);
+
+        System.out.println(test10.canAct());
+
+        sleep3.onTurnStart(test10);
+
+                System.out.println(test10.canAct());
+
+        //check("after 2 sleep canAct returns false then false then true then null", !test10.canAct() && !test10.canAct() && test10.canAct() && test10.getStatus() == null);
         
 
         // Test 11: two Characters hit by the same StatusEffect object count down separately

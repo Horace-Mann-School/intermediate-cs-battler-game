@@ -73,10 +73,13 @@ public class Battle {
 
         boolean canAct = user.canAct();
 
+        
 
         if(!canAct) {
             return;
         }
+
+       
 
         // STEP 2 (StatusEffect team): if user fainted from status damage, end the turn
         // here.
