@@ -6,8 +6,8 @@ public class Runner {
 
     public static void main(String[] args) {
         // name, maxHp, height (m), level, type, attack, speed
-        Character sproutle = new Character("Sproutle", 100, 0.7, 5, "GRASS", 18, 45);
-        Character emberpup = new Character("Emberpup", 90, 0.6, 5, "FIRE", 20, 50);
+        Character sproutle = new Character("Sproutle", 100, 0.7, 5, new Type(ElementTypes.GRASS), 18, 45);
+        Character emberpup = new Character("Emberpup", 90, 0.6, 5, new Type(ElementTypes.FIRE), 20, 50);
 
         // TODO (Sprites): give each character a Sprite
         // TODO (Type team): create each Character with a Type, like new

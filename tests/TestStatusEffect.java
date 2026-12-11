@@ -11,7 +11,7 @@ public class TestStatusEffect {
 
     public static void main(String[] args) {
         // Test 0 (example): a new Character is not fainted
-        Character sample = new Character("Sample", 100, 1.0, 1, "FIRE", 10, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 10, 10);
         check("new Character is not fainted", !sample.isFainted());
 
         // Test 1: poison (5 turns, 8 damage) lowers health by 8 and onTurnStart returns true

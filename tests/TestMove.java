@@ -11,7 +11,7 @@ public class TestMove {
 
     public static void main(String[] args) {
         // Test 0 (example): takeDamage lowers health
-        Character sample = new Character("Sample", 100, 1.0, 1, "FIRE", 10, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 10, 10);
         sample.takeDamage(30);
         check("takeDamage(30) leaves 70 health", sample.getHealth() == 70);
 
