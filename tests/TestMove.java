@@ -60,7 +60,7 @@ public class TestMove {
         // Test 4: a BUFF move raises the user's attack by its amount
 
         boolean test4 = false;
-        sample.setMove(2, "Growth", MoveTypes.BUFF, ElementTypes.GRASS, 1.0, 0, StatTypes.ATTACK, 1, null);
+        sample.setMove(2, "Growth", MoveTypes.BUFF, ElementTypes.GRASS, 1.0, 0, StatType.ATTACK, 1, null);
         sample.getMove(2).execute(sample, sample);
         if (sample.getAttack() > 50) {
             test4 = true;
