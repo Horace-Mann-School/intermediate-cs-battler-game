@@ -13,7 +13,7 @@ public class TestHeldItem {
         check("no item: takeDamage(30) leaves 70 health", sample.getHealth() == 70);
 
         // Test 1: a Power Band (attackMultiplier 1.2) turns 30 damage into 36
-
+          
         // Test 2: an Iron Shield (damageReduction 0.2) turns 30 damage into 24
 
         // Test 3: an item with neutral values returns damage unchanged from both methods
