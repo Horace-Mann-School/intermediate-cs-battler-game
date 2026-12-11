@@ -12,10 +12,11 @@ public class Character {
     private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
+    private StatusEffect status;
     // TODO (Sprites): sprite
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
-    // TODO (HeldItem team): heldItem
+    private HeldItem heldItem;
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
@@ -30,6 +31,7 @@ public class Character {
         setSpeed(speed);
         // TODO (Sprite): can choose a default sprite
     }
+
 
     // ----- accessors -----
 
@@ -63,6 +65,10 @@ public class Character {
 
     public int getSpeed() {
         return speed;
+    }
+
+    public StatusEffect getStatus(){
+        return status;
     }
 
     /** True when this Character has 0 health. */
@@ -127,7 +133,7 @@ public class Character {
     /** Lowers health by amount, never below 0. */
     public void takeDamage(int amount) {
         Utility.validateNonNegative(amount);
-        // TODO (HeldItem team): reduce amount with the held item before subtracting
+        heldItem.modifyDefense(amount);
         setHealth(health - amount);
         // TODO (Sprites): animate the hit for the sprites
     }
@@ -178,13 +184,21 @@ public class Character {
     /** Gives this Character a copy of effect. Returns false if it didn't work. */
     public boolean applyStatus(StatusEffect effect) {
         // TODO (StatusEffect team)
-        // TODO (HeldItem team): add the blocking check at the very top
+        heldItem.blocksStatus(effect);
+       if(status != null){
         return false;
+    }
+
+    status = new StatusEffect(effect);
+
+    return true;
     }
 
     /** Removes this Character's status. */
     public void clearStatus() {
         // TODO (StatusEffect team)
+        status = null;
+        
     }
 
     /**
@@ -193,8 +207,18 @@ public class Character {
      */
     public boolean canAct() {
         // TODO (StatusEffect team)
+       if(status == null){
         return true;
+       }
+       boolean canAct = status.onTurnStart(this);
+
+       if(status.isExpired()) {
+        System.out.println(name + "is no longer" + status);
+
+        clearStatus();
     }
+    return canAct;
+}
 
     // ----- HeldItem team -----
 
@@ -237,6 +261,7 @@ public class Character {
                 + "+---------------------------------------+\n"
                 + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
                 + "|✅STATUS:    " + (!isFainted() ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
+                + "|EFFECT:      " + (status == null? "None" : status) + "\t\t\t|\n"
                 + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
                 + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
