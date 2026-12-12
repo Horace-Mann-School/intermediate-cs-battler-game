@@ -129,8 +129,10 @@ public class Character {
         Utility.validateNonNegative(amount);
         // TODO (HeldItem team): reduce amount with the held item before subtracting
         setHealth(health - amount);
-        // TODO (Sprites): animate the hit for the sprites
-    }
+        if(sprite != null) {
+            sprite.animateHit();
+        }
+        }
 
     /**
      * TEMPORARY so the battle runs on day 1: deals about this Character's attack in

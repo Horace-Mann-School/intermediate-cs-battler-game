@@ -1,7 +1,10 @@
 public class TestSprite {
     public static void main(String[] args) {
+
+
         // TODO: Add test code for the Sprite class
 
+        
         // Test 1: Create a Sprite and validate height and width > 0 
 
         // Test 2: Create a Sprite and validate height < Screen.HEIGHT
