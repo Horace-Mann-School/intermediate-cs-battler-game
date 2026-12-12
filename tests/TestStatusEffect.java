@@ -1,3 +1,7 @@
+import java.nio.charset.CharacterCodingException;
+
+import javax.net.ssl.SSLEngineResult.Status;
+
 /**
  * Tests for the StatusEffect team. Run this file on its own before you merge.
  *

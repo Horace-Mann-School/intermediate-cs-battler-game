@@ -27,11 +27,15 @@ public class TestUsableItem {
         check("new one hasnot been revived", newone.isFainted());
         // Test 4: an X-Attack (BUFF, 10, ATTACK) raises attack by 10
         //         (needs the Move team's increaseStat)
-        
+        UsableItem xattack = new UsableItem("X-Attack", ItemType.BUFF, 10, StatType.ATTACK);
+        System.out.println(newone.getAttack());
+        xattack.use(newone);
+        System.out.println(newone.getAttack());
+        check("new one has raised attack", newone.getAttack() == 17);
         // Test 5: the constructor throws an IllegalArgumentException for amount 0
-
+        UsableItem neww = new UsableItem("neww", ItemType.BUFF, 0, StatType.ATTACK);
         // Test 6: the constructor throws an IllegalArgumentException for a BUFF item with a null stat
-
+        UsableItem newwy = new UsableItem("neww", ItemType.BUFF, 10, null);
         // Test 7: after useItem(1, ...), slot 1 is empty
 
         // Test 8: hasItems() is true with one item left and false after all three are used
