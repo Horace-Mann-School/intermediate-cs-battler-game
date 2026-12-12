@@ -25,17 +25,19 @@ public class Battle {
         this.roundNumber = 1;
         this.screen = new Screen(player, enemy);
     }
-     public void scannerPrompt(){
+     public int scannerPrompt(){
         //method scannerPrompt() asks user to choose between attack and item
         System.out.println("You may choose to attack the opponent or to use an item. Type '1' for the first option and '2' for the second.");
         int option = input.nextInt();
         if(option == 1){
             System.out.println("You have chosen to attack the opponent.");
+            return 1;
         }else if(option == 2){
             System.out.println("You have chosen to use an item.");
+            return 2;
         }else{
             System.out.println("You must enter a valid option.");
-            scannerPrompt();
+            return scannerPrompt();
         }
     }
 
