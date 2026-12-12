@@ -74,7 +74,7 @@ public class Move {
     }
 
     public void setStat(StatType stat) {
-        Utility.validateNotNull(stat);
+       // Utility.validateNotNull(stat);
         this.stat = stat;
     }
 
@@ -100,10 +100,9 @@ public class Move {
         }
 
         //Check whether the move is an attack, buff, or status move
-
         if (getCategory() == AttackCategories.ATTACK) {
             //ATTACK move
-            int damage = (int) ((((power * user.getAttack())/50 + 2) * Type.calculateMultiplier(type, target.getElementTypes()))
+            int damage = (int) ((((power * user.getAttack())/50 + 2) * Type.calculateMultiplier(type, target.getType().getElement()))
             * (0.85 + Math.random() * 0.15));
             target.takeDamage(damage);
         } else if (getCategory() == AttackCategories.BUFF) {

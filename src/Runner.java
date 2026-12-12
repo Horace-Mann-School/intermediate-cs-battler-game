@@ -8,7 +8,7 @@ public class Runner {
         // name, maxHp, height (m), level, type, attack, speed
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, new Type(ElementTypes.GRASS), 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, new Type(ElementTypes.FIRE), 20, 50);
-
+    
         // TODO (Sprites): give each character a Sprite
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)

@@ -40,7 +40,7 @@ public class UsableItem {
             if(itemType == ItemType.HEAL){
                 return name + "(heals " + amount + "hp)";
             }else if (itemType == ItemType.BUFF){
-                return name + "(+" + amount + stat;
+                return name + "(+" + amount + stat +")";
             }
             return name;
         } 
