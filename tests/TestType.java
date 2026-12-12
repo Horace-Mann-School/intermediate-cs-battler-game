@@ -8,7 +8,7 @@ public class TestType {
 
     public static void main(String[] args) {
         // Test 0 (example): a new Character starts at full health
-        Character sample = new Character("Sample", 100, 1.0, 1, "FIRE", 10, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 10, 10);
         check("new Character starts at full health", sample.getHealth() == 100);
 
         // Test 1: calculateMultiplier(FIRE, GRASS) returns 2.0
