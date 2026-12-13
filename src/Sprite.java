@@ -5,15 +5,17 @@
 public class Sprite {
     // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
     public static final String[] DEFAULT_SPRITE = {
-        "  ,-'\"\"\"\"\"`-.  ", //change later
-        ",'          `. ",
-        "/   O      O  \\",
-        ":                :",
-        "|                |",
-        ": ',          ,' :",
-        " \\  `-......-'  /",
-        "  `.          ,' ",
-        "    `-.____.-'   "
+              ".++***+.",      
+            ".+***********:",
+            "+****++++*******",
+            "+***+++*%%#*+*****",
+            ":*****#@-  -@#*****-",
+            "#@@@@@@+    =@@@@@@#",
+            "      =%:  :#=    ..",
+            " .      +**+     .- ",
+            "  :.           .:-  ",
+            "   :-:..     .:-:   ",
+      ":------:"    
     };
     //Columns that need to be moved on each frame when the sprite is hit.
     private static final int[] HIT_OFFSETS = { 2, -2, 1, -1 };
@@ -84,7 +86,7 @@ public class Sprite {
    public void animateHit() {
     //TODO: animateHit() calls render() and pauses for a short time between each frame to create a "shaking" effect.
     if (screen == null) {
-        throw new IllegalStateException("Screen is not set for this sprite.");
+        throw new IllegalStateException("Screen is not set up for this sprite.");
     }
     for (int offset : HIT_OFFSETS) {
         setOffset(offset, 0);
@@ -108,5 +110,8 @@ public class Sprite {
    insted of set screen, should say sprite
    set sprite.screen to an object
    */
+  public void setScreenObject(Screen screen) {
+    this.screen = screen;
+  }
 }
 
