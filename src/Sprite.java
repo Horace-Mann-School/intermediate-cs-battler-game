@@ -54,6 +54,27 @@ public class Sprite {
 
     }
    
+    //Getters
+    public String[] getArt() {
+        return art;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public int getOffsetX() {
+        return offsetX;
+    }
+
+    public int getOffsetY() {
+        return offsetY;
+    }
+    /* 
    public static String[] getArt(String name) {
        for (int i = 0; i < CharacterDex.ALL_CHARACTERS.length; i++) {
            if (CharacterDex.ALL_CHARACTERS[i].getName().equals(name)) {
@@ -72,6 +93,8 @@ public class Sprite {
    public static int getHeight(int height) {
        return height;
    }
+       */
+
    //Setters
    public void setScreen(Screen screen) {
        this.screen = screen;
@@ -81,6 +104,7 @@ public class Sprite {
        this.offsetX = dx;
        this.offsetY = dy;
    }
+       
 
 
    public void animateHit() {
@@ -94,8 +118,7 @@ public class Sprite {
         screen.pause(FRAME_DELAY_MS);
 
     }
-
-
+    setOffset(0, 0); // Reset offset after animation
 
    }
    public String toString() {
@@ -110,8 +133,5 @@ public class Sprite {
    insted of set screen, should say sprite
    set sprite.screen to an object
    */
-  public void setScreenObject(Screen screen) {
-    this.screen = screen;
-  }
 }
 
