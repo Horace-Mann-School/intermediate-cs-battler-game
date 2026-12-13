@@ -40,6 +40,8 @@ public class Screen {
         }
         this.player = player;
         this.enemy = enemy;
+        // this.player.getCharacter().getSprite().setScreen(this);
+        // this.enemy.getCharacter().getSprite().setScreen(this);
         this.log = new ArrayList<String>();
 
         // From now on, everything printed still goes to the terminal, and a copy of
