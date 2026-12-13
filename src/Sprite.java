@@ -7,9 +7,9 @@
 public class Sprite {
     // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
         private final String[] art;
-        private int offsetX;
-        private int offsetY;
-        private Screen screen;
+        private  int offsetX;
+        private  int offsetY;
+        private  Screen screen;
     
         public Sprite(String[] art) {
             Utility.validateNotNull(art); //found to use the Utility class to validate the art array is not null from README.md

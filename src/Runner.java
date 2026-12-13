@@ -9,7 +9,8 @@ public class Runner {
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, "GRASS", 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, "FIRE", 20, 50);
 
-        // TODO (Sprites): give each character a Sprite
+        sproutle.setSprite(new Sprite(CharacterDex.ALL_SPRITES[0])); //i know that this sets it to be the carrot, not a sproutle
+        emberpup.setSprite(new Sprite(CharacterDex.ALL_SPRITES[2])); //i know that this sets it to be the slug, not a sproutle this is tempoarary
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
         // TODO (Move team): give each Character three moves

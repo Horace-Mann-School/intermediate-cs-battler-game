@@ -12,7 +12,7 @@ public class Character {
     private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
-    // TODO (Sprites): sprite
+    private Sprite sprite;
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
@@ -28,7 +28,7 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
-        // TODO (Sprite): can choose a default sprite
+        sprite = new Sprite(new String[] {"o.o"});
     }
 
     // ----- accessors -----
@@ -129,7 +129,7 @@ public class Character {
         Utility.validateNonNegative(amount);
         // TODO (HeldItem team): reduce amount with the held item before subtracting
         setHealth(health - amount);
-        // TODO (Sprites): animate the hit for the sprites
+        
     }
 
     /**
@@ -211,13 +211,13 @@ public class Character {
     
     // ------ Sprite ------ 
     public Sprite getSprite() {
-        // TODO (Sprites)
-        return null;
+        return sprite;
     }
 
     /** Gives this Character new art. */
     public void setSprite(Sprite sprite) {   
-        // TODO (Sprites): and make sure you validate! 
+        Utility.validateNotNull(sprite);
+        this.sprite = sprite;
     }
 
     // =====================================================================
