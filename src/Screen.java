@@ -26,7 +26,7 @@ public class Screen {
 
     // (remove the clear code if your console shows strange symbols like [H[2J
     // instead of clearing)
-    private static final String CLEAR_CODE = "\033[H\033[2J";
+    private static final String CLEAR_CODE = "\033[H\033[2J\033[3J";
 
     private final Player player;
     private final Player enemy;
@@ -49,6 +49,16 @@ public class Screen {
         // each line is saved to the log.
         this.terminal = System.out;
         System.setOut(new PrintStream(new LogStream(), true));
+        
+        Sprite playerSprite = player.getCharacter().getSprite();
+        Sprite enemySprite = enemy.getCharacter().getSprite();
+
+        if (playerSprite != null) {
+            playerSprite.setScreen(this);
+        }
+        if (enemySprite != null) {
+            enemySprite.setScreen(this);
+        }
     }
 
     /**
@@ -64,14 +74,9 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        // TODO (Sprites): fix this to use the actual sprite's width and height instead
-        // of hardcoding it.
-        int SPRITE_WIDTH = 14;
-        int SPRITE_HEIGHT = 6;
-        // set the enemy sprite's location at the top right in this file, the player
-        // at the bottom left.
-        draw(canvas, enemySprite, WIDTH - SPRITE_WIDTH - 3, 3);
-        draw(canvas, playerSprite, 3, HEIGHT - SPRITE_HEIGHT - 1);
+
+        draw(canvas, enemySprite, WIDTH - enemySprite.getWidth() - 3, 3);
+        draw(canvas, playerSprite, 3, HEIGHT - playerSprite.getHeight() - 1);
         drawInfo(canvas, enemy, 1, 1);
         drawInfo(canvas, player, WIDTH - INFO_WIDTH - 1, HEIGHT - 4);
         
@@ -119,19 +124,16 @@ public class Screen {
      * Spaces are see-through, and any part that falls off the canvas is cut off.
      */
     
-    static int cycle = 0; // TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
+    
     private void draw(char[][] canvas, Sprite sprite, int x, int y) {
         // TODO (Sprites): load the sprite art onto the canvas at (x, y)
-        String[] art = {
-                "LOAD",
-                "SPRITE",
-                "o.o",
-                "HERE" };
+        String[] art = sprite.getArt();
+
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
                 char c = art[row].charAt(col);
-                int canvasRow = y + cycle + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
-                int canvasCol = x + col;
+                int canvasRow = y + sprite.getOffsetY() + row;
+                int canvasCol = x + sprite.getOffsetX() + col;
                 boolean onCanvas = canvasRow >= 0 && canvasRow < canvas.length
                         && canvasCol >= 0 && canvasCol < canvas[canvasRow].length;
                 if (c != ' ' && onCanvas) {
@@ -139,7 +141,6 @@ public class Screen {
                 }
             }
         }
-        cycle = (cycle + 1) % 3; 
     }
 
     /**

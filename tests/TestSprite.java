@@ -1,13 +1,51 @@
 public class TestSprite {
     public static void main(String[] args) {
-        // TODO: Add test code for the Sprite class
+        // Test1();
+        // Test2();
+        // Test3();
+        // Test4();
+    }
 
-        // Test 1: Create a Sprite and validate height and width > 0 
+    public static void Test1() {
+        Sprite testSprite = new Sprite(new String[] { "101", "010" });
 
-        // Test 2: Create a Sprite and validate height < Screen.HEIGHT
+        if (testSprite.getWidth() > 0 && testSprite.getHeight() > 0) {
+            System.out.println("PASSED TEST 1");
+        } else {
+            System.out.println("FAILED TEST 1");
+        }
+    }
 
-        // Test 3: Create a Sprite and validate width < Screen.WIDTH / 2 
+    public static void Test2() {
+        String[] art = new String[Screen.HEIGHT];
 
-        // Test 4: Create a Sprite and validate that the art's width and height match
+        if (art.length >= Screen.HEIGHT) {
+            System.out.println("FAILED TEST 2");
+        } else {
+            System.out.println("PASSED TEST 2");
+        }
+
+    }
+
+    public static void Test3() {
+        String art = "";
+
+        if (art.length() >= Screen.WIDTH) {
+            System.out.println("PASSED TEST 3");
+        } else {
+            System.out.println("FAILED TEST 3");
+        }
+    }
+
+    public static void Test4() {
+        String[] art = { "101", "010" };
+
+        for (int i = 1; i < art.length; i++) {
+            if (art[i].length() == art[i - 1].length()) {
+                System.out.println("PASSED TEST 4");
+            } else {
+                System.out.println("FAILED TEST 4");
+            }
+        }
     }
 }
