@@ -1,8 +1,3 @@
-/**
- * StatusEffect: written by the StatusEffect team.
- * See the "StatusEffect" section of the project handout for the full spec,
- * and TestStatusEffect.java for the scenarios your class must pass.
- */
 public class StatusEffect {
 
     private StatusTypes type;
@@ -24,7 +19,6 @@ public StatusEffect(StatusTypes type, int turnsRemaining, int damagePerTurn, dou
     }
 
 
-
     this.type = type;
     this.turnsRemaining = turnsRemaining;
     this.damagePerTurn = damagePerTurn;
@@ -34,6 +28,7 @@ public StatusEffect(StatusTypes type, int turnsRemaining, int damagePerTurn, dou
 
 
 public boolean onTurnStart(Character c){
+    //How status interacts with turns
     turnsRemaining--;
 
     if (type == StatusTypes.POISON){
