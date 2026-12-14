@@ -2,6 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+            new Character("Magikarp", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
+            new Character("Torchic", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
             new Character("Slug", 80, .5, 1, new Type(ElementTypes.GRASS), 200, 150),
             new Character("Worm of Doom", 1, 0.5, 1, Type(ElementTypes.FIRE), 255, 255),
             new Character("Turtle", 100, 1.25, 1, new Type(ElementTypes.WATER), 3, 3), 
@@ -20,7 +22,35 @@ public class CharacterDex {
                     "  >r./",
                     " / '  ",
                     "c_/   " // from ms.feng
+            },           
+            new String[] {
+                    "                    /\\",
+                    "               | \\/   \\",
+                    "               ___\\  _/",
+                    "        —----          ___       /\\",
+                    "       /    o  __              /  |",
+                    "      O       / _/         \\  /  /",
+                    "       \\  __        _____      \\  \\",
+                    "             —-----             \\  |",
+                    "            \\   /  \\    |   |    \\/",
+                    "             \\ /    \\   / \\/",
+                    "                      \\/"
+                    // from Samira Fraser
             },
+            new String[] {
+                    "            _    |   _",
+                    "             \\ \\ |  /  /",
+                    "             __\\ \\/  /__",
+                    "          -                -  ",
+                    "         (   o          o    )",
+                    "          \\ __    ^     __  /",
+                    "                —-",
+                    "         /                  \\",
+                    "        / _/ (        ) \\_ \\",
+                    "              ( ____  )",
+                    "               |     |",
+                    "               ^     ^"
+                    // from Samira Fraser
         new String[]{
             " \\     /",
              "  o   o ",
