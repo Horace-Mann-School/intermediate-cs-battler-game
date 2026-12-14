@@ -39,7 +39,6 @@ public class Battle {
             System.out.println("You must enter a valid option.");
             return scannerPrompt();
         }
-        return 0;
     }
 
     /** Runs rounds until one Character faints, then announces the winner. */
