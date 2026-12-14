@@ -2,6 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+            new Character("Pumpkin", 100, 1.5, 1, new Type(ElementTypes.GRASS), 2, 3),
+            new Character("Frog-Bacteria", 100, .75, 1,  new Type(ElementTypes.WATER), 1, 6),
             new Character("Wavele", 100, 1,1, new Type(ElementTypes.WATER),2,1),
             new Character("Spidle", 100, 1,2, new Type(ElementTypes.GRASS),1,10),
             new Character("Pikachu", 100, 5.0, 1, new Type(ElementTypes.GRASS), 15, 6),
@@ -29,6 +31,30 @@ public class CharacterDex {
                     " / '  ",
                     "c_/   ", // from ms.feng
             },
+                  new String[] {  
+                  "     /\\",
+                  "     ||",
+                  "   *****",
+                  "  *     *",
+                  " *(#) (#)*",
+                  "*         *",
+                  "*    L    *",
+                  " * /---\\ *",
+                  "  * \\-/ *",
+                  "   *****"
+          //from ascii art assignment - original from Iva
+              },
+              new String[] {  
+                  "   ^     ^   ",
+                  "   @     @   ",
+                  " ( ------- ) ",
+                  " (         ) ",
+                  "  ( >   < )  ",
+                  " |         | ",
+                  "-------------",
+                  "|||||||||||||"
+          //original art by Iva
+              },
                   new String[] {
                 "                 ",
                 "      OOO        ",
