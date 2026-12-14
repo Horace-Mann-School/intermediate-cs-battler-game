@@ -7,6 +7,7 @@ public class Runner {
         
         sproutle.setSprite(new Sprite(CharacterDex.ALL_SPRITES[0]));
         emberpup.setSprite(new Sprite(CharacterDex.ALL_SPRITES[1]));
+        // TODO (Sprites): give each character a Sprite1
         // Type(ElementTypes.GRASS)
         sproutle.setMove(1, "Vine Whip", AttackCategories.ATTACK, ElementTypes.GRASS, 1.0, 60, null, 0, null);
         sproutle.setMove(2, "Sleep Powder", AttackCategories.INFLICT, ElementTypes.GRASS, 0.75, 0, null, 0,

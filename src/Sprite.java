@@ -1,8 +1,6 @@
 /**
  * Write out this class.
- * See the "Sprite" section of the README.md for the full spec,
- * Update the UML. x/y become offsetX/offsetY, and moveTo(x, y) probably becomes setOffset(dx, dy). 
- * Calls Screen's render() and pause() for the animateHit()
+ * See the "Sprite" section of the README.md for the full spec.
  */
 public class Sprite {
     private String[] art; // the sprite's picture, as an array of strings
