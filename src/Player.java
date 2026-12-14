@@ -6,8 +6,9 @@ public class Player {
 
     private String name;
     private Character character;
-
-    // TODO (UsableItem team): item1, item2, item3 (an empty slot is null)
+    private UsableItem item1;
+    private UsableItem item2;
+    private UsableItem item3;
 
     public Player(String name, Character character) {
         Utility.validateNotNull(name);
@@ -24,6 +25,26 @@ public class Player {
         return character;
     }
 
-    // TODO (UsableItem team): useItem(int slot, Character target) and hasItems()
+    public void useItem(int slot, Character target) {
+        if (slot == 1) {
+            item1.use(target);
+            item1 = null;
+        } else if (slot == 2) {
+            item2.use(target);
+            item2 = null;
+        } else if (slot == 3) {
+            item3.use(target);
+            item3 = null;
+        } else {
+            throw new IllegalArgumentException("slot must be one of the availible ones");
+        }
+    }
+
+    public boolean hasItems() {
+        if (item1 == null && item2 == null && item3 == null) {
+            return false;
+        } else {
+            return true;
+        }
+    }
 }
- 

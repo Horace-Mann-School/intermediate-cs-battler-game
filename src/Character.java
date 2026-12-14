@@ -9,18 +9,20 @@ public class Character {
     private int maxHp;
     private double height;
     private int level;
-    private String type; // TODO (Type team): change to Type
+    private Type type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
+
+    private Move move1;
+    private Move move2;
+    private Move move3;
     private StatusEffect status;
     // TODO (Sprites): sprite
-    // TODO (Move team): move1, move2, move3
-    // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
-            String type, int attack, int speed) {
+            Type type, int attack, int speed) {
         setName(name);
         setMaxHp(maxHp);
         this.health = maxHp;
@@ -55,7 +57,7 @@ public class Character {
         return level;
     }
 
-    public String getType() { // TODO (Type team): return a Type
+    public Type getType() { // TODO (Type team): return a Type
         return type;
     }
 
@@ -113,10 +115,10 @@ public class Character {
         this.level = level;
     }
 
-    public void setType(String type) { // TODO (Type team): take a Type
-        Utility.validateNotNull(type);
-        this.type = type;
-    }
+    public void setType(Type type) {
+    Utility.validateNotNull(type);
+    this.type = type;
+}
 
     public void setAttack(int attack) {
         Utility.validateNonNegative(attack);
@@ -138,17 +140,6 @@ public class Character {
         // TODO (Sprites): animate the hit for the sprites
     }
 
-    /**
-     * TEMPORARY so the battle runs on day 1: deals about this Character's attack in
-     * damage.
-     * Move team: delete this method, and its call in Battle, once execute() works.
-     */
-    public void basicAttack(Character target) {
-        int damage = (int) (attack * (0.85 + Math.random() * 0.15));
-        System.out.println(name + " attacks " + target.getName() + " for " + damage + " damage!");
-        target.takeDamage(damage);
-    }
-
     // =====================================================================
     // STUBS: each team replaces the body of its own methods below.
     // =====================================================================
@@ -160,13 +151,37 @@ public class Character {
      * number.
      */
     public Move getMove(int number) {
-        // TODO (Move team)
-        return null;
+        Utility.validateInRange(number, 1, 3);
+        if (number == 1) {
+            return move1;
+        } else if (number == 2) {
+            return move2;
+        } else {
+            return move3;
+        }
     }
 
+    //to set the character's move, number is which move and then all the inputs
+    public void setMove(int number, String name, MoveTypes moveType, ElementTypes type, 
+        double accuracy, int power, StatType stat, int amount, StatusEffect effect) {
+            if (number == 1) {
+            move1 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
+        } else if (number == 2) {
+            move2 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
+        } else {
+            move3 = new Move(name, moveType, type, accuracy, power, stat, amount, effect);
+        }
+        }
+
     /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
+    //for every amount, the stat increases by 0.5 of the base
     public void increaseStat(StatType stat, int amount) {
-        // TODO (Move team)
+        if (stat == StatType.ATTACK) {
+            setAttack((int)(attack + (((amount * 0.5)) * attack)));
+        } else if (stat == StatType.SPEED) {
+            setSpeed((int)(speed + (((amount * 0.5)) * speed)));
+        }
+        
     }
 
     // ----- UsableItem team -----
@@ -176,7 +191,13 @@ public class Character {
      * healed.
      */
     public void heal(int amount) {
-        // TODO (UsableItem team)
+        if (health > 0) {
+            health += amount;
+            if (health > maxHp) {
+                health = maxHp;
+            }
+        }
+        System.out.println("Character's New Health: " + health);
     }
 
     // ----- StatusEffect team -----
@@ -232,16 +253,16 @@ public class Character {
     public void setHeldItem(HeldItem item) {
         // TODO (HeldItem team)
     }
-    
-    // ------ Sprite ------ 
+
+    // ------ Sprite ------
     public Sprite getSprite() {
         // TODO (Sprites)
         return null;
     }
 
     /** Gives this Character new art. */
-    public void setSprite(Sprite sprite) {   
-        // TODO (Sprites): and make sure you validate! 
+    public void setSprite(Sprite sprite) {
+        // TODO (Sprites): and make sure you validate!
     }
 
     // =====================================================================
