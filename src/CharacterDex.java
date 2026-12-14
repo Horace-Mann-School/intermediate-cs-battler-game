@@ -1,13 +1,17 @@
 public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
-            new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
-            new Character("Ears", 100, .75, 1, "WATER", 2, 4),
-            new Character("Slug", 80, .5, 1, "GRASS", 200, 150),
-            new Character("Worm of Doom", 1, 0.5, 1, "FIRE", 255, 255),
+            new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+            new Character("Slug", 80, .5, 1, new Type(ElementTypes.GRASS), 200, 150),
+            new Character("Worm of Doom", 1, 0.5, 1, Type(ElementTypes.FIRE), 255, 255),
+            new Character("Purrmafrost", 100, .5, 1, new Type(ElementTypes.WATER), 2, 7),
+            new Character("Moltipillar", 100, .3, 1, new Type(ElementTypes.FIRE), 5, 3),
+            new Character("Woodstock", 100, 1.0, 1, new Type(ElementTypes.GRASS), 5, 15),
+            new Character("Tartufo", 100, 50.0, 3, new Type(ElementTypes.WATER), 20, 4)
     };
+
     public static final String[][] ALL_SPRITES = {
-            new String[] {
+        new String[] {
                     "     \\)/",
                     "    --v ",
                     "   /r )",
@@ -15,10 +19,7 @@ public class CharacterDex {
                     " / '  ",
                     "c_/   " // from ms.feng
             },
-            new String[] { "\\ '.           .'/",
-                    " \\  \\ .---. .-' /  ", " "
-            }, // pokemon eevee - joan stark https://asciiart.website/art/6659
-            new String[]{
+        new String[]{
             " \\     /",
              "  o   o ",
              " /     \\ ", 
@@ -30,6 +31,52 @@ public class CharacterDex {
             " ___/ ___ \\__ ",
             "(_((_/   \\__o)" ,
                 //from reddit user StoneStoryRPG on their post: https://www.reddit.com/r/IndieDev/comments/eozmpl/ascii_wurm_walk_cycle/
+            }, 
+            new String[] {
+                    " /\\,,,/\\       *",                                                                     
+                    ">|o x o|<     //",                                                                     
+                    " '-----'_____//",                                                                      
+                    " |  _______ |",                                                                     
+                    " '_;_'  '_;_'"
+            }, // Caroline Kam
+            new String[] { 
+                    "              ,   ,",
+                    "             /(  /(",
+                    "           _(  )(  )_",
+                    ".''''''',.\"          \".",
+                    "> o * o <            |>",
+                    "\'._____.\'-w-w------w-w\'",
+            }, // Caroline Kam
+
+            new String[] {
+            "       ", //Original ASCII art by Sofia Cafagna / Woodstock (from Peanuts by Charles M. Schulz) 
+            " _(\\(_",
+            " <  '_)",
+            "   ) (",
+            "  </  )",
+            "   √√", 
+            },
+        
+            new String[] { 
+            "      \\\\_______       ", //Original ASCII art by Sofia Cafagna / Tartufo
+            "       /=======\\     ",
+            "      |  -   -  |     ",
+            "       \\  ###  /      ",
+            "        XXXXXXX       ",
+            " /XXXXX/       \\XXXXX\\",
+            " |   /     _     \\   |",
+            " |  /     |@|     \\  |",
+            " | X       -       X |",
+            " | X               X |",
+            " | X               X |",
+            " | X_______________X |",
+            " (X)_______________(X)",
+            "    \\             //   ",
+            "   / \\           / \\  ",
+            "  /   XX       XX   \\ ",
+            " (    / XXXXXXX \\    ) ",
+            "  XXXX           XXXX ",
+            "                         "
             
             }
     };
@@ -49,6 +96,20 @@ public class CharacterDex {
                 System.out.println(line);
             }
 
+        }
+    }
+
+    public static void printSprite (int index){
+        for (String line : ALL_SPRITES[index]) {
+            System.out.println(line);
+        }
+    }
+
+    public static void main2(String[] args) {
+        System.out.println("Available Characters:");
+        for (int i = 0; i < ALL_CHARACTERS.length; i++) {
+            Character character = ALL_CHARACTERS[i];
+            System.out.println(character);
         }
     }
 }
