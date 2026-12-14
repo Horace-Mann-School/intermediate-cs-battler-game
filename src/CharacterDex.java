@@ -4,6 +4,8 @@ public class CharacterDex {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
             new Character("Slug", 80, .5, 1, new Type(ElementTypes.GRASS), 200, 150),
             new Character("Worm of Doom", 1, 0.5, 1, Type(ElementTypes.FIRE), 255, 255),
+            new Character("Turtle", 100, 1.25, 1, new Type(ElementTypes.WATER), 3, 3), 
+            new Character("Fish", 100, 1.0, 1, new Type(ElementTypes.WATER), 4, 2),
             new Character("Purrmafrost", 100, .5, 1, new Type(ElementTypes.WATER), 2, 7),
             new Character("Moltipillar", 100, .3, 1, new Type(ElementTypes.FIRE), 5, 3),
             new Character("Woodstock", 100, 1.0, 1, new Type(ElementTypes.GRASS), 5, 15),
@@ -33,6 +35,26 @@ public class CharacterDex {
                 //from reddit user StoneStoryRPG on their post: https://www.reddit.com/r/IndieDev/comments/eozmpl/ascii_wurm_walk_cycle/
             }, 
             new String[] {
+                    "   ___",
+                    "  /@ @\\",
+                    "  \\   /",
+                    "__//|\\\\__",
+                    "/ /\\|//\\ \\",
+                    "\\/\\/|\\\\/\\/",
+                    "  \\\\|//",
+                    "   //\\\\ "
+            },//turtle - viola cafagna - original art
+            new String[] {
+                    "     O",
+                    "    O",
+                    "  /\\/\\",
+                    " / @  \\",
+                    " \\    /",
+                    "  \\  /",
+                    "  /  \\",
+                    " /    \\ ",
+                    " ------"
+            }//fish - viola cafagna - original art
                     " /\\,,,/\\       *",                                                                     
                     ">|o x o|<     //",                                                                     
                     " '-----'_____//",                                                                      
@@ -80,6 +102,8 @@ public class CharacterDex {
             
             }
     };
+
+
 
     public static void main(String[] args) {
         System.out.println("Available Characters:");
