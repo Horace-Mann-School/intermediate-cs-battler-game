@@ -12,14 +12,14 @@ public class Character {
     private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
-    // TODO (Sprites): sprite
+    private Sprite sprite;
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
-            String type, int attack, int speed) {
+            Type type, int attack, int speed) {
         setName(name);
         setMaxHp(maxHp);
         this.health = maxHp;
@@ -28,7 +28,7 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
-        // TODO (Sprite): can choose a default sprite
+        setSprite(sprite);
     }
 
     // ----- accessors -----
@@ -129,7 +129,12 @@ public class Character {
         Utility.validateNonNegative(amount);
         // TODO (HeldItem team): reduce amount with the held item before subtracting
         setHealth(health - amount);
+
         // TODO (Sprites): animate the hit for the sprites
+        sprite.setOffset(sprite.getOffsetX() + 1, sprite.getOffsetY());
+        Screen.pause(50);
+        sprite.setOffset(sprite.getOffsetX() - 1, sprite.getOffsetY());
+
     }
 
     /**
@@ -211,14 +216,22 @@ public class Character {
     
     // ------ Sprite ------ 
     public Sprite getSprite() {
-        // TODO (Sprites)
-        return null;
+        
+      
+        return sprite;
     }
 
     /** Gives this Character new art. */
     public void setSprite(Sprite sprite) {   
-        // TODO (Sprites): and make sure you validate! 
+        if (sprite == null) {
+            throw new IllegalArgumentException("Sprite cannot be null");
+        }
+        this.sprite = sprite;
+        
     }
+
+        
+    
 
     // =====================================================================
 
@@ -240,5 +253,11 @@ public class Character {
                 + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
                 + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
+    }
+
+    public void setMove(int i, String string, AttackCategories attack2, ElementTypes grass, double d, int j,
+            Object object, int k, Object object2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setMove'");
     }
 }
