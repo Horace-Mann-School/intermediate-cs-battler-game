@@ -2,7 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
-            new Character("Ears", 100, .75, 1, new Type(ElementTypes.WATER), 2, 4),
+            new Character("Snorlax", 100, 1.0, 1,  new Type(ElementTypes.GRASS), 2, 2 ),
+            new Character("Cat", 50, 0.3, 1,  new Type(ElementTypes.FIRE), 2, 5 ),
             new Character("Purrmafrost", 100, .5, 1, new Type(ElementTypes.WATER), 2, 7),
             new Character("Moltipillar", 100, .3, 1, new Type(ElementTypes.FIRE), 5, 3),
             new Character("Woodstock", 100, 1.0, 1, new Type(ElementTypes.GRASS), 5, 15),
@@ -16,8 +17,42 @@ public class CharacterDex {
                     "   /r )",
                     "  >r./",
                     " / '  ",
-                    "c_/   " // from ms.feng
+                    "c_/   " // from ms.feng 
             },
+            new String[] { 
+ "//\\                       //\\     ",  
+ "//  \\                    //  \\    ",
+ "|    \\                  //    |    ",
+ "    .----------------------.        ",   
+ "  (                          )      ",
+ " |       --           --      |     ",
+ "             ^     ^                ", 
+ "            \\____//                ",
+ "   \\_______________________//      ",   
+ " //|      |             |       |\\ ", 
+ "// |      |             |         \\",
+ "| |       |             |       | | ",
+ "   (      |             |     )     ",
+ "   |       |           |      |     ",  
+ "  |         \\ ______ //        |   ",
+ "    \\                      //      ",
+ "  |                           |     ",
+ "  |                           |     ",
+ "  \\                         //     ",
+ "  (     )                 (     )   ",
+ "(       )---------------(       )   ",
+ " \\     //              \\     //   ",
+   "v  v                     v  v     ",
+  
+            },
+
+        new String[] { 
+          "     /\\_/\\  (",
+          "    ( ^.^ ) _) ",
+          "      \\\"/  (   ",
+          "    ( | | )    ",
+          "   (__d b__)   ",
+        },
             new String[] { "\\ '.           .'/",
                     " \\  \\ .---. .-' /  ", " "
             }, // pokemon eevee - joan stark https://asciiart.website/art/6659 
@@ -69,6 +104,7 @@ public class CharacterDex {
             
             }
     };
+    
 
     public static void main(String[] args) {
         System.out.println("Available Characters:");

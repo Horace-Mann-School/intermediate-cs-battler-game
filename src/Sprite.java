@@ -3,5 +3,6 @@
  * See the "Sprite" section of the README.md for the full spec.
  */
 public class Sprite {
-    // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
+    
+
 }
