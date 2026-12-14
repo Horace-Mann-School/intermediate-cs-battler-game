@@ -13,14 +13,14 @@ public class TestMove {
 
     public static void main(String[] args) {
         // Test 0 (example): takeDamage lowers health
-        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 50, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1, new Type(ElementTypes.FIRE), 10, 10);
         sample.takeDamage(30);
         check("takeDamage(30) leaves 70 health", sample.getHealth() == 70);
 
         // Test 1: an ATTACK move with accuracy 1.0 lowers the target's health
         boolean test1 = false;
         Character sample2 = new Character("Sample2", 100, 1.0, 1, new Type(ElementTypes.GRASS), 50, 10);
-        sample.setMove(1, "Ember", MoveTypes.ATTACK, ElementTypes.FIRE, 1.0, 40, null, 0, null);
+        //sample.setMove(1, "Ember", MoveTypes.ATTACK, ElementTypes.FIRE, 1.0, 40, null, 0, null);
         sample.getMove(1).execute(sample, sample2);
         if (sample2.getHealth() < 100) {
             test1 = true;

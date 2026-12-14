@@ -1,4 +1,4 @@
-
+    
 
     public enum StatusTypes{
 POISON,
@@ -7,4 +7,3 @@ CONFUSED,
 
     }
 
-    

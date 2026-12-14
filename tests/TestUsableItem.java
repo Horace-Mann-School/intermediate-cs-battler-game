@@ -13,7 +13,7 @@ public class TestUsableItem {
         check("health stops at 0", sample.getHealth() == 0);
         check("a Character at 0 health is fainted", sample.isFainted());
         // Test 1: a Potion (HEAL, 20) raises health from 50 to 70
-        Character samplee = new Character("Sample", 100, 1.0, 1,new Type(ElementTypes.FIRE), 10, 10);
+        Character sample = new Character("Sample", 100, 1.0, 1,new Type(ElementTypes.FIRE), 10, 10);
         samplee.setHealth(50);
         UsableItem potion = new UsableItem("Neww", ItemType.HEAL, 20, null);
         potion.use(samplee);
@@ -27,11 +27,15 @@ public class TestUsableItem {
         check("new one hasnot been revived", newone.isFainted());
         // Test 4: an X-Attack (BUFF, 10, ATTACK) raises attack by 10
         //         (needs the Move team's increaseStat)
-        
+        UsableItem xattack = new UsableItem("X-Attack", ItemType.BUFF, 10, StatType.ATTACK);
+        System.out.println(newone.getAttack());
+        xattack.use(newone);
+        System.out.println(newone.getAttack());
+        check("new one has raised attack", newone.getAttack() == 17);
         // Test 5: the constructor throws an IllegalArgumentException for amount 0
-
+        UsableItem neww = new UsableItem("neww", ItemType.BUFF, 0, StatType.ATTACK);
         // Test 6: the constructor throws an IllegalArgumentException for a BUFF item with a null stat
-
+        UsableItem newwy = new UsableItem("neww", ItemType.BUFF, 10, null);
         // Test 7: after useItem(1, ...), slot 1 is empty
 
         // Test 8: hasItems() is true with one item left and false after all three are used

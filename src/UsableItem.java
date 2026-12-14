@@ -1,5 +1,7 @@
 public class UsableItem {
+    //fields, instance variables
         private String name;
+        //uses enum instead of string
         private ItemType itemType; 
         private int amount; 
         private StatType stat; 
@@ -27,7 +29,9 @@ public class UsableItem {
         public ItemType getItemType(){
             return itemType;
         }
+        //can be applied to target, uses a specific item
         public void use(Character target){ 
+            //checks to see if it is healing or buffing, then checks specific stat to add amount to
             if (itemType == ItemType.HEAL){
                 target.heal(amount);
             }
@@ -37,10 +41,11 @@ public class UsableItem {
             }
         }
         public String toString(){ 
+            //prints out what each item does
             if(itemType == ItemType.HEAL){
                 return name + "(heals " + amount + "hp)";
             }else if (itemType == ItemType.BUFF){
-                return name + "(+" + amount + stat;
+                return name + "(+" + amount + stat +")";
             }
             return name;
         } 

@@ -6,6 +6,7 @@ public class Player {
 
     private String name;
     private Character character;
+    //initiates 3 slots for usableitems
     private UsableItem item1;
     private UsableItem item2;
     private UsableItem item3;

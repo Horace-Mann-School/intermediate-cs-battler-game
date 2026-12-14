@@ -37,7 +37,7 @@ public class Battle {
             return 2;
         }else{
             System.out.println("You must enter a valid option.");
-            scannerPrompt();
+            return scannerPrompt();
         }
         return 0;
     }

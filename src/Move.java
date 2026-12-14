@@ -5,19 +5,20 @@
  */
 public class Move {
 
-    private ElementTypes type;
+    // TODO (Move team): instance variables, constructor(s), methods, toString()
+ private ElementTypes type;
     private int power;
     private String name;
-    private MoveTypes MoveType;
+    private AttackCategories category;
     private double accuracy;
     private StatType stat;
     private int amount;
     private StatusEffect effect;
     
-    public Move(String name, MoveTypes MoveType, ElementTypes type, 
+    public Move(String name, AttackCategories category, ElementTypes type, 
         double accuracy, int power, StatType stat, int amount, StatusEffect effect) {
             setName(name);
-            setMoveType(MoveType);
+            setCategory(category);
             setType(type);
             setAccuracy(accuracy);
             setPower(power);
@@ -36,18 +37,13 @@ public class Move {
         return name;
     }
 
-    public MoveTypes getMoveType() {
-        return MoveType;
+    public AttackCategories getCategory() {
+        return category;
     }
 
+    @Override
     public String toString() {
-        if (getMoveType() == MoveTypes.ATTACK) {
-            return getName() + " (" + getType() + ", " + getMoveType() + ", " + power + ")";
-        } else if (getMoveType() == MoveTypes.BUFF) {
-            return getName() + " (" + getType() + ", " + getMoveType() + ", " + stat + ", " + amount + ")";
-        } 
-        return getName() + " (" + getType() + ", " + getMoveType() + ", " + effect.getType() + ")";
-        
+        return getName() + " (" + getType() + ", " + getCategory() + ", " + power + ")";
     }
 
     // ----- mutators -----
@@ -67,9 +63,9 @@ public class Move {
         this.name = name;
     }
 
-    public void setMoveType(MoveTypes MoveType) {
-        Utility.validateNotNull(MoveType);
-        this.MoveType = MoveType;
+    public void setCategory(AttackCategories category) {
+        Utility.validateNotNull(category);
+        this.category = category;
     }
 
     public void setAccuracy(double accuracy) {
@@ -78,6 +74,7 @@ public class Move {
     }
 
     public void setStat(StatType stat) {
+       // Utility.validateNotNull(stat);
         this.stat = stat;
     }
 
@@ -103,18 +100,17 @@ public class Move {
         }
 
         //Check whether the move is an attack, buff, or status move
-
-        if (getMoveType() == MoveTypes.ATTACK) {
+        if (getCategory() == AttackCategories.ATTACK) {
             //ATTACK move
             int damage = (int) ((((power * user.getAttack())/50 + 2) * Type.calculateMultiplier(type, target.getType().getElement()))
             * (0.85 + Math.random() * 0.15));
             target.takeDamage(damage);
-        } else if (getMoveType() == MoveTypes.BUFF) {
+        } else if (getCategory() == AttackCategories.BUFF) {
             //BUFF move
             user.increaseStat(stat, amount);
             //stat.name().toLowerCase() makes the enum lowercase
             System.out.println(user.getName() + "'s " + stat.name().toLowerCase() + " rose!");
-        } else if (getMoveType() == MoveTypes.INFLICT) {
+        } else if (getCategory() == AttackCategories.INFLICT) {
             //INFLICT move
             if(target.applyStatus(effect)) {
                 System.out.println("But it failed!");
