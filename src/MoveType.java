@@ -1,4 +1,4 @@
-public enum MoveTypes {
+public enum MoveType {
     ATTACK,
     BUFF,
     INFLICT
