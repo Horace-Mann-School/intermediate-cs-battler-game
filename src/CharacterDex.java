@@ -2,6 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+            new Character("Wavele", 100, 1,1, new Type(ElementTypes.WATER),2,1),
+            new Character("Spidle", 100, 1,2, new Type(ElementTypes.GRASS),1,10),
             new Character("Pikachu", 100, 5.0, 1, new Type(ElementTypes.GRASS), 15, 6),
             new Character("Eevee", 100, 4.75, 1, new Type(ElementTypes.WATER), 17, 5),
             new Character("Dog", 100, 1.0, 3, new Type(ElementTypes.FIRE), 10, 15),
@@ -27,6 +29,35 @@ public class CharacterDex {
                     " / '  ",
                     "c_/   ", // from ms.feng
             },
+                  new String[] {
+                "                 ",
+                "      OOO        ",
+                "    OOOOOOO      ",
+                "   OOOOOOOOO     ",
+                "  OO  OOOOOOO    ",
+                " OO   OOOOOOOO   ",
+                " O     OxOOxOOO  ",
+                "     OOO~~~~OO   ",
+                "  OOOOOOOOOOOOOO ",
+                "OOOOOOOOOOOOOOOOO"
+            }, //  ASCII Art by Ari Berkowitz 
+
+            new String[] {
+                "              (\r\n" + //
+                "               )\r\n" + //
+                "              (\r\n" + //
+                "        /\\  .-\"\"\"-.  /\\\r\n" + //
+                "       //\\\\/  ,,,  \\//\\\\\r\n" + //
+                "       |/\\| ,;;;;;, |/\\|\r\n" + //
+                "       //\\\\\\;-\"\"\"-;///\\\\\r\n" + //
+                "      //  \\/   .   \\/  \\\\\r\n" + //
+                "     (| ,-_| \\ | / |_-, |)\r\n" + //
+                "       //`__\\.-.-./__`\\\\\r\n" + //
+                "      // /.-(() ())-.\\ \\\\\r\n" + //
+                "     (\\ |)   '---'   (| /)\r\n" + //
+                "      ` (|           |) `\r\n" + //
+                "jgs     \\)           (/"
+            }, // ASCII art by Joan G. Stark (Spunk)
             new String[]{
                     "/\\        /\\",
                     "\\ \\______/ \\",
