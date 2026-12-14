@@ -1,9 +1,5 @@
-    
-
-    public enum StatusTypes{
-POISON,
-SLEEP,
-CONFUSED,
-
-    }
-
+public enum StatusTypes{
+  POISON,
+  SLEEP,
+  CONFUSED,
+}
