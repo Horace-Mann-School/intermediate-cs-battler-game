@@ -1,4 +1,4 @@
 public enum StatType {
-    HEAL,
-    BUFF
+    ATTACK,
+    SPEED
 }
