@@ -2,8 +2,10 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
-            new Character("Turtle", 100, 1.25, 1, "WATER", 3, 3), 
-            new Character("Fish", 100, 1.0, 1, "WATER", 4, 2),
+            new Character("Slug", 80, .5, 1, new Type(ElementTypes.GRASS), 200, 150),
+            new Character("Worm of Doom", 1, 0.5, 1, Type(ElementTypes.FIRE), 255, 255),
+            new Character("Turtle", 100, 1.25, 1, new Type(ElementTypes.WATER), 3, 3), 
+            new Character("Fish", 100, 1.0, 1, new Type(ElementTypes.WATER), 4, 2),
             new Character("Purrmafrost", 100, .5, 1, new Type(ElementTypes.WATER), 2, 7),
             new Character("Moltipillar", 100, .3, 1, new Type(ElementTypes.FIRE), 5, 3),
             new Character("Woodstock", 100, 1.0, 1, new Type(ElementTypes.GRASS), 5, 15),
@@ -19,6 +21,19 @@ public class CharacterDex {
                     " / '  ",
                     "c_/   " // from ms.feng
             },
+        new String[]{
+            " \\     /",
+             "  o   o ",
+             " /     \\ ", 
+            "(       ) ", 
+             "--------- ~~~~ " //from Lark Deaton      
+            } ,
+            new String[]{
+            "     _____",
+            " ___/ ___ \\__ ",
+            "(_((_/   \\__o)" ,
+                //from reddit user StoneStoryRPG on their post: https://www.reddit.com/r/IndieDev/comments/eozmpl/ascii_wurm_walk_cycle/
+            }, 
             new String[] {
                     "   ___",
                     "  /@ @\\",
