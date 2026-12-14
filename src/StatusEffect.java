@@ -33,6 +33,7 @@ public StatusEffect(StatusTypes type, int turnsRemaining, int damagePerTurn, dou
 
 
 public boolean onTurnStart(Character c){
+    //How status interacts with turns
     turnsRemaining--;
 
     if (type == StatusTypes.POISON){
