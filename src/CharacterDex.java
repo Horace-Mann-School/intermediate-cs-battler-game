@@ -2,6 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+            new Character("Pikachu", 100, 5.0, 1, new Type(ElementTypes.GRASS), 15, 6),
+            new Character("Eevee", 100, 4.75, 1, new Type(ElementTypes.WATER), 17, 5),
             new Character("Dog", 100, 1.0, 3, new Type(ElementTypes.FIRE), 10, 15),
             new Character("Flying Cat", 100, 0.75, 3, new Type(ElementTypes.WATER), 7, 20),
             new Character("Magikarp", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
@@ -24,6 +26,23 @@ public class CharacterDex {
                     "  >r./",
                     " / '  ",
                     "c_/   ", // from ms.feng
+            },
+            new String[]{
+                    "/\\        /\\",
+                    "\\ \\______/ \\",
+                    "(  O    O  )",
+                    "( @   O  @ ) /^/",
+                    " |        | / /",
+                    "(_)-------(_)", // made by Kathy Chen
+            },
+            new String[] {
+                    "/\\       /\\",
+                    "/ \\_____/  \\",
+                    "(  O    O  )",
+                    "(    w     )",
+                    "////|||||\\\\ (^)",
+                    " | w     w | ( )",
+                    "(_)-------(_)", // made by Kathy Chen
             },
             new String[] {
                     "        ,___    ",
@@ -130,7 +149,6 @@ public class CharacterDex {
             "  </  )",
             "   √√", 
             },
-        
             new String[] { 
             "      \\\\_______       ", //Original ASCII art by Sofia Cafagna / Tartufo
             "       /=======\\     ",
