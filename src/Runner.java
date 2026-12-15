@@ -5,9 +5,13 @@
 public class Runner {
 
     public static void main(String[] args) {
+        Character sproutle = CharacterDex.ALL_CHARACTERS[0];
+        Character emberpup = CharacterDex.ALL_CHARACTERS[1];
         Character purrmafrost = CharacterDex.ALL_CHARACTERS[2];
         Character moltipillar = CharacterDex.ALL_CHARACTERS[3];
 
+        sproutle.setSprite(new Sprite(CharacterDex.ALL_SPRITES[0]));
+        emberpup.setSprite(new Sprite(CharacterDex.ALL_SPRITES[1]));
         purrmafrost.setSprite(new Sprite(CharacterDex.ALL_SPRITES[2]));
         moltipillar.setSprite(new Sprite(CharacterDex.ALL_SPRITES[3]));
         // TODO (Type team): create each Character with a Type, like new
