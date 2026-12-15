@@ -2,6 +2,8 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+              new Character("Voltorb", 120, 0.5, 50, new Type(ElementTypes.ELECTRIC), 35, 95),
+            new Character("Azurill", 165, 0.2, 75, new Type(ElementTypes.WATER), 50, 45),
             new Character("Pumpkin", 100, 1.5, 1, new Type(ElementTypes.GRASS), 2, 3),
             new Character("Frog-Bacteria", 100, .75, 1,  new Type(ElementTypes.WATER), 1, 6),
             new Character("Wavele", 100, 1,1, new Type(ElementTypes.WATER),2,1),
@@ -29,7 +31,30 @@ public class CharacterDex {
                     "   /r )",
                     "  >r./",
                     " / '  ",
-                    "c_/   ", // from ms.feng
+                    "c_/   " // from ms.feng 
+            },
+
+            new String[] {
+                "       ,_______.",
+                "    ,-'         '-.",
+                "   / '.         .' \\",
+                "  /   @'-.   .-'@   \\",
+                " (  ------   ------  )", 
+                "  \\-----------------/",
+                "   \\               /",
+                "    '-.         .-' " ,
+                "       '-------' "       // from Ella Yang
+            },
+
+            new String[] {
+                "   ,-.       ,-.              ",
+                "  (   )-----(   )             ",
+                "   / '       ` \\              ",
+                "  /,-.@     @,-.\\             ",
+                " ((   )  O  (   ))    |\\,---. ",
+                "  \\`-'       `-'/\\ |\\ |(     )",
+                "   `.         ,'  \\| `| `---' ",
+                "     '-------'                " // from Ella Yang
             },
                   new String[] {  
                   "     /\\",
