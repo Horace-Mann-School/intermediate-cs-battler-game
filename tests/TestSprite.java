@@ -1,36 +1,40 @@
 public class TestSprite {
     public static void main(String[] args) {
-        Sprite newSprite = new Sprite();
+        //TEST CASE
+        String[] newSpriteArt = {
+            "1234",
+            "4321"
+        };
 
+        //Test 1: Create a Sprite and Validate Height and Wdith > 0   
+        Sprite newSprite = new Sprite(newSpriteArt);
         if (newSprite.getWidth() > 0 && newSprite.getHeight() > 0) {
             System.out.println("You have Entered a Valid Height and Width");
         } else {
             System.out.println("You have given your newSprite an invalid height or width");
         }
+
+        //Test 2: Create a Sprite and Validate Height < Screen.HEIGHT
         if(newSprite.getHeight() < Screen.HEIGHT) {
             System.out.println("You have entered a valid sprite");
-        } else if(newSprite.getHeight() > Screen.HEIGHT) {
+        } else {
             System.out.println("This sprite is too big :(");
         }
 
+        //Test 3: Create a Sprite and Validate Width < Screen.WIDTH / 2
         if(newSprite.getWidth() < (Screen.WIDTH)/2) {
             System.out.println("You have entered a valid sprite.");
         } else {
             System.out.println("This sprite is too big :(");
         }
 
-        String[] newSpriteArt = {
-            "THIS IS A TEST RUN",
-            "(º___º)"
-        };
-
-        Sprite spriteTest = new Sprite(newSpriteArt);
-
-        if(spriteTest.getWidth() == 18 && spriteTest.getHeight() == 2) {
+        //Test 4: Create a Sprite and Validate that the art's width and height match
+        if(newSprite.getWidth() == 18 && newSprite.getHeight() == 2) {
             System.out.println("Your spriteTestArt length and width matches your array!");
         } else {
             System.out.println("Your spriteTestAre array's width and height do not match their fields :(");
         }
+        
 
         //Null Art Validator (Edge Case)
         boolean artRejection = false;
@@ -39,7 +43,7 @@ public class TestSprite {
             artRejection = true;
         }
         if(artRejection) {
-            System.out.println("Null are was rejected.");
+            System.out.println("Null art was rejected.");
         } else {
             System.out.println("Null art was accepted");
         }
