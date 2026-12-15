@@ -8,8 +8,6 @@ Pocket monster turn-based combat game!
 
 ## Running the game
 
-From the project folder:
-
 ```sh
 javac -d bin src/*.java
 java -cp bin Runner
@@ -24,39 +22,14 @@ java -cp bin TestMove
 
 Each test file prints `PASS` or `FAIL` for each test. Test 0 already passes and shows the pattern. The others are comments that describe the test: you write the code for them.
 
-## How a turn works
+## CharacterDex 
 
-`Battle.start()` runs rounds until a Character faints. Each round, the faster Character goes first (a tie is a coin flip). Each fighter's turn is `Battle.takeTurn()`, which has one step for each team:
-
-1. **StatusEffect team:** call `user.canAct()`. If it returns false, skip the turn.
-2. **StatusEffect team:** if the user fainted from status damage, end the turn.
-3. **UsableItem team:** the human chooses 1) Attack or 2) Item. The enemy always attacks.
-4. **Move team:** show the three moves. The human picks one, the enemy picks one at random, then call `move.execute(user, target)`.
-5. **UsableItem team:** show the remaining items. The human picks one and uses it on their own Character.
-
-Until step 4 is written, Battle calls a temporary `basicAttack()` so the game still runs. The Move team deletes it.
-
-Pocket monster turn-based combat game! 
-
-> The assignments from earlier in the year (Character, Enemy, Battle loop) are in [archived/README.md](archived/README.md).
-
-## Running the game
-
-From the project folder:
+You can print a database of all Characters in CharacterDex. This will eventually be a separate program that you can sort and filter through all the characters.
 
 ```sh
 javac -d bin src/*.java
-java -cp bin Runner
+java -cp bin CharacterDex
 ```
-
-To run your team's tests, compile `src/` and your test file together, then run the test class, like so:
-
-```sh
-javac -d bin src/*.java tests/TestMove.java
-java -cp bin TestMove
-```
-
-Each test file prints `PASS` or `FAIL` for each test. Test 0 already passes and shows the pattern. The others are comments that describe the test: you write the code for them.
 
 ## How a turn works
 
@@ -156,6 +129,7 @@ classDiagram
 ```
 
 - A Character has up to 3 moves. `getMove(number)` returns move 1, 2, or 3, and throws an `IllegalArgumentException` for any other number.
+- `maxHp`, `attack`, and `speed` should be set in the range of 0 to 255. 
 
 ### Type
 
@@ -399,10 +373,13 @@ classDiagram
         -height: int
         -offsetX: int
         -offsetY: int
+        -screen: Screen
         +getArt() String[]
         +getWidth() int
         +getHeight() int
-        +setOffset(dx: int, dy: int) void
+        +getOffsetX() int
+        +getOffsetY() int
+        +setScreen(screen: Screen) void
         +animateHit() void
     }
 
@@ -423,6 +400,7 @@ classDiagram
 - Screen places the enemy's sprite at the top right and the player's at the bottom left. `Screen.draw()` adds the sprite's `offsetX` and `offsetY` to that spot.
 - When a Move hits a Character, `takeDamage()` calls `sprite.animateHit()`. It shakes the sprite by changing its offset a few times, calling `render()` and `Screen.pause()` between frames, then sets the offset back to 0.
 - `render()` reads every Character's current values through its getters, so nothing else has to tell the Screen when something changes. `animateHit()` is the one exception.
+> animateHit() can only call the Screen if the Sprite is connected to the screen. Look in the TODO: comments in Screen.java to hook this up.
 - Once a Screen exists, everything printed with `System.out.println()` also goes into the Screen's log. The last 8 lines are shown above the battle picture.
 
 ## Part 2: Relationship Diagram
@@ -466,6 +444,7 @@ classDiagram
         +getMove(number: int) Move
         +increaseStat(stat: StatType, amount: int) void
         +applyStatus(effect: StatusEffect) boolean
+        +takeDamage(amount: int) void
     }
 
     class Type {
@@ -513,7 +492,10 @@ classDiagram
     }
 
     class Sprite {
+        +setScreen(screen: Screen) void
         +animateHit() void
+        +getOffsetX() int
+        +getOffsetY() int
     }
 
     Battle "1" o-- "2" Player
@@ -526,7 +508,7 @@ classDiagram
     Character "1" --> "1" Type
     Character "1" *-- "0..1" StatusEffect : own copy
     Character "1" o-- "0..1" HeldItem
-    Character "1" *-- "1" Sprite
+    Character "1" *-- "1" Sprite : takeDamage()
     Type --> ElementTypes
     Move --> Type
     Move --> AttackCategories
@@ -538,7 +520,7 @@ classDiagram
     UsableItem --> ItemCategory
     UsableItem --> StatType
     UsableItem ..> Character : used on
-    Sprite ..> Screen : animateHit
+    Sprite ..> Screen : animateHit, getOffsetX/Y
 ```
 
 **Key:** `*--` composition (owned) · `o--` aggregation (held) · `-->` association · `..>` dependency · `<..` "example of" (the example points up to its class) · `$` static
