@@ -5,18 +5,18 @@
 public class Runner {
 
     public static void main(String[] args) {
-        // name, maxHp, height (m), level, type, attack, speed
-        Character sproutle = new Character("Sproutle", 100, 0.7, 5, "GRASS", 18, 45);
-        Character emberpup = new Character("Emberpup", 90, 0.6, 5, "FIRE", 20, 50);
+        Character purrmafrost = CharacterDex.ALL_CHARACTERS[2];
+        Character moltipillar = CharacterDex.ALL_CHARACTERS[3];
 
-        // TODO (Sprites): give each character a Sprite
+        purrmafrost.setSprite(new Sprite(CharacterDex.ALL_SPRITES[2]));
+        moltipillar.setSprite(new Sprite(CharacterDex.ALL_SPRITES[3]));
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
         // TODO (Move team): give each Character three moves
         // TODO (HeldItem team): give each Character a held item
 
-        Player you = new Player("You", sproutle);
-        Player rival = new Player("Rival", emberpup);
+        Player you = new Player("You", purrmafrost);
+        Player rival = new Player("Rival", moltipillar);
 
         // TODO (UsableItem team): give the human player three items
 
