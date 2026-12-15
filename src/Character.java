@@ -12,7 +12,7 @@ public class Character {
     private String type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
-    // TODO (Sprites): sprite
+    private Sprite sprite; // I added the sprite :D
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     // TODO (HeldItem team): heldItem
@@ -28,7 +28,6 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
-        // TODO (Sprite): can choose a default sprite
     }
 
     // ----- accessors -----
@@ -63,6 +62,10 @@ public class Character {
 
     public int getSpeed() {
         return speed;
+    }
+
+    public Sprite getSprite() {
+        return sprite;
     }
 
     /** True when this Character has 0 health. */
@@ -120,16 +123,27 @@ public class Character {
     public void setSpeed(int speed) {
         Utility.validateNonNegative(speed);
         this.speed = speed;
+    } 
+
+    public void setSprite(Sprite sprite) {
+    if (sprite == null) {
+        throw new IllegalArgumentException("Sprite cannot be null.");
     }
+
+    this.sprite = sprite;
+    }
+    
 
     // ----- provided battle methods -----
 
     /** Lowers health by amount, never below 0. */
     public void takeDamage(int amount) {
         Utility.validateNonNegative(amount);
-        // TODO (HeldItem team): reduce amount with the held item before subtracting
-        setHealth(health - amount);
-        // TODO (Sprites): animate the hit for the sprites
+        int previousHealth = health;
+        setHealth(health-amount);
+        if (health < previousHealth && sprite != null) {
+        sprite.animateHit();
+    }
     }
 
     /**
@@ -207,17 +221,6 @@ public class Character {
     /** Gives this Character a held item (null means no item). */
     public void setHeldItem(HeldItem item) {
         // TODO (HeldItem team)
-    }
-    
-    // ------ Sprite ------ 
-    public Sprite getSprite() {
-        // TODO (Sprites)
-        return null;
-    }
-
-    /** Gives this Character new art. */
-    public void setSprite(Sprite sprite) {   
-        // TODO (Sprites): and make sure you validate! 
     }
 
     // =====================================================================

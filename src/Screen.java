@@ -40,9 +40,17 @@ public class Screen {
         }
         this.player = player;
         this.enemy = enemy;
-        // this.player.getCharacter().getSprite().setScreen(this);
-        // this.enemy.getCharacter().getSprite().setScreen(this);
         this.log = new ArrayList<String>();
+        Sprite playerSprite = this.player.getCharacter().getSprite();
+        Sprite enemySprite = this.enemy.getCharacter().getSprite();
+
+        if (playerSprite != null) { // actually sets the screen but it has to exist of course
+            playerSprite.setScreen(this);
+        }
+
+        if (enemySprite != null) {
+            enemySprite.setScreen(this);
+        }
 
         // From now on, everything printed still goes to the terminal, and a copy of
         // each line is saved to the log.
@@ -63,16 +71,20 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        // TODO (Sprites): fix this to use the actual sprite's width and height instead
-        // of hardcoding it.
-        int SPRITE_WIDTH = 14;
-        int SPRITE_HEIGHT = 6;
-        // set the enemy sprite's location at the top right in this file, the player
-        // at the bottom left.
-        draw(canvas, enemySprite, WIDTH - SPRITE_WIDTH - 3, 3);
-        draw(canvas, playerSprite, 3, HEIGHT - SPRITE_HEIGHT - 1);
-        drawInfo(canvas, enemy, 1, 1);
-        drawInfo(canvas, player, WIDTH - INFO_WIDTH - 1, HEIGHT - 4);
+
+        // enemy is top right (except for a little bit)
+        if (enemySprite != null) {
+            int enemyX = WIDTH - enemySprite.getWidth() - 3;
+            int enemyY = 3;
+            draw(canvas, enemySprite, enemyX, enemyY);
+        }
+
+        // player is on the bottom left corner (it kinda looks like boxing lol)
+        if (playerSprite != null) {
+            int playerX = 3;
+            int playerY = HEIGHT - playerSprite.getHeight() - 1;
+            draw(canvas, playerSprite, playerX, playerY);
+        }
         
 
         StringBuilder frame = new StringBuilder();
@@ -119,27 +131,39 @@ public class Screen {
      */
     
     static int cycle = 0; // TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
-    private void draw(char[][] canvas, Sprite sprite, int x, int y) {
-        // TODO (Sprites): load the sprite art onto the canvas at (x, y)
-        String[] art = {
-                "LOAD",
-                "SPRITE",
-                "o.o",
-                "HERE" };
-        for (int row = 0; row < art.length; row++) {
-            for (int col = 0; col < art[row].length(); col++) {
-                char c = art[row].charAt(col);
-                int canvasRow = y + cycle + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
-                int canvasCol = x + col;
-                boolean onCanvas = canvasRow >= 0 && canvasRow < canvas.length
-                        && canvasCol >= 0 && canvasCol < canvas[canvasRow].length;
-                if (c != ' ' && onCanvas) {
-                    canvas[canvasRow][canvasCol] = c;
-                }
+    
+private void draw(char[][] canvas, Sprite sprite, int x, int y) {
+    if (sprite == null) { // I did like 100 of these checks
+        return;
+    }
+
+    String[] art = sprite.getArt();
+
+    for (int row = 0; row < art.length; row++) {
+
+        int canvasRow = y + sprite.getOffsetY() + row;
+
+        // It has to be in the screen
+        if (canvasRow < 0 || canvasRow >= canvas.length) {
+            continue;
+        }
+
+        for (int col = 0; col < art[row].length(); col++) {
+
+            char c = art[row].charAt(col);
+            int canvasCol = x + sprite.getOffsetX() + col;
+
+            boolean onCanvas = canvasCol >= 0
+                    && canvasCol < canvas[canvasRow].length;
+
+            // Spaces are clear of course but it has to actually show
+            if (c != ' ' && onCanvas) {
+                canvas[canvasRow][canvasCol] = c;
             }
         }
-        cycle = (cycle + 1) % 3; 
     }
+}
+
 
     /**
      * Writes text onto the canvas starting at (col, row), cutting off anything past
