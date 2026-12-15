@@ -12,29 +12,29 @@ public class Character {
     private Type type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
+    private Sprite sprite;
 
     private Move move1;
     private Move move2;
     private Move move3;
     private StatusEffect status;
-    // TODO (Sprites): sprite
+    
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     private HeldItem heldItem;
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
-            Type type, int attack, int speed) {
-        setName(name);
-        setMaxHp(maxHp);
-        this.health = maxHp;
-        setHeight(height);
-        setLevel(level);
-        setType(type);
-        setAttack(attack);
-        setSpeed(speed);
-        // TODO (Sprite): can choose a default sprite
-    }
+        Type type, int attack, int speed) {
+    setName(name);
+    setMaxHp(maxHp);
+    this.health = maxHp;
+    setHeight(height);
+    setLevel(level);
+    setType(type);
+    setAttack(attack);
+    setSpeed(speed);
+}
 
 
     // ----- accessors -----
@@ -135,11 +135,18 @@ public class Character {
     // ----- provided battle methods -----
 
     /** Lowers health by amount, never below 0. */
-    public void takeDamage(int amount) {
+   public void takeDamage(int amount) {
         Utility.validateNonNegative(amount);
-        heldItem.modifyDefense(amount);
+        if (heldItem != null) {
+            amount = heldItem.modifyDefense(amount);
+        }
         setHealth(health - amount);
-        // TODO (Sprites): animate the hit for the sprites
+        if (amount > 0 && sprite != null) {
+            // TODO (Sprites): animate the hit for the sprites
+            sprite.setOffset(sprite.getOffsetX() + 1, sprite.getOffsetY());
+            Screen.pause(50);
+            sprite.setOffset(sprite.getOffsetX() - 1, sprite.getOffsetY());
+        }
     }
 
     // =====================================================================
@@ -207,7 +214,9 @@ public class Character {
     /** Gives this Character a copy of effect. Returns false if it didn't work. */
     public boolean applyStatus(StatusEffect effect) {
         // TODO (StatusEffect team)
-        heldItem.blocksStatus(effect);
+       if (heldItem != null && heldItem.blocksStatus(effect)) {
+    return false;
+}
        if(status != null){
         return false;
     }
@@ -258,14 +267,22 @@ public class Character {
 
     // ------ Sprite ------
     public Sprite getSprite() {
-        // TODO (Sprites)
-        return null;
+        
+      
+        return sprite;
     }
 
     /** Gives this Character new art. */
-    public void setSprite(Sprite sprite) {
-        // TODO (Sprites): and make sure you validate!
+    public void setSprite(Sprite sprite) {   
+        if (sprite == null) {
+            throw new IllegalArgumentException("Sprite cannot be null");
+        }
+        this.sprite = sprite;
+        
     }
+
+        
+    
 
     // =====================================================================
 
@@ -290,3 +307,5 @@ public class Character {
                 + "+---------------------------------------+\n";
     }
 }
+
+

@@ -13,7 +13,7 @@ public class CharacterDex {
             new Character("Magikarp", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
             new Character("Torchic", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
             new Character("Slug", 80, .5, 1, new Type(ElementTypes.GRASS), 200, 150),
-            new Character("Worm of Doom", 1, 0.5, 1, Type(ElementTypes.FIRE), 255, 255),
+            new Character("Worm of Doom", 1, 0.5, 1, new Type(ElementTypes.FIRE), 255, 255),
             new Character("Turtle", 100, 1.25, 1, new Type(ElementTypes.WATER), 3, 3), 
             new Character("Fish", 100, 1.0, 1, new Type(ElementTypes.WATER), 4, 2),
             new Character("Purrmafrost", 100, .5, 1, new Type(ElementTypes.WATER), 2, 7),
@@ -128,28 +128,29 @@ public class CharacterDex {
                     "        —----          ___       /\\",
                     "       /    o  __              /  |",
                     "      O       / _/         \\  /  /",
-                    "       \\  __        _____      \\  \\",
-                    "             —-----             \\  |",
+                    "       \\  __        _____  /  \\  \\",
+                    "             —-----             \\ |",
                     "            \\   /  \\    |   |    \\/",
                     "             \\ /    \\   / \\/",
                     "                      \\/"
                     // from Samira Fraser
             },
             new String[] {
-                    "            _    |   _",
-                    "             \\ \\ |  /  /",
+                    "              _  |   _",
+                    "             \\ \\ |  / /",
                     "             __\\ \\/  /__",
                     "          -                -  ",
                     "         (   o          o    )",
                     "          \\ __    ^     __  /",
-                    "                —-",
-                    "         /                  \\",
-                    "        / _/ (        ) \\_ \\",
+                    "               —-------",
+                    "         /                \\",
+                    "        / _/ (         )\\_ \\",
                     "              ( ____  )",
                     "               |     |",
                     "               ^     ^"
                     // from Samira Fraser
-        new String[]{
+            },
+            new String[] {
             " \\     /",
              "  o   o ",
              " /     \\ ", 
@@ -182,14 +183,14 @@ public class CharacterDex {
                     "  /  \\",
                     " /    \\ ",
                     " ------"
-            }//fish - viola cafagna - original art
-                    " /\\,,,/\\       *",                                                                     
+            } //fish - viola cafagna - original art
+,            new String[] {         " /\\,,,/\\       *",                                                                     
                     ">|o x o|<     //",                                                                     
                     " '-----'_____//",                                                                      
                     " |  _______ |",                                                                     
                     " '_;_'  '_;_'"
             }, // Caroline Kam
-            new String[] { 
+            new String[] {
                     "              ,   ,",
                     "             /(  /(",
                     "           _(  )(  )_",
@@ -238,9 +239,9 @@ public class CharacterDex {
             Character character = ALL_CHARACTERS[i];
             System.out.println(character);
             // TODO: uncomment the next lines when Sprite is implemented...
-            // Sprite sprite = new Sprite(ALL_SPRITES[i]);
-            // character.setSprite(new Sprite(ALL_SPRITES[i]));
-            // System.out.println(character.getSprite());
+            Sprite sprite = new Sprite(ALL_SPRITES[i]);
+            character.setSprite(sprite);
+            System.out.println(character.getSprite());
 
             // and delete this when Sprite is implemented
             for (String line : ALL_SPRITES[i]) {
