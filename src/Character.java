@@ -25,17 +25,16 @@ public class Character {
 
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
-            Type type, int attack, int speed) {
-        setName(name);
-        setMaxHp(maxHp);
-        this.health = maxHp;
-        setHeight(height);
-        setLevel(level);
-        setType(type);
-        setAttack(attack);
-        setSpeed(speed);
-        setSprite(sprite);
-    }
+        Type type, int attack, int speed) {
+    setName(name);
+    setMaxHp(maxHp);
+    this.health = maxHp;
+    setHeight(height);
+    setLevel(level);
+    setType(type);
+    setAttack(attack);
+    setSpeed(speed);
+}
 
 
     // ----- accessors -----
@@ -136,16 +135,18 @@ public class Character {
     // ----- provided battle methods -----
 
     /** Lowers health by amount, never below 0. */
-    public void takeDamage(int amount) {
+   public void takeDamage(int amount) {
         Utility.validateNonNegative(amount);
-        heldItem.modifyDefense(amount);
+        if (heldItem != null) {
+            amount = heldItem.modifyDefense(amount);
+        }
         setHealth(health - amount);
-
-        // TODO (Sprites): animate the hit for the sprites
-        sprite.setOffset(sprite.getOffsetX() + 1, sprite.getOffsetY());
-        Screen.pause(50);
-        sprite.setOffset(sprite.getOffsetX() - 1, sprite.getOffsetY());
-
+        if (amount > 0 && sprite != null) {
+            // TODO (Sprites): animate the hit for the sprites
+            sprite.setOffset(sprite.getOffsetX() + 1, sprite.getOffsetY());
+            Screen.pause(50);
+            sprite.setOffset(sprite.getOffsetX() - 1, sprite.getOffsetY());
+        }
     }
 
     // =====================================================================
@@ -213,7 +214,9 @@ public class Character {
     /** Gives this Character a copy of effect. Returns false if it didn't work. */
     public boolean applyStatus(StatusEffect effect) {
         // TODO (StatusEffect team)
-        heldItem.blocksStatus(effect);
+       if (heldItem != null && heldItem.blocksStatus(effect)) {
+    return false;
+}
        if(status != null){
         return false;
     }
@@ -303,10 +306,6 @@ public class Character {
                 + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
     }
-
-    public void setMove(int i, String string, AttackCategories attack2, ElementTypes grass, double d, int j,
-            Object object, int k, Object object2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setMove'");
-    }
 }
+
+

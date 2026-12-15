@@ -85,14 +85,14 @@ public class CharacterDex {
                     "  /  \\",
                     " /    \\ ",
                     " ------"
-            }//fish - viola cafagna - original art
-                    // " /\\,,,/\\       *",                                                                     
-                    // ">|o x o|<     //",                                                                     
-                    // " '-----'_____//",                                                                      
-                    // " |  _______ |",                                                                     
-                    // " '_;_'  '_;_'"
-            , // Caroline Kam
-            new String[] { 
+            } //fish - viola cafagna - original art
+,            new String[] {         " /\\,,,/\\       *",                                                                     
+                    ">|o x o|<     //",                                                                     
+                    " '-----'_____//",                                                                      
+                    " |  _______ |",                                                                     
+                    " '_;_'  '_;_'"
+            }, // Caroline Kam
+            new String[] {
                     "              ,   ,",
                     "             /(  /(",
                     "           _(  )(  )_",
