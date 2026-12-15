@@ -374,6 +374,8 @@ classDiagram
         -offsetX: int
         -offsetY: int
         -screen: Screen
+        +Sprite()
+        +Sprite(art: String[])
         +getArt() String[]
         +getWidth() int
         +getHeight() int
@@ -381,7 +383,12 @@ classDiagram
         +getOffsetY() int
         +setScreen(screen: Screen) void
         +animateHit() void
+        +toString() String
     }
+    Character "1" *-- "1" Sprite : has
+    Screen ..> Sprite : draws
+    Sprite ..> Screen : calls render() and pause()
+
 
     class Screen {
         -player: Player

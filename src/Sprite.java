@@ -5,7 +5,7 @@
 public class Sprite {
     public static final String[] DEFAULT_SPRITE = {
               ".++***+.",      
-            ".+***********:",
+            ".+***********:", //Pokemon Go Ball; Sofia Cafagna's Ascii Art
             "+****++++*******",
             "+***+++*%%#*+*****",
             ":*****#@-  -@#*****-",
