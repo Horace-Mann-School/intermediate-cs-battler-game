@@ -44,10 +44,6 @@ public class CharacterDex {
              character.setSprite(new Sprite(ALL_SPRITES[i]));
              System.out.println(character.getSprite());
 
-            // and delete this when Sprite is implemented
-            //for (String line : ALL_SPRITES[i]) {
-             //   System.out.println(line);
-            //}
 
         }
     }

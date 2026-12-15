@@ -5,8 +5,7 @@
  * Calls Screen's render() and pause() for the animateHit()
  */
 public class Sprite {
-    // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
-        private final String[] art;
+        private  String[] art;
         private  int offsetX;
         private  int offsetY;
         private  Screen screen;

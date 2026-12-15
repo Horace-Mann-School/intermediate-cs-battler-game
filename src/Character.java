@@ -129,6 +129,9 @@ public class Character {
         Utility.validateNonNegative(amount);
         // TODO (HeldItem team): reduce amount with the held item before subtracting
         setHealth(health - amount);
+        if(amount > 0) {
+            sprite.animateHit();
+        }
         
     }
 

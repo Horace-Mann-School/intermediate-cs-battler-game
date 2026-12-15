@@ -61,7 +61,7 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        // TODO (Sprites): fix this to use the actual sprite's width and height instead
+       
         // of hardcoding it.
     
         // set the enemy sprite's location at the top right in this file, the player
@@ -115,9 +115,9 @@ public class Screen {
      * Spaces are see-through, and any part that falls off the canvas is cut off.
      */
     
-// TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
+//
     private void draw(char[][] canvas, Sprite sprite, int x, int y) {
-        // TODO (Sprites): load the sprite art onto the canvas at (x, y)
+        
         String[] art = sprite.getArt();
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
