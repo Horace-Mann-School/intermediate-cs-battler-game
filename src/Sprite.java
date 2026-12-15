@@ -1,7 +1,4 @@
-/**
- * Write out this class.
- * See the "Sprite" section of the README.md for the full spec.
- */
+
 public class Sprite {
     private String[] art;
     private int width;
@@ -11,10 +8,10 @@ public class Sprite {
     private Screen screen;
 
     public Sprite(String[] art) {
-        this(art, 0, 0, 0, 0);
+        this(art, 0, 0);
     }
 
-    public Sprite(String[] art, int width, int height, int offsetX, int offsetY) {
+    public Sprite(String[] art, int offsetX, int offsetY) {
         if (art == null || art.length == 0) {
             throw new IllegalArgumentException("Art cannot be null or empty.");
         }
@@ -40,10 +37,10 @@ public class Sprite {
         this.offsetX = offsetX;
         this.offsetY = offsetY;
 
-        validateArt(art);
+        validateArt();
     }
 
-    private void validateArt(String[] art) {
+    private void validateArt() {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("Width and height must be greater than 0.");
         }

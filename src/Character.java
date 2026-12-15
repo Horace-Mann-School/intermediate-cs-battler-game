@@ -28,7 +28,7 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
-        this.sprite = new Sprite(new String[] { "  (o_o)  ", "  <)   )╯", "  /   >  " }, 9, 3, 0, 0);
+        this.sprite = new Sprite(new String[] { "  (o_o)  ", "  <)   )╯", "  /   >  " }, 0, 0);
     }
 
     // ----- accessors -----
@@ -132,7 +132,7 @@ public class Character {
         if(sprite != null) {
             sprite.animateHit();
         }
-        }
+    }
 
     /**
      * TEMPORARY so the battle runs on day 1: deals about this Character's attack in

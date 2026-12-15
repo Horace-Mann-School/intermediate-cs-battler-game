@@ -63,12 +63,12 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        int SPRITE_WIDTH = enemySprite.getWidth();
-        int SPRITE_HEIGHT = playerSprite.getHeight();
+        int enemyWidth = enemySprite.getWidth();
+        int playerHeight = playerSprite.getHeight();
         // set the enemy sprite's location at the top right in this file, the player
         // at the bottom left.
-        draw(canvas, enemySprite, WIDTH - SPRITE_WIDTH - 3, 3);
-        draw(canvas, playerSprite, 3, HEIGHT - SPRITE_HEIGHT - 1);
+        draw(canvas, enemySprite, WIDTH - enemyWidth - 3, 3);
+        draw(canvas, playerSprite, 3, HEIGHT - playerHeight - 1);
         drawInfo(canvas, enemy, 1, 1);
         drawInfo(canvas, player, WIDTH - INFO_WIDTH - 1, HEIGHT - 4);
         
