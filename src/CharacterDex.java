@@ -23,6 +23,10 @@ public class CharacterDex {
                                            
                                                      
             },
+            //Princess Peppa --- Emma W
+            //The drawing completely my own. Points: 1
+
+
             new String[] {
                     "                %           ",                                                      
                     "              /%%           ",                                                                                                                       
@@ -37,8 +41,10 @@ public class CharacterDex {
                     "    \\  /   /    \\   \\ /     ",                
                     "     \\_/___/____\\___\\/    "
 
+                    //The drawing completely my own. Points: 1
 
-            }, // pumpkin
+
+            }, // pumpkin --- Emma W
 
             new String[] {
                     "     \\)/",
