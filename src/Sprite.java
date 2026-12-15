@@ -3,7 +3,6 @@
  * See the "Sprite" section of the README.md for the full spec.
  */
 public class Sprite {
-    // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
     public static final String[] DEFAULT_SPRITE = {
               ".++***+.",      
             ".+***********:",
@@ -34,29 +33,30 @@ public class Sprite {
     }
     
     public Sprite(String[] art) {
-        if(art == null || art.length == 0) {
-            throw new IllegalArgumentException("Sprite art cannot be null or empty.");
-        }
+        Utility.validateNotNull(art);
 
-        this.height = art.length;
-        this.width = 0;
-        for (String line : art) {
-            if(line == null) {
+        int maxWidth = 0;
+        for (String row : art) {
+            if (row == null) {
                 throw new IllegalArgumentException("Sprite art cannot contain a null row.");
             }
-            if (line.length() > this.width) {
-                this.width = line.length();
-            }
+            maxWidth = Math.max(maxWidth, row.length());
         }
+
+        if (maxWidth == 0) {
+            throw new IllegalArgumentException("Sprite art must have at least one non-empty row.");
+        }
+
+        this.art = art.clone();
+        this.width = maxWidth;
+        this.height = art.length;
         this.offsetX = 0;
         this.offsetY = 0;
-        this.art = art;
+        }
 
-    }
-   
     //Getters
     public String[] getArt() {
-        return art;
+        return art.clone();
     }
 
     public int getWidth() {
@@ -74,26 +74,6 @@ public class Sprite {
     public int getOffsetY() {
         return offsetY;
     }
-    /* 
-   public static String[] getArt(String name) {
-       for (int i = 0; i < CharacterDex.ALL_CHARACTERS.length; i++) {
-           if (CharacterDex.ALL_CHARACTERS[i].getName().equals(name)) {
-               return CharacterDex.ALL_SPRITES[i];
-           }
-       }
-       return null;
-   }
-
-
-   public static int getWidth(int width) {
-       return width;
-   }
-
-
-   public static int getHeight(int height) {
-       return height;
-   }
-       */
 
    //Setters
    public void setScreen(Screen screen) {
@@ -108,7 +88,6 @@ public class Sprite {
 
 
    public void animateHit() {
-    //TODO: animateHit() calls render() and pauses for a short time between each frame to create a "shaking" effect.
     if (screen == null) {
         throw new IllegalStateException("Screen is not set up for this sprite.");
     }
@@ -125,13 +104,5 @@ public class Sprite {
     return String.join("\n", art); //puts a new line between each row of the sprite art
     
    }
-    //must be able to access screen from sprite
-   /*
-   MUST ADD NEW FIELD: set Screen
-   character will have a sprite --> connect sprite to screen.java
-   you need to set sprite (given a sprite), must do a function on sprite.java class
-   insted of set screen, should say sprite
-   set sprite.screen to an object
-   */
 }
 

@@ -1,6 +1,5 @@
 public class TestSprite {
     public static void main(String[] args) {
-        // TODO: Add test code for the Sprite class
         Sprite newSprite = new Sprite();
 
         if (newSprite.getWidth() > 0 && newSprite.getHeight() > 0) {
@@ -47,8 +46,8 @@ public class TestSprite {
 
         //Empty Art Validator (Edge Case)
         boolean emptyArt = false;
-        try{String[] emptyArt = {}; 
-            Sprite emptySprite = new Sprite(emptyArt); 
+        try{String[] emptyArtAscii = {}; 
+            Sprite emptySprite = new Sprite(emptyArtAscii); 
         } catch (IllegalArgumentException e) {
             emptyArt = true;
         }
