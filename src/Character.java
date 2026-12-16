@@ -33,6 +33,7 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
+        
         // TODO (Sprite): can choose a default sprite
     }
 

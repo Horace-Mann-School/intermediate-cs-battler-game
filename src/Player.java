@@ -16,6 +16,7 @@ public class Player {
         Utility.validateNotNull(character);
         this.name = name;
         this.character = character;
+        item1 = new UsableItem("Potion", ItemType.HEAL, 20, null);
     }
 
     public String getName() {
