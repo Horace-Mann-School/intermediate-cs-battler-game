@@ -2,7 +2,9 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, "GRASS", 1, 5),
-            new Character("Ears", 100, .75, 1, "WATER", 2, 4)
+            new Character("Ears", 100, .75, 1, "WATER", 2, 4),
+            new Character("Water Fish", 100, .75, 1, "WATER", 70, 70),
+            new Character("Fire Spirit", 10, .5, 1, "FIRE", 100, 150)
     };
     public static final String[][] ALL_SPRITES = {
             new String[] {
