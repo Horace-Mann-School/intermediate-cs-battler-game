@@ -60,12 +60,13 @@ public class Sprite {
     }
 
     public void animateHit() {
-        int[] shake = {2, -2, 2, -2, 0};
+        int[] shake = {10, -10, 10, -10, 0};
         for (int dx : shake) {
             setOffset(dx, 0);
             Screen.getCurrent().render();
-            Screen.pause(100);
+            Screen.pause(2000);
         }
+        
     }
 
     @Override

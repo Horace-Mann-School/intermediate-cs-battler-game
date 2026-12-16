@@ -2,6 +2,16 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
+              new Character("Voltorb", 120, 0.5, 50, new Type(ElementTypes.WATER), 35, 95),
+            new Character("Azurill", 165, 0.2, 75, new Type(ElementTypes.WATER), 50, 45),
+            new Character("Pumpkin", 100, 1.5, 1, new Type(ElementTypes.GRASS), 2, 3),
+            new Character("Frog-Bacteria", 100, .75, 1,  new Type(ElementTypes.WATER), 1, 6),
+            new Character("Wavele", 100, 1,1, new Type(ElementTypes.WATER),2,1),
+            new Character("Spidle", 100, 1,2, new Type(ElementTypes.GRASS),1,10),
+            new Character("Pikachu", 100, 5.0, 1, new Type(ElementTypes.GRASS), 15, 6),
+            new Character("Eevee", 100, 4.75, 1, new Type(ElementTypes.WATER), 17, 5),
+            new Character("Dog", 100, 1.0, 3, new Type(ElementTypes.FIRE), 10, 15),
+            new Character("Flying Cat", 100, 0.75, 3, new Type(ElementTypes.WATER), 7, 20),
             new Character("Magikarp", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
             new Character("Torchic", 20, .9, 1, new Type(ElementTypes.WATER), 10, 80),
             new Character("Slug", 80, .5, 1, new Type(ElementTypes.GRASS), 200, 150),
@@ -21,7 +31,120 @@ public class CharacterDex {
                     "   /r )",
                     "  >r./",
                     " / '  ",
-                    "c_/   " // from ms.feng
+                    "c_/   " // from ms.feng 
+            },
+
+            new String[] {
+                "       ,_______.",
+                "    ,-'         '-.",
+                "   / '.         .' \\",
+                "  /   @'-.   .-'@   \\",
+                " (  ------   ------  )", 
+                "  \\-----------------/",
+                "   \\               /",
+                "    '-.         .-' " ,
+                "       '-------' "       // from Ella Yang
+            },
+
+            new String[] {
+                "   ,-.       ,-.              ",
+                "  (   )-----(   )             ",
+                "   / '       ` \\              ",
+                "  /,-.@     @,-.\\             ",
+                " ((   )  O  (   ))    |\\,---. ",
+                "  \\`-'       `-'/\\ |\\ |(     )",
+                "   `.         ,'  \\| `| `---' ",
+                "     '-------'                " // from Ella Yang
+            },
+                  new String[] {  
+                  "     /\\",
+                  "     ||",
+                  "   *****",
+                  "  *     *",
+                  " *(#) (#)*",
+                  "*         *",
+                  "*    L    *",
+                  " * /---\\ *",
+                  "  * \\-/ *",
+                  "   *****"
+          //from ascii art assignment - original from Iva
+              },
+              new String[] {  
+                  "   ^     ^   ",
+                  "   @     @   ",
+                  " ( ------- ) ",
+                  " (         ) ",
+                  "  ( >   < )  ",
+                  " |         | ",
+                  "-------------",
+                  "|||||||||||||"
+          //original art by Iva
+              },
+                  new String[] {
+                "                 ",
+                "      OOO        ",
+                "    OOOOOOO      ",
+                "   OOOOOOOOO     ",
+                "  OO  OOOOOOO    ",
+                " OO   OOOOOOOO   ",
+                " O     OxOOxOOO  ",
+                "     OOO~~~~OO   ",
+                "  OOOOOOOOOOOOOO ",
+                "OOOOOOOOOOOOOOOOO"
+            }, //  ASCII Art by Ari Berkowitz 
+
+            new String[] {
+                "              (\r\n" + //
+                "               )\r\n" + //
+                "              (\r\n" + //
+                "        /\\  .-\"\"\"-.  /\\\r\n" + //
+                "       //\\\\/  ,,,  \\//\\\\\r\n" + //
+                "       |/\\| ,;;;;;, |/\\|\r\n" + //
+                "       //\\\\\\;-\"\"\"-;///\\\\\r\n" + //
+                "      //  \\/   .   \\/  \\\\\r\n" + //
+                "     (| ,-_| \\ | / |_-, |)\r\n" + //
+                "       //`__\\.-.-./__`\\\\\r\n" + //
+                "      // /.-(() ())-.\\ \\\\\r\n" + //
+                "     (\\ |)   '---'   (| /)\r\n" + //
+                "      ` (|           |) `\r\n" + //
+                "jgs     \\)           (/"
+            }, // ASCII art by Joan G. Stark (Spunk)
+            new String[]{
+                    "/\\        /\\",
+                    "\\ \\______/ \\",
+                    "(  O    O  )",
+                    "( @   O  @ ) /^/",
+                    " |        | / /",
+                    "(_)-------(_)", // made by Kathy Chen
+            },
+            new String[] {
+                    "/\\       /\\",
+                    "/ \\_____/  \\",
+                    "(  O    O  )",
+                    "(    w     )",
+                    "////|||||\\\\ (^)",
+                    " | w     w | ( )",
+                    "(_)-------(_)", // made by Kathy Chen
+            },
+            new String[] {
+                    "        ,___    ",
+                    "   ___/     \\   ",
+                    " o|    0  ## )  ",
+                    "   \\___  |## )  ",
+                    "      /   \\     ",
+                    "      |   |#|-- ",
+                    "       \\  \\#|\\-)",
+                    "     __| |      ",
+                    "     /_____|    ", // from jane
+            },
+            new String[] {
+                    "        ______________     ",
+                    "___----/ ___________  \\    ",
+                    "___----| | o  *  /\\_|_|_/\\ ",
+                    "___--/ | |*  o  /         \\",
+                    "___--\\_| |______| 0  ^  0 |",
+                    "___----\\_________\\_______/ ",
+                    "       |_/|_|     |_| |_|  ", // from jane
             },           
             new String[] {
                     "                    /\\",
@@ -30,29 +153,29 @@ public class CharacterDex {
                     "        —----          ___       /\\",
                     "       /    o  __              /  |",
                     "      O       / _/         \\  /  /",
-                    "       \\  __        _____  /  \\  \\",
-                    "             —-----             \\ |",
+                    "       \\  __        _____      \\  \\",
+                    "             —-----             \\  |",
                     "            \\   /  \\    |   |    \\/",
                     "             \\ /    \\   / \\/",
                     "                      \\/"
                     // from Samira Fraser
             },
             new String[] {
-                    "              _  |   _",
-                    "             \\ \\ |  / /",
+                    "            _    |   _",
+                    "             \\ \\ |  /  /",
                     "             __\\ \\/  /__",
                     "          -                -  ",
                     "         (   o          o    )",
                     "          \\ __    ^     __  /",
-                    "               —-------",
-                    "         /                \\",
-                    "        / _/ (         )\\_ \\",
+                    "                —-",
+                    "         /                  \\",
+                    "        / _/ (        ) \\_ \\",
                     "              ( ____  )",
                     "               |     |",
                     "               ^     ^"
                     // from Samira Fraser
             },
-            new String[] {
+        new String[]{
             " \\     /",
              "  o   o ",
              " /     \\ ", 
@@ -85,13 +208,14 @@ public class CharacterDex {
                     "  /  \\",
                     " /    \\ ",
                     " ------"
-            }//fish - viola cafagna - original art
-                    // " /\\,,,/\\       *",                                                                     
-                    // ">|o x o|<     //",                                                                     
-                    // " '-----'_____//",                                                                      
-                    // " |  _______ |",                                                                     
-                    // " '_;_'  '_;_'"
-            , // Caroline Kam
+            }, //fish - viola cafagna - original art
+            new String[] {
+                    " /\\,,,/\\       *",                                                                     
+                    " >|o x o|<     //",                                                                     
+                    " '-----'_____//",                                                                      
+                    " |  _______ |",                                                                     
+                    " '_;_'  '_;_'"
+            }, // Caroline Kam
             new String[] { 
                     "              ,   ,",
                     "             /(  /(",
@@ -109,7 +233,6 @@ public class CharacterDex {
             "  </  )",
             "   √√", 
             },
-        
             new String[] { 
             "      \\\\_______       ", //Original ASCII art by Sofia Cafagna / Tartufo
             "       /=======\\     ",
@@ -141,11 +264,9 @@ public class CharacterDex {
         for (int i = 0; i < ALL_CHARACTERS.length; i++) {
             Character character = ALL_CHARACTERS[i];
             System.out.println(character);
-            // TODO: uncomment the next lines when Sprite is implemented...
-            Sprite sprite = new Sprite(ALL_SPRITES[i]);
+           Sprite sprite = new Sprite(ALL_SPRITES[i]);
             character.setSprite(sprite);
             System.out.println(character.getSprite());
-
             // and delete this when Sprite is implemented
             for (String line : ALL_SPRITES[i]) {
                 System.out.println(line);
@@ -167,4 +288,5 @@ public class CharacterDex {
             System.out.println(character);
         }
     }
+    
 }

@@ -33,9 +33,21 @@ public class TestUsableItem {
         System.out.println(newone.getAttack());
         check("new one has raised attack", newone.getAttack() == 17);
         // Test 5: the constructor throws an IllegalArgumentException for amount 0
-        UsableItem neww = new UsableItem("neww", ItemType.BUFF, 0, StatType.ATTACK);
+        boolean zeroAmountThrows = false;
+        try {
+            new UsableItem("neww", ItemType.BUFF, 0, StatType.ATTACK);
+        } catch (IllegalArgumentException e) {
+            zeroAmountThrows = true;
+        }
+        check("amount 0 throws IllegalArgumentException", zeroAmountThrows);
         // Test 6: the constructor throws an IllegalArgumentException for a BUFF item with a null stat
-        UsableItem newwy = new UsableItem("neww", ItemType.BUFF, 10, null);
+        boolean nullStatThrows = false;
+        try {
+            new UsableItem("neww", ItemType.BUFF, 10, null);
+        } catch (IllegalArgumentException e) {
+            nullStatThrows = true;
+        }
+        check("BUFF item with null stat throws IllegalArgumentException", nullStatThrows);
         // Test 7: after useItem(1, ...), slot 1 is empty
 
         // Test 8: hasItems() is true with one item left and false after all three are used

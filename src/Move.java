@@ -74,7 +74,7 @@ public class Move {
     }
 
     public void setStat(StatType stat) {
-       // Utility.validateNotNull(stat);
+       Utility.validateNotNull(stat);
         this.stat = stat;
     }
 
