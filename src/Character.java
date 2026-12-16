@@ -36,7 +36,6 @@ public class Character {
         // TODO (Sprite): can choose a default sprite
     }
 
-
     // ----- accessors -----
 
     public String getName() {
@@ -71,7 +70,7 @@ public class Character {
         return speed;
     }
 
-    public StatusEffect getStatus(){
+    public StatusEffect getStatus() {
         return status;
     }
 
@@ -118,9 +117,9 @@ public class Character {
     }
 
     public void setType(Type type) {
-    Utility.validateNotNull(type);
-    this.type = type;
-}
+        Utility.validateNotNull(type);
+        this.type = type;
+    }
 
     public void setAttack(int attack) {
         Utility.validateNonNegative(attack);
@@ -137,7 +136,9 @@ public class Character {
     /** Lowers health by amount, never below 0. */
     public void takeDamage(int amount) {
         Utility.validateNonNegative(amount);
-        heldItem.modifyDefense(amount);
+        if (heldItem != null) {
+            heldItem.modifyDefense(amount);
+        }
         setHealth(health - amount);
         // TODO (Sprites): animate the hit for the sprites
     }
@@ -163,27 +164,27 @@ public class Character {
         }
     }
 
-    //to set the character's move, number is which move and then all the inputs
-    public void setMove(int number, String name, AttackCategories category, ElementTypes type, 
-        double accuracy, int power, StatType stat, int amount, StatusEffect effect) {
-            if (number == 1) {
+    // to set the character's move, number is which move and then all the inputs
+    public void setMove(int number, String name, AttackCategories category, ElementTypes type,
+            double accuracy, int power, StatType stat, int amount, StatusEffect effect) {
+        if (number == 1) {
             move1 = new Move(name, category, type, accuracy, power, stat, amount, effect);
         } else if (number == 2) {
             move2 = new Move(name, category, type, accuracy, power, stat, amount, effect);
         } else {
             move3 = new Move(name, category, type, accuracy, power, stat, amount, effect);
         }
-        }
+    }
 
     /** Raises attack or speed by amount. (The UsableItem team uses this too.) */
     public void increaseStat(StatType stat, int amount) {
         if (stat == StatType.ATTACK) {
-            setAttack((int)(attack + (((amount * 0.5)) * attack)));
+            setAttack((int) (attack + (((amount * 0.5)) * attack)));
         } else if (stat == StatType.SPEED) {
         } else if (stat == StatType.SPEED) {
-            setSpeed((int)(speed + (((amount * 0.5)) * speed)));
+            setSpeed((int) (speed + (((amount * 0.5)) * speed)));
         }
-        
+
     }
 
     // ----- UsableItem team -----
@@ -207,21 +208,23 @@ public class Character {
     /** Gives this Character a copy of effect. Returns false if it didn't work. */
     public boolean applyStatus(StatusEffect effect) {
         // TODO (StatusEffect team)
-        heldItem.blocksStatus(effect);
-       if(status != null){
-        return false;
-    }
+        if (heldItem != null) {
+            heldItem.blocksStatus(effect);
+        }
+        if (status != null) {
+            return false;
+        }
 
-    status = effect;
+        status = effect;
 
-    return true;
+        return true;
     }
 
     /** Removes this Character's status. */
     public void clearStatus() {
         // TODO (StatusEffect team)
         status = null;
-        
+
     }
 
     /**
@@ -230,18 +233,18 @@ public class Character {
      */
     public boolean canAct() {
         // TODO (StatusEffect team)
-       if(status == null){
-        return true;
-       }
-       boolean canAct = status.onTurnStart(this);
+        if (status == null) {
+            return true;
+        }
+        boolean canAct = status.onTurnStart(this);
 
-       if(status.isExpired()) {
-        System.out.println(name + "is no longer" + status);
+        if (status.isExpired()) {
+            System.out.println(name + "is no longer" + status);
 
-        clearStatus();
+            clearStatus();
+        }
+        return canAct;
     }
-    return canAct;
-}
 
     // ----- HeldItem team -----
 
@@ -284,7 +287,7 @@ public class Character {
                 + "+---------------------------------------+\n"
                 + "|🔋HEALTH:    " + health + "HP\t\t\t|\n"
                 + "|✅STATUS:    " + (!isFainted() ? "ALIVE\t\t\t|" : "DEFEATED\t\t\t|") + "\n"
-                + "|EFFECT:      " + (status == null? "None" : status) + "\t\t\t|\n"
+                + "|EFFECT:      " + (status == null ? "None" : status) + "\t\t\t|\n"
                 + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
                 + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";

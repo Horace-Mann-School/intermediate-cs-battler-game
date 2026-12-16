@@ -116,7 +116,27 @@ public class Battle {
             int moveChoice = input.nextInt();
             Utility.validateInRange(moveChoice, 1, 3);
             attacker.getCharacter().getMove(moveChoice).execute(attacker.getCharacter(), defender.getCharacter());
-        } else {
+        } 
+        else if (isHuman && scannerPrompt() == 2) {
+            if (attacker.getItem(1) != null) {
+                System.out.println(attacker.getItem(1).getName());
+            }
+            else { System.out.println("Slot 1 Empty");}
+            if (attacker.getItem(2) != null) {
+                System.out.println(attacker.getItem(2).getName());
+            }
+            else { System.out.println("Slot 2 Empty");}
+            if (attacker.getItem(3) != null) {
+            System.out.println(attacker.getItem(3).getName());
+            }
+            else {System.out.println("Slot 3 Empty");}
+            System.out.print("Choose an Item Slot: ");
+            int itemChoice = input.nextInt();
+            if (attacker.getItem(itemChoice) != null) {
+                attacker.getItem(itemChoice).use(defender.getCharacter());
+            }
+        }
+        else {
             int computerChoice = (int) (Math.random()*3 + 1);
             attacker.getCharacter().getMove(computerChoice).execute(attacker.getCharacter(), defender.getCharacter());
         }

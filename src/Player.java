@@ -26,6 +26,19 @@ public class Player {
         return character;
     }
 
+    public UsableItem getItem(int slot) {
+        if (slot == 1) {
+            return item1;
+        }
+        else if (slot == 2) {
+            return item2;
+        }
+        else if (slot == 3) {
+            return item3;
+        }
+        throw new IllegalArgumentException("slot must be one of the availible ones"); 
+    }
+
     public void useItem(int slot, Character target) {
         if (slot == 1) {
             item1.use(target);
