@@ -86,7 +86,7 @@ public class Battle {
         }
 
         if (isHuman) {
-            System.out.println("You may choose to attack the opponent or to use an item. Type '1' for the first option and '2' for the second.");
+            System.out.println("Type '1' to attack the opponent or '2' to use an item.");
             int option = 0; //then if option != our choices, it will continue to loop
             do {
                 option = input.nextInt();

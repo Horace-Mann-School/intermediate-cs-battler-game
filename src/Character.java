@@ -240,7 +240,7 @@ public class Character {
         boolean canAct = status.onTurnStart(this);
 
         if (status.isExpired()) {
-            System.out.println(name + "is no longer" + status);
+            System.out.println(name + " is no longer " + status);
 
             clearStatus();
         }
