@@ -69,7 +69,7 @@ public class Sprite {
             int originalOffsetY = offsetY; 
     
             
-            setOffset(originalOffsetX + 1, originalOffsetY + 1); //moves the sprite down and to the right by 1 unit
+            setOffset(originalOffsetX + 1, originalOffsetY + 1 ); //moves the sprite down and to the right by 1 unit
             screen.render();
             Screen.pause(100);
     

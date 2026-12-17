@@ -41,6 +41,8 @@ public class Screen {
         this.player = player;
         this.enemy = enemy;
         this.log = new ArrayList<String>();
+        player.getCharacter().getSprite().setScreen(this);
+        enemy.getCharacter().getSprite().setScreen(this);
 
         // From now on, everything printed still goes to the terminal, and a copy of
         // each line is saved to the log.
