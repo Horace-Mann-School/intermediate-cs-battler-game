@@ -8,7 +8,11 @@ public class Runner {
         // name, maxHp, height (m), level, type, attack, speed
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, new Type(ElementTypes.GRASS), 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, new Type(ElementTypes.FIRE), 20, 50);
-        // TODO (Sprites): give each character a Sprite1
+        //Give each character its art from CharacterDex(ALL_SPRITES[0] is the placeholder) 
+        //setSprite() can give a character art of your own choice 
+        sproutle.setSprite(new Sprite(CharacterDex.ALL_SPRITES[0]));
+        emberpup.setSprite(new Sprite(CharacterDex.ALL_SPRITES[0]));
+        // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
         sproutle.setMove(1, "Vine Whip", AttackCategories.ATTACK, ElementTypes.GRASS, 1.0, 60, null, 0, null);
         sproutle.setMove(2, "Sleep Powder", AttackCategories.INFLICT, ElementTypes.GRASS, 0.75, 0, null, 0,
@@ -20,7 +24,6 @@ public class Runner {
                 new StatusEffect(StatusTypes.POISON, 5, 4, 0));
 
         // TODO (HeldItem team): give each Character a held item
-
         Player you = new Player("You", sproutle);
         Player rival = new Player("Rival", emberpup);
 
