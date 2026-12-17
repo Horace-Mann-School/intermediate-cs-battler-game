@@ -5,94 +5,73 @@ public class TestSprite {
             "1234",
             "4321"
         };
-
-        //Test 1: Create a Sprite and Validate Height and Wdith > 0   
         Sprite newSprite = new Sprite(newSpriteArt);
-        if (newSprite.getWidth() > 0 && newSprite.getHeight() > 0) {
-            System.out.println("You have Entered a Valid Height and Width");
-        } else {
-            System.out.println("You have given your newSprite an invalid height or width");
-        }
+        
+        //Test 1: Create a Sprite and Validate Height and Width > 0   
+        check("Test 1: Check if height and width are greater than zero", newSprite.getWidth() > 0 && newSprite.getHeight() > 0);
 
         //Test 2: Create a Sprite and Validate Height < Screen.HEIGHT
-        if(newSprite.getHeight() < Screen.HEIGHT) {
-            System.out.println("You have entered a valid sprite");
-        } else {
-            System.out.println("This sprite is too big :(");
+        check("Test 2: Check if the Sprite height is less than screen height", newSprite.getHeight() < Screen.HEIGHT);
+        String[] tooTallArt = new String[Screen.HEIGHT];
+        for(int i = 0; i < tooTallArt.length; i++) {
+            tooTallArt[i] = "$";
         }
-
+        checkThrowsException("Test 2: Art Screen.HEIGHT rows tall is rejected", tooTallArt);
+        
         //Test 3: Create a Sprite and Validate Width < Screen.WIDTH / 2
-        if(newSprite.getWidth() < (Screen.WIDTH)/2) {
-            System.out.println("You have entered a valid sprite.");
-        } else {
-            System.out.println("This sprite is too big :(");
-        }
+        check("Test 3: Validate Width is less than Screen.WIDTH / 2", newSprite.getWidth() < (Screen.WIDTH)/2);
+        String tooWideArt = "-".repeat(Screen.WIDTH/2); //One row with 40 characters width "------------...-"
+        String[] tooWideArtArray = {tooWideArt};
+        checkThrowsException("Test 3: Art Screen.WIDTH/2 columns wide is rejected", tooWideArtArray);
 
         //Test 4: Create a Sprite and Validate that the art's width and height match
-        if(newSprite.getWidth() == 18 && newSprite.getHeight() == 2) {
-            System.out.println("Your spriteTestArt length and width matches your array!");
-        } else {
-            System.out.println("Your spriteTestAre array's width and height do not match their fields :(");
-        }
-        
+        String[] unmatchedArt = {
+            "--",
+            "-----",
+            "-"
+        };
+        Sprite unmatchedSprite = new Sprite(unmatchedArt);
+        String[] art = unmatchedSprite.getArt();
+        check("Test 4: Checking if height matches number of rows", unmatchedSprite.getHeight() == art.length);
+
+        boolean allRowsMatched = true;
+        for(String row : art) {
+            if(row.length() != unmatchedSprite.getWidth()) {
+                allRowsMatched = false;
+            }
+        }        
+        check("Test 4: Every row is of the exact same width", allRowsMatched);
 
         //Null Art Validator (Edge Case)
-        boolean artRejection = false;
-        try{Sprite nullSprite = new Sprite(null); }
-        catch (IllegalArgumentException e) { 
-            artRejection = true;
-        }
-        if(artRejection) {
-            System.out.println("Null art was rejected.");
-        } else {
-            System.out.println("Null art was accepted");
-        }
+        checkThrowsException("Checking if Art is Null", null);
 
         //Empty Art Validator (Edge Case)
-        boolean emptyArt = false;
-        try{String[] emptyArtAscii = {}; 
-            Sprite emptySprite = new Sprite(emptyArtAscii); 
-        } catch (IllegalArgumentException e) {
-            emptyArt = true;
-        }
-        if(emptyArt) {
-            System.out.println("Empty ascii art was rejected");
-        } else {
-            System.out.println("Empty Ascii Art was Accepted");
-        }
-
+        checkThrowsException("Checking if ASCII art is empty", new String[]{});
+    
         //Null Row Validator (Edge Case)
-        boolean nullRow = false;
-        try{String[] nullrowArt = {
-            "$$$",
-            null,
-            "$$"
-        }; 
-        Sprite nullRowSprite = new Sprite(nullrowArt);}
-        catch(IllegalArgumentException e) {
-        nullRow = true;
-        }
-        if(nullRow) {
-        System.out.println("Your art with a null row was rejected.");
-        } else {
-        System.out.println("Your art with a null row was accepted");
-        }
+        checkThrowsException("Checking if art has null row", new String[]{null, "-"});
 
-        //Zero Width Art Validator (Edge Case)
-        boolean zeroWidth = false;
+        //Zero width art validator (Edge Case)
+        checkThrowsException("Checking if art has no width", new String[]{"", ""});
+        //see if i need to write more test cases
+        //changing default art; remove default art and set it to be one of the original characters
+        //Encapsulation (Edge Case): changing the original or returned array does not change the sprite
+        //Screen and Animation (Edge Case)
+        //Default Sprite (Edge Case): a Character with no art gets the CharacterDex placeholder
+    }
+    //Print PASS or FAIL next to the test's name
+    private static void check(String testName, boolean passed) {
+        System.out.println((passed ? "PASS " : "FAIL ") + testName);
+    }
+
+    //PASS if the constructor throws an IllegalArgumentException, FAIL otherwise
+    private static void checkThrowsException(String testName, String[] art) {
+        boolean thrownException = false;
         try {
-            String[] zeroWidthArt = {
-                "",
-                ""
-            };
-            Sprite zeroWidthSprite = new Sprite(zeroWidthArt);
-        } catch(IllegalArgumentException e) {
-            zeroWidth = true;
+            new Sprite(art);   
+        } catch (IllegalArgumentException e) {
+            thrownException = true;
         }
-        if(zeroWidth) {
-            System.out.println("Your art with zero width was rejected");
-        } else {
-            System.out.println("Your art width zero width was accepted.");
-        }
+        check(testName, thrownException);
     }
 }
