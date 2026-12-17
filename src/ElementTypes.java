@@ -2,5 +2,6 @@ public enum ElementTypes {
     FIRE,
     WATER,
     GRASS,
-    NORMAL   
+    NORMAL,   
+    ELECTRIC   
 }
