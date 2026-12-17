@@ -9,9 +9,9 @@ public class Runner {
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, "GRASS", 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, "FIRE", 20, 50);
 
-        // TODO (Sprites): give each character a Sprite
-        Sprite sprite;
-        sproutle.setSprite
+
+        // TODO (Sprites): give each character a Sprite TODOO
+        sproutle.setSprite(new sprite(CharacterDex.))
         
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)

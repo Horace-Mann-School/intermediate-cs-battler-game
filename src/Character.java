@@ -131,6 +131,7 @@ public class Character {
         // TODO (HeldItem team): reduce amount with the held item before subtracting
         setHealth(health - amount);
         // TODO (Sprites): animate the hit for the sprites
+        sprite.animateHit();
     }
 
     /**
