@@ -1,8 +1,6 @@
 /**
  * Write out this class.
- * See the "Sprite" section of the README.md for the full spec,
- * Update the UML. x/y become offsetX/offsetY, and moveTo(x, y) probably becomes setOffset(dx, dy). 
- * Calls Screen's render() and pause() for the animateHit()
+ * See the "Sprite" section of the README.md for the full spec.
  */
 public class Sprite {
     private static Screen screen;
@@ -73,22 +71,8 @@ public class Sprite {
         }
     }
 
-    public void animateFaint() {
-        String[] picture = art;
-        for(int i=0; i<3; i++) {
-            art = new String[0];
-            redraw();
-            art = picture;
-            redraw();
-        }
-    }
-
     private void move(int dx) {
         setOffset(dx, 0);
-        redraw();
-    }
-
-    private void redraw() {
         if(screen != null) {
             screen.render();
             Screen.pause(200);
