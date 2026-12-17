@@ -34,7 +34,6 @@ public class Character {
         setType(type);
         setAttack(attack);
         setSpeed(speed);
-        setSprite(sprite);
     }
 
 
