@@ -38,9 +38,11 @@ public class Sprite {
             width = art[i].length(); // that way it takes the biggest width
                 }
 
-        if (width == 0) {
+        
+    }
+
+    if (width == 0) {
             throw new IllegalArgumentException("You actually need art with stuff in it"); // says this if its empty
-        }
     }
  }
 
@@ -93,10 +95,6 @@ public class Sprite {
         int switcher = width; // in between variable to switch them
         width = height;
         height = switcher;
-        int x=0;
-        int y=0;
-        int velX = 2; // velocity of animation
-        int velY = 1;
 
         long starting_time = System.nanoTime(); // takes the dx in time instead of just starting from 0
         long time_of_animation = 3_000_000_000L; // I used long bc double doesn't have enough storage for big numbers
@@ -113,7 +111,7 @@ public class Sprite {
             int shakeX = 0;
             int shakeY = 0;
 
-            if (starting_time % 2 == 0) {
+            if (frame % 2 == 0) {
                 shakeX = -2;
             } else {
                 shakeX = 2;
@@ -130,7 +128,8 @@ public class Sprite {
 
             added_screen.render();
             Screen.pause(50); // so everything relaxes for a bit
-        }
+            frame++;
+        }   
 
         // restore everything
         art = old_art;

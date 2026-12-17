@@ -1,13 +1,40 @@
+
 public class TestSprite {
     public static void main(String[] args) {
-        // TODO: Add test code for the Sprite class
 
-        // Test 1: Create a Sprite and validate height and width > 0 
+        String[] art = {
+            "  O  ",
+            " /|\\ ",
+            " / \\ "
+        };
 
-        // Test 2: Create a Sprite and validate height < Screen.HEIGHT
+        Sprite sprite = new Sprite(art);
 
-        // Test 3: Create a Sprite and validate width < Screen.WIDTH / 2 
+        //the guy has to exist
+        if (sprite.getWidth() <= 0 || sprite.getHeight() <= 0) {
+            System.out.println("Sprite doesn't exist");
 
-        // Test 4: Create a Sprite and validate that the art's width and height match
+        //too tall
+        } else if (sprite.getHeight() >= Screen.HEIGHT) {
+            System.out.println("Sprite is too tall");
+
+        //too fat
+        } else if (sprite.getWidth() >= Screen.WIDTH / 2) {
+            System.out.println("Sprite is too fat");
+
+        //makes sure the height matches the real height
+        } else if (sprite.getWidth() != art[0].length() ||
+                   sprite.getHeight() != art.length) {
+            System.out.println("the get methods are wrong");
+
+        } else { //test offsets
+            sprite.setOffset(5, -3); // the offset x must be 5 and y must be -3
+
+            if (sprite.getOffsetX() != 5 || sprite.getOffsetY() != -3) {
+                System.out.println("get offset is wrong");
+            } else {
+                System.out.println("congradulations you passed all the tests unless I messed something up");
+            }
+        }
     }
 }
