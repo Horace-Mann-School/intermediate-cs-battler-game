@@ -1,9 +1,6 @@
-import java.nio.file.WatchService;
-
 public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
-
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
             new Character("Pikachu", 60, 0.4, 7, new Type(ElementTypes.ELECTRIC), 50, 20),
             new Character("Charmander", 60, 0.4, 7, new Type(ElementTypes.FIRE), 50, 20),
