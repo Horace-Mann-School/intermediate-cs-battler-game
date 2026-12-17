@@ -64,7 +64,6 @@ public class Battle {
     private void takeTurn(Player attacker, Player defender, boolean isHuman) {
         Character user = attacker.getCharacter();
         Character target = defender.getCharacter();
-        // TODO (Sprite): render screen
         screen.render();
         System.out.println("\n-- " + user.getName() + "'s turn --");
 
