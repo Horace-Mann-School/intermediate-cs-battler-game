@@ -41,13 +41,11 @@ public class Screen {
         this.player = player;
         this.enemy = enemy;
         this.log = new ArrayList<String>();
-        // TODO (Sprites): you have to give THIS SCREEN to each sprite so it can make render animations. 
-        // find both sprites by looking at the player.
-        // for example: sprite.setScreen(this);
-        Sprite playerSprie = player.getCharacter().getSprite();
+        //Give this screen to both the Sprites so animateHit() can redraw it
+        Sprite playerSprite = player.getCharacter().getSprite();
         Sprite enemySprite = enemy.getCharacter().getSprite();
-        if (playerSprie != null) {
-            playerSprie.setScreen(this);
+        if (playerSprite != null) {
+            playerSprite.setScreen(this);
         }
         if (enemySprite != null) {
             enemySprite.setScreen(this);
@@ -72,7 +70,7 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        // TODO (Sprites): fix this to use the actual sprite's width and height instead of hardcoding it.
+        //Place each Sprite using its real width and height
         int enemySpriteWidth = enemySprite.getWidth();
         int enemySpriteHeight = enemySprite.getHeight();
         int playerSpriteWidth = playerSprite.getWidth();
@@ -128,10 +126,8 @@ public class Screen {
      * Copies the picture onto canvas with its top-left corner at (x, y).
      * Spaces are see-through, and any part that falls off the canvas is cut off.
      */
-    
-    
     private void draw(char[][] canvas, Sprite sprite, int x, int y) {
-        // TODO (Sprites): load the sprite art onto the canvas at (x, y)
+        // load the sprite art onto the canvas at (x, y)
         if(sprite == null) {
             return; // nothing to draw
         }
@@ -143,7 +139,7 @@ public class Screen {
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
                 char c = art[row].charAt(col);
-                int canvasRow = y + offsetY + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
+                int canvasRow = y + offsetY + row; // add the sprite's offsetX and offsetY so animateHit() shows
                 int canvasCol = x + offsetX + col;
                 boolean onCanvas = canvasRow >= 0 && canvasRow < canvas.length
                         && canvasCol >= 0 && canvasCol < canvas[canvasRow].length;
