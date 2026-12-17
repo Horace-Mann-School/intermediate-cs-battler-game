@@ -132,9 +132,7 @@ public class Screen {
      * Copies the picture onto canvas with its top-left corner at (x, y).
      * Spaces are see-through, and any part that falls off the canvas is cut off.
      */
-    
-    static int cycle = 0; // TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
-    
+        
 private void draw(char[][] canvas, Sprite sprite, int x, int y) {
     if (sprite == null) { // I did like 100 of these checks
         return;
