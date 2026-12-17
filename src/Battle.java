@@ -8,7 +8,7 @@ import java.util.Scanner;
  * labeled hook per step. Teams add their code only at their own hooks.
  */
 public class Battle {
-
+    Screen screen; 
     private Player player; // the human, who types choices
     private Player enemy; // the computer, which picks at random
     private Scanner input;
@@ -47,6 +47,7 @@ public class Battle {
         }
 
         // TODO (Sprite): render screen
+        screen.render();
         System.out.println("\nBattle over!");
         System.out.println("The winner is " + getWinner().getName() + "!");
     }
