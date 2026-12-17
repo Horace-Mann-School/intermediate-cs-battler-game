@@ -496,6 +496,10 @@ classDiagram
         +animateHit() void
         +getOffsetX() int
         +getOffsetY() int
+        +shake_ times int
+        +shake_distance int
+        +shake_delay int
+ 
     }
 
     Battle "1" o-- "2" Player
