@@ -9,7 +9,7 @@ public class Runner {
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, "GRASS", 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, "FIRE", 20, 50);
 
-        // TODO (Sprites): give each character a Sprite
+        //Give each fighter its own art. Characters without one will get the Sprite.DEFAULT_SPRITE
         Sprite sproutleSprite = new Sprite(CharacterDex.ALL_SPRITES[0]);
         sproutle.setSprite(sproutleSprite);
         Sprite emberpupSprite = new Sprite(CharacterDex.ALL_SPRITES[1]);
