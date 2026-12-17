@@ -503,6 +503,7 @@ classDiagram
         +animateHit() void
         +getOffsetX() int
         +getOffsetY() int
+        +setOffset(dx: int, dy: int) void
     }
 
     Battle "1" o-- "2" Player
