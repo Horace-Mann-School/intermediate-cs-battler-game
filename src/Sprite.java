@@ -61,7 +61,7 @@ public class Sprite {
         this.screen = screen;// solving screen item
     }
 
-    public void setOffset(int dx, int dy) {//private because it is not shown in diagram and is only used internally by the animateHit method
+    public void setOffset(int dx, int dy) {
         Utility.validateInRange(dx, -Screen.WIDTH, Screen.WIDTH);// cheking if the dx & dy value in range with screen size
         Utility.validateInRange(dy, -Screen.HEIGHT, Screen.HEIGHT);
         this.offsetX = dx;
