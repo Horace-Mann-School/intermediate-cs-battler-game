@@ -10,7 +10,10 @@ public class Runner {
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, "FIRE", 20, 50);
 
         // TODO (Sprites): give each character a Sprite
-
+        Sprite sprite;
+        carrot.setSprite(new Sprite(CharacterDex.ALL_CHARACTERS[0])){
+        
+        }
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
         // TODO (Move team): give each Character three moves

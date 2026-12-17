@@ -63,8 +63,8 @@ public class Screen {
         Sprite playerSprite = player.getCharacter().getSprite();
         // TODO (Sprites): fix this to use the actual sprite's width and height instead
         // of hardcoding it.
-        int SPRITE_WIDTH = 14;
-        int SPRITE_HEIGHT = 6;
+        int SPRITE_WIDTH = enemySprite.getWidth();
+        int SPRITE_HEIGHT = enemySprite.getHeight();
         // set the enemy sprite's location at the top right in this file, the player
         // at the bottom left.
         draw(canvas, enemySprite, WIDTH - SPRITE_WIDTH - 3, 3);
@@ -119,16 +119,13 @@ public class Screen {
     static int cycle = 0; // TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
     private void draw(char[][] canvas, Sprite sprite, int x, int y) {
         // TODO (Sprites): load the sprite art onto the canvas at (x, y)
-        String[] art = {
-                "LOAD",
-                "SPRITE",
-                "o.o",
-                "HERE" };
+
+        String[] art = sprite.getArt();
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
                 char c = art[row].charAt(col);
-                int canvasRow = y + cycle + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
-                int canvasCol = x + col;
+                int canvasRow = y + sprite.offsetY + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
+                int canvasCol = x + col + sprite.offsetX;
                 boolean onCanvas = canvasRow >= 0 && canvasRow < canvas.length
                         && canvasCol >= 0 && canvasCol < canvas[canvasRow].length;
                 if (c != ' ' && onCanvas) {
