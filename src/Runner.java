@@ -11,9 +11,8 @@ public class Runner {
 
         // TODO (Sprites): give each character a Sprite
         Sprite sprite;
-        carrot.setSprite(new Sprite(CharacterDex.ALL_CHARACTERS[0])){
+        sproutle.setSprite
         
-        }
         // TODO (Type team): create each Character with a Type, like new
         // Type(ElementTypes.GRASS)
         // TODO (Move team): give each Character three moves

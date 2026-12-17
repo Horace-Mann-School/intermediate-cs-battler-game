@@ -219,6 +219,8 @@ public class Character {
     /** Gives this Character new art. */
     public void setSprite(Sprite sprite) {   
         // TODO (Sprites): and make sure you validate! 
+        this.sprite = sprite;
+        sprite.validateSprite(sprite);
     }
 
     // =====================================================================

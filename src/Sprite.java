@@ -23,7 +23,7 @@ public class Sprite {
     Sprite(String [] art){
         height = art.length;
         width = art[0].length();
-        validateSprite(art);
+        validateArt(art);
     }
 
     void setScreen(Screen screen){
@@ -74,10 +74,16 @@ public class Sprite {
     }
     }
 
-    void validateSprite(String [] art){
+    void validateArt(String [] art){
         if (art == null){
         throw new IllegalArgumentException("art can't be null!");
     }
+    }
+
+    void validateSprite(Sprite sprite){
+        if (sprite == null){
+            throw new IllegalArgumentException("art can't be null!");
+        }
     }
 
       }

@@ -119,7 +119,6 @@ public class Screen {
     static int cycle = 0; // TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
     private void draw(char[][] canvas, Sprite sprite, int x, int y) {
         // TODO (Sprites): load the sprite art onto the canvas at (x, y)
-
         String[] art = sprite.getArt();
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
