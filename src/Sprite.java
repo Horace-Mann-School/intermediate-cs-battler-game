@@ -80,12 +80,13 @@ public class Sprite {
     public int getOffsetY() {
         return offsetY;
     }
-    public void setOffset(int dx, int dy) {//private because it is not shown in diagram and is only used internally by the animateHit method
-    Utility.validateInRange(dx, -Screen.WIDTH, Screen.WIDTH);// cheking if the dx & dy value in range with screen size
-    Utility.validateInRange(dy, -Screen.HEIGHT, Screen.HEIGHT);
-    this.offsetX = dx;
-     this.offsetY = dy;
+    public void setOffset(int dx, int dy) { 
+        Utility.validateInRange(dx, -Screen.WIDTH, Screen.WIDTH); // controlling to see if dx, dy in range with screen size
+        Utility.validateInRange(dy, -Screen.HEIGHT, Screen.HEIGHT);
+        this.offsetX = dx;
+        this.offsetY = dy;
     }
+
 
     // Setters
     public void setScreen(Screen screen) {
@@ -96,14 +97,12 @@ public class Sprite {
     public void animateHit() {
         if (screen != null) {
             for (int offset : HIT_OFFSETS) {
-                offsetX = offset; // moving sideways
-                offsetY = 0;
+                setOffset(offset, 0);
                 screen.render();
                 Screen.pause(FRAME_DELAY_MS);
 
             }
-            offsetX = 0; // Reset offset after animation
-            offsetY = 0;
+            setOffset(0, 0); //Resets animation after
             screen.render();
         }
     }
