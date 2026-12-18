@@ -39,7 +39,7 @@ public class CharacterDex {
  "(       )---------------(       )   ",
  " \\     //              \\     //   ",
    "v  v                     v  v     ",
-  
+  //made by katherine zhang
             },
 
         new String[] { 
@@ -49,6 +49,8 @@ public class CharacterDex {
           "    ( | | )    ",
           "   (__d b__)   ",
         }
+        //source - https://www.asciiart.eu/art/26d512f21454369e
+
     };
     
 
@@ -58,14 +60,10 @@ public class CharacterDex {
             Character character = ALL_CHARACTERS[i];
             System.out.println(character);
             // TODO: uncomment the next lines when Sprite is implemented...
-            // Sprite sprite = new Sprite(ALL_SPRITES[i]);
-            // character.setSprite(new Sprite(ALL_SPRITES[i]));
-            // System.out.println(character.getSprite());
-
-            // and delete this when Sprite is implemented
-            for (String line : ALL_SPRITES[i]) {
-                System.out.println(line);
-            }
+            Sprite sprite = new Sprite(ALL_SPRITES[i]);
+            character.setSprite(new Sprite(ALL_SPRITES[i]));
+            System.out.println(character.getSprite());
+        
             
         }
     }
