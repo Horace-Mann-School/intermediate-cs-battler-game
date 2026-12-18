@@ -2,7 +2,11 @@ public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
             new Character("Carrot", 100, 1.0, 1, new Type(ElementTypes.GRASS), 1, 5),
-              new Character("Voltorb", 120, 0.5, 50, new Type(ElementTypes.WATER), 35, 95),
+            new Character("Pikachu", 60, 0.4, 7, new Type(ElementTypes.ELECTRIC), 50, 20),
+            new Character("Charmander", 60, 0.4, 7, new Type(ElementTypes.FIRE), 50, 20),
+            new Character("bitto", 110, 1.2, 2, new Type(ElementTypes.GRASS), 13, 22),
+            new Character("htwoem", 150, 1.4, 1, new Type(ElementTypes.GRASS), 19, 32),
+            new Character("Voltorb", 120, 0.5, 50, new Type(ElementTypes.ELECTRIC), 35, 95),
             new Character("Azurill", 165, 0.2, 75, new Type(ElementTypes.WATER), 50, 45),
             new Character("Pumpkin", 100, 1.5, 1, new Type(ElementTypes.GRASS), 2, 3),
             new Character("Frog-Bacteria", 100, .75, 1,  new Type(ElementTypes.WATER), 1, 6),
@@ -33,7 +37,83 @@ public class CharacterDex {
                     " / '  ",
                     "c_/   " // from ms.feng 
             },
-
+            new String[] {
+                                ",     ,_\r\n" + //
+                                "|`\\    `;;,            ,;;'\r\n",
+                                "|  `\\    \\ '.        .'.'\r\n",
+                                "|    `\\   \\  '-\"\"\"\"-' /\r\n",
+                                "`.     `\\ /          |`\r\n",
+                                "  `>    /;   _     _ \\\r\n",
+                                "   /   / |       .    ;\r\n",
+                                "  <  (`\";\\ ()   ~~~  (/_\r\n",
+                                "   ';;\\  `,     __ _.-'` )\r\n",
+                                "     >;\\          `   _.'\r\n",
+                                "     `;;\\          \\-'\r\n",
+                                "       ;/           \\ _\r\n",
+                                "       |   ,\"\".     .` \\\r\n",
+                                "       |      _|   '   /\r\n",
+                                "        ;    /\")     .;-,\r\n",
+                                "         \\    /  __   .-'\r\n",
+                                "          \\,_/-\"`  `-'\r\n"  // from royce
+            }, // pokemon  pikachu - Joan Stark https://asciiart.website/art/6588
+            new String[] {
+            "              _.--\"\"`-..",
+            "            ,'          `.",
+            "          ,'          __  `.",
+            "         /|          \" __   \\",
+            "        , |           / |.   .",
+            "        |,'          !_.'|   |",
+            "      ,'             '   |   |",
+            "     /              |`--'|   |",
+            "    |                `---'   |",
+            "     .   ,                   |                       ,\".",
+            "      ._     '           _'  |                    , ' \\ `",
+            "  `.. `.`-...___,...---\"\"    |       __,.        ,`\"   L,|",
+            "  |, `- .`._        _,-,.'   .  __.-'-. /        .   ,    \\",
+            "-:..     `. `-..--_.,.<       `'      / `.        `-/ |   .",
+            "  `,         \"\"\"\"'     `.              ,'         |   |  ',,",
+            "    `.      '            '            /          '    |'. |/",
+            "      `.   |              \\       _,-'           |       ''",
+            "        `._'               \\   '\"\\                .      |",
+            "           |                '     \\                `._  ,'",
+            "           |                 '     \\                 .'|",
+            "           |                 .      \\                | |",
+            "           |                 |       L              ,' |",
+            "           `                 |       |             /   '",
+            "            \\                |       |           ,'   /",
+            "          ,' \\               |  _.._ ,-..___,..-'    ,'",
+            "         /     .             .      `!             ,j'",
+            "        /       `.          /        .           .'/",
+            "       .          `.       /         |        _.'.'",
+            "        `.          7`'---'          |------\"'_.'",
+            "       _,.`,_     _'                ,''-----\"'",
+            "   _,-_    '       `.     .'      ,\\",
+            "   -\" /`.         _,'     | _  _  _.|",
+            "    \"\"--'---\"\"\"\"\"'        `' '! |! /",
+            "                            `\" \" -'" // from royce
+        }, // pokemon Charmander - Charlitos https://asciiart.website/art/7722
+            new String[] {
+                    "     /--7.       ",
+                    "   /  . . l._ .  ",
+                    "  |    --    /   ",
+                    "/             l  ",
+                    "_     _       __ ",
+                    "_ __-- ____-___. ", //Mikey
+            },
+            new String[] {
+                "         .-. \\_/ .-.",
+                "         \\.-\\/=\\/.-/",
+                "      '-./___|=|___\\.-'",
+                "     .--| \\|/`\"`\\|/ |--.",
+                "    (((_)\\  .---.  /(_)))",
+                "     `\\ \\_`-.   .-'_/ /`_",
+                "       '.__       __.'(_))",
+                "           /     \\     //",
+                "          |       |__.'/",
+                "          \\       /--'`",
+                "jgs   .--,-' .--. '----.",
+                "     '----`--'  '--`----'" //Mikey, from ASCII art collection https://asciiart.website/art/6674
+              },
             new String[] {
                 "       ,_______.",
                 "    ,-'         '-.",
@@ -174,8 +254,8 @@ public class CharacterDex {
                     "               |     |",
                     "               ^     ^"
                     // from Samira Fraser
-            },
-        new String[]{
+              },
+              new String[]{
             " \\     /",
              "  o   o ",
              " /     \\ ", 
@@ -208,7 +288,7 @@ public class CharacterDex {
                     "  /  \\",
                     " /    \\ ",
                     " ------"
-            }, //fish - viola cafagna - original art
+            },//fish - viola cafagna - original art
             new String[] {
                     " /\\,,,/\\       *",                                                                     
                     " >|o x o|<     //",                                                                     
@@ -253,7 +333,6 @@ public class CharacterDex {
             " (    / XXXXXXX \\    ) ",
             "  XXXX           XXXX ",
             "                         "
-            
             }
     };
 

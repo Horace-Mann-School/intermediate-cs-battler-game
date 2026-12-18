@@ -8,6 +8,7 @@ public class Sprite {
     private int height; // the height of the sprite (the number of strings in art)
     private int offsetX; // the x offset for the sprite's position on the screen
     private int offsetY; // the y offset for the sprite's position on the screen
+    private Screen screen;
 
     public Sprite(String[] art) {
         if (art == null || art.length == 0) {
@@ -59,12 +60,27 @@ public class Sprite {
         this.offsetY = dy;
     }
 
+    public void setScreen(Screen screen) {
+        this.screen = screen;
+    }
+
     public void animateHit() {
-        int[] shake = {10, -10, 10, -10, 0};
-        for (int dx : shake) {
-            setOffset(dx, 0);
-            Screen.getCurrent().render();
-            Screen.pause(2000);
+
+        if (screen == null) {
+            throw new IllegalStateException("Cannot animate hit without a screen");
+        }
+        if (art == null || art.length == 0) {
+            throw new IllegalStateException("Cannot animate hit without art");
+        }
+        int [] moveX = {-4, 4, -4, 4, 0};
+        int [] moveY = {5, -5, 5, -5, 0};
+        for (int i = 0; i < moveX.length; i++) {
+            setOffset(moveX[i], moveY[i]);
+            screen.render();
+            Screen.pause(1000);
+
+            
+        
         }
         
     }

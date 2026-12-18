@@ -25,21 +25,6 @@ public class Battle {
         this.roundNumber = 1;
         this.screen = new Screen(player, enemy);
     }
-     public int scannerPrompt(){
-        //method scannerPrompt() asks user to choose between attack and item
-        System.out.println("You may choose to attack the opponent or to use an item. Type '1' for the first option and '2' for the second.");
-        int option = input.nextInt();
-        if(option == 1){
-            System.out.println("You have chosen to attack the opponent.");
-            return 1;
-        }else if(option == 2){
-            System.out.println("You have chosen to use an item.");
-            return 2;
-        }else{
-            System.out.println("You must enter a valid option.");
-            return scannerPrompt();
-        }
-    }
 
     /** Runs rounds until one Character faints, then announces the winner. */
     public void start() {
@@ -102,31 +87,69 @@ public class Battle {
             return;
         }
 
-      
+        if (isHuman) {
+            System.out.println("Type '1' to attack the opponent or '2' to use an item.");
+            int option = 0; //then if option != our choices, it will continue to loop
+            do {
+                option = input.nextInt();
+                if(option == 1){
+                    System.out.println("You have chosen to attack the opponent.");
+                }else if(option == 2){
+                    System.out.println("You have chosen to use an item.");
+                }else{
+                    System.out.println("You must enter a valid option");
+                }
+            } while (option < 1 || option > 2);
+            
 
-        // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
-        // The enemy always attacks. Until this is written, everyone attacks.
-        
-        // STEP 4 (Move team): show the three moves, the human picks one (the enemy
-        // picks
-        // at random), then call move.execute(user, target).
-        if (isHuman && scannerPrompt() == 1) {
-            System.out.println(attacker.getCharacter().getMove(1).toString());
-            System.out.println(attacker.getCharacter().getMove(2).toString());
-            System.out.println(attacker.getCharacter().getMove(3).toString());
-            System.out.println("Choose your move! (1, 2, or 3)");
-            int moveChoice = input.nextInt();
-            Utility.validateInRange(moveChoice, 1, 3);
-            attacker.getCharacter().getMove(moveChoice).execute(attacker.getCharacter(), defender.getCharacter());
-        } else {
+            // STEP 3 (UsableItem team): the human chooses 1) Attack or 2) Item.
+            // The enemy always attacks. Until this is written, everyone attacks.
+            
+            // STEP 4 (Move team): show the three moves, the human picks one (the enemy
+            // picks
+            // at random), then call move.execute(user, target).
+
+            if (option == 1) {
+                System.out.println(attacker.getCharacter().getMove(1).toString());
+                System.out.println(attacker.getCharacter().getMove(2).toString());
+                System.out.println(attacker.getCharacter().getMove(3).toString());
+                System.out.println("Choose your move! (1, 2, or 3)");
+                int moveChoice = input.nextInt();
+                Utility.validateInRange(moveChoice, 1, 3);
+                attacker.getCharacter().getMove(moveChoice).execute(attacker.getCharacter(), defender.getCharacter());
+            } 
+            else if (option == 2) { //TODO: Make this work for all null items
+                if (attacker.getItem(1) != null) {
+                    System.out.println(attacker.getItem(1).getName());
+                }
+                else { System.out.println("Slot 1 Empty");}
+                if (attacker.getItem(2) != null) {
+                    System.out.println(attacker.getItem(2).getName());
+                }
+                else { System.out.println("Slot 2 Empty");}
+                if (attacker.getItem(3) != null) {
+                System.out.println(attacker.getItem(3).getName());
+                }
+                else {System.out.println("Slot 3 Empty");}
+                System.out.print("Choose an Item Slot: ");
+                
+                int itemChoice = 0;
+                do {
+                    itemChoice = input.nextInt();
+                    if (itemChoice < 1 || itemChoice > 3) {System.out.print("Pick a valid item: ");}
+
+                } while (itemChoice < 1 || itemChoice > 3);
+
+                if (attacker.getItem(itemChoice) != null) {
+                    attacker.getItem(itemChoice).use(attacker.getCharacter());
+                }
+            }
+        }
+        else { //Enemy attacks!
             int computerChoice = (int) (Math.random()*3 + 1);
             attacker.getCharacter().getMove(computerChoice).execute(attacker.getCharacter(), defender.getCharacter());
         }
         
-    
-
-        // STEP 5 (UsableItem team): show the remaining items, the human picks one,
-        // and uses it on their own Character.
     }
 
     /** True if the player's Character is faster. A tie is a coin flip. */

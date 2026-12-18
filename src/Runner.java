@@ -5,7 +5,7 @@ public class Runner {
         Character sproutle = new Character("Sproutle", 100, 0.7, 5, new Type(ElementTypes.GRASS), 18, 45);
         Character emberpup = new Character("Emberpup", 90, 0.6, 5, new Type(ElementTypes.FIRE), 20, 50);
         sproutle.setSprite(new Sprite(CharacterDex.ALL_SPRITES[0]));
-        emberpup.setSprite(new Sprite(CharacterDex.ALL_SPRITES[1]));
+        emberpup.setSprite(new Sprite(CharacterDex.ALL_SPRITES[3]));
 
         
         // TODO (Sprites): give each character a Sprite1
