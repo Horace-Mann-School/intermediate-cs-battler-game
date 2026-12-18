@@ -43,11 +43,13 @@ public class Screen {
         this.log = new ArrayList<String>();
         player.getCharacter().getSprite().setScreen(this);
         enemy.getCharacter().getSprite().setScreen(this);
+        
 
         // From now on, everything printed still goes to the terminal, and a copy of
         // each line is saved to the log.
         this.terminal = System.out;
         System.setOut(new PrintStream(new LogStream(), true));
+      
     }
 
     /**
@@ -62,7 +64,7 @@ public class Screen {
         }
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
-        Sprite playerSprite = player.getCharacter().getSprite();
+        Sprite playerSprite = player.getCharacter().getSprite(); 
        
         // of hardcoding it.
     

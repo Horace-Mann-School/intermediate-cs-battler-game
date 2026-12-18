@@ -13,7 +13,7 @@ public class TestUsableItem {
         check("health stops at 0", sample.getHealth() == 0);
         check("a Character at 0 health is fainted", sample.isFainted());
         // Test 1: a Potion (HEAL, 20) raises health from 50 to 70
-        Character sample = new Character("Sample", 100, 1.0, 1,new Type(ElementTypes.FIRE), 10, 10);
+        Character samplee = new Character("Sample", 100, 1.0, 1,new Type(ElementTypes.FIRE), 10, 10);
         samplee.setHealth(50);
         UsableItem potion = new UsableItem("Neww", ItemType.HEAL, 20, null);
         potion.use(samplee);

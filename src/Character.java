@@ -141,7 +141,7 @@ public class Character {
             heldItem.modifyDefense(amount);
         }
         setHealth(health - amount);
-        // TODO (Sprites): animate the hit for the sprites
+        sprite.animateHit();
     }
 
     // =====================================================================

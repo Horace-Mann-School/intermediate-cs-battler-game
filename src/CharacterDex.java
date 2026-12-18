@@ -351,16 +351,10 @@ public class CharacterDex {
 
             // and delete this when Sprite is implemented
             for (String line : ALL_SPRITES[i]) {
-                System.out.println(line);
+                System.out.println(line); } }
             }
 
-    public static void main2(String[] args) {
-        System.out.println("Available Characters:");
-        for (int i = 0; i < ALL_CHARACTERS.length; i++) {
-            Character character = ALL_CHARACTERS[i];
-            System.out.println(character);
-        }
-    }
+        
 
     public static void printSprite (int index){
         for (String line : ALL_SPRITES[index]) {
