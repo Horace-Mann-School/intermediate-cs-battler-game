@@ -10,38 +10,41 @@
  * Test validators. 
  * 
  */
+
 public class Sprite {
-    // TODO (Sprites): instance variables, constructor(s), validators, methods, toString()
-    String [] art;
-   int width;
-    int height;
-    int offsetX;
-    int offsetY;
-    double speed = .1;
-    Screen screen;
 
-    Sprite(String [] art){
-        height = art.length;
-        width = art[0].length();
+    private String[] art;
+    private int width;
+    private int height;
+    private int offsetX;
+    private int offsetY;
+    private Screen screen;
+
+    public Sprite(String[] art) {
         validateArt(art);
-    }
-
-    void setScreen(Screen screen){
-        this.screen = screen;
-    }
-
-    String[] getArt(){
-        return art;
-    }
-  
-    void animateHit(){
-        for (int i = 0; i <= 6; i++){
-            offsetX += speed;
-            if (offsetX >= 1 || offsetX <= 0){
-                speed = -speed;
+        height = art.length;
+        width = 0;
+        for (int i = 0; i < art.length; i++) {
+            if (art[i].length() > width) {
+                width = art[i].length();
             }
-            screen.render();
         }
+        validateSize(width, height);
+    
+        this.art = new String[height];
+        for (int i = 0; i < height; i++) {
+            String row = art[i];
+            while (row.length() < width) {
+                row += " ";
+            }
+            this.art[i] = row;
+        }
+    }
+
+    // getters
+
+    public String[] getArt() {
+        return art;
     }
 
     public int getWidth() {
@@ -52,38 +55,87 @@ public class Sprite {
         return height;
     }
 
-    int getOffsetX(){
+    public int getOffsetX() {
         return offsetX;
     }
 
-    int getOffsetY(){
+    public int getOffsetY() {
         return offsetY;
     }
 
-    void setOffset(int dx, int dy){
-        this.offsetX = dx;
-        this.offsetY = dy;
+    public String toString() {
+        return "Sprite " + width + "x" + height + " at offset (" + offsetX + ", " + offsetY + ")";
     }
 
-    void validateOffset(int dx, int dy){
-    if (dx < 0 || dx + width > Screen.WIDTH) {
-        throw new IllegalArgumentException("offsetX " + dx + " is off the screen");
-    }
-    if (dy < 0 || dy + height > Screen.HEIGHT) {
-        throw new IllegalArgumentException("offsetY " + dy + " is off the screen");
-    }
+
+    public void setOffset(int dx, int dy) {
+        validateOffset(dx, dy);
+        offsetX = dx;
+        offsetY = dy;
     }
 
-    void validateArt(String [] art){
-        if (art == null){
-        throw new IllegalArgumentException("art can't be null!");
-    }
+    public void setScreen(Screen screen) {
+        if (screen == null) {
+            throw new IllegalArgumentException("screen can't be null!");
+        }
+        this.screen = screen;
     }
 
-    void validateSprite(Sprite sprite){
-        if (sprite == null){
-            throw new IllegalArgumentException("art can't be null!");
+
+
+
+    public void animateHit() {
+        for (int i = 0; i < 6; i++) {
+            if (i % 2 == 0) {
+                offsetX = 1;     // shake right
+            } else {
+                offsetX = -1;    // shake left
+            }
+            if (screen != null) {
+                screen.render();
+                Screen.pause(60);
+            }
+        }
+        offsetX = 0;
+        if (screen != null) {
+            screen.render();
         }
     }
 
-      }
+    // Validators
+
+    private void validateArt(String[] art) {
+        if (art == null) {
+            throw new IllegalArgumentException("art can't be null!");
+        }
+        if (art.length == 0) {
+            throw new IllegalArgumentException("art can't have 0 length");
+        }
+        for (int i = 0; i < art.length; i++) {
+            if (art[i] == null) {
+                throw new IllegalArgumentException("row " + i + " of the art is null!");
+            }
+        }
+    }
+
+    private void validateSize(int width, int height) {
+        if (width <= 0 || height <= 0) {
+            throw new IllegalArgumentException("sprite has 0 height or 0 width");
+        }
+        if (height >= Screen.HEIGHT) {
+            throw new IllegalArgumentException("sprite is too tall for the screen!");
+        }
+        if (width >= Screen.WIDTH / 2) {
+            throw new IllegalArgumentException("sprite is too wide for the screen!");
+        }
+    }
+
+    private void validateOffset(int dx, int dy) {
+        if (dx < 0 || dx + width > Screen.WIDTH) {
+            throw new IllegalArgumentException("offsetX " + dx + " is off the screen");
+        }
+        if (dy < 0 || dy + height > Screen.HEIGHT) {
+            throw new IllegalArgumentException("offsetY " + dy + " is off the screen");
+        }
+    }
+}
