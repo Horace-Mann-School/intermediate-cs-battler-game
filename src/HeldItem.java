@@ -30,7 +30,7 @@ public class HeldItem {
     }
 
     public boolean blocksStatus(StatusEffect effect) {
-        if (effect != null && effect == protectsAgainst) {
+        if (effect != null && effect.getType() == protectsAgainst) {
             return true;
         } else {
             return false;

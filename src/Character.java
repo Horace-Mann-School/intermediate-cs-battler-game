@@ -12,12 +12,13 @@ public class Character {
     private Type type; // TODO (Type team): change to Type
     private int attack;
     private int speed;
+    private Sprite sprite;
 
     private Move move1;
     private Move move2;
     private Move move3;
     private StatusEffect status;
-    // TODO (Sprites): sprite
+    
     // TODO (Move team): move1, move2, move3
     // TODO (StatusEffect team): status
     private HeldItem heldItem;
@@ -141,7 +142,11 @@ public class Character {
             heldItem.modifyDefense(amount);
         }
         setHealth(health - amount);
+
         // TODO (Sprites): animate the hit for the sprites
+        if (sprite != null) {
+            sprite.animateHit();
+        }
     }
 
     // =====================================================================
@@ -262,14 +267,22 @@ public class Character {
 
     // ------ Sprite ------
     public Sprite getSprite() {
-        // TODO (Sprites)
-        return null;
+        
+      
+        return sprite;
     }
 
     /** Gives this Character new art. */
-    public void setSprite(Sprite sprite) {
-        // TODO (Sprites): and make sure you validate!
+    public void setSprite(Sprite sprite) {   
+        if (sprite == null) {
+            throw new IllegalArgumentException("Sprite cannot be null");
+        }
+        this.sprite = sprite;
+        
     }
+
+        
+    
 
     // =====================================================================
 
@@ -292,5 +305,11 @@ public class Character {
                 + "|📏HEIGHT:    " + height + "m\t\t\t|\n"
                 + "|🔪ATTACK:    " + attack + "\t\t\t|\n"
                 + "+---------------------------------------+\n";
+    }
+
+    public void setMove(int i, String string, AttackCategories attack2, ElementTypes grass, double d, int j,
+            Object object, int k, Object object2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setMove'");
     }
 }

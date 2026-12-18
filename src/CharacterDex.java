@@ -291,7 +291,7 @@ public class CharacterDex {
             },//fish - viola cafagna - original art
             new String[] {
                     " /\\,,,/\\       *",                                                                     
-                    ">|o x o|<     //",                                                                     
+                    " >|o x o|<     //",                                                                     
                     " '-----'_____//",                                                                      
                     " |  _______ |",                                                                     
                     " '_;_'  '_;_'"
@@ -343,11 +343,9 @@ public class CharacterDex {
         for (int i = 0; i < ALL_CHARACTERS.length; i++) {
             Character character = ALL_CHARACTERS[i];
             System.out.println(character);
-            // TODO: uncomment the next lines when Sprite is implemented...
-            // Sprite sprite = new Sprite(ALL_SPRITES[i]);
-            // character.setSprite(new Sprite(ALL_SPRITES[i]));
-            // System.out.println(character.getSprite());
-
+           Sprite sprite = new Sprite(ALL_SPRITES[i]);
+            character.setSprite(sprite);
+            System.out.println(character.getSprite());
             // and delete this when Sprite is implemented
             for (String line : ALL_SPRITES[i]) {
                 System.out.println(line);
@@ -369,4 +367,5 @@ public class CharacterDex {
             System.out.println(character);
         }
     }
+    
 }

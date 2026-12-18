@@ -13,11 +13,11 @@ public class TestUsableItem {
         check("health stops at 0", sample.getHealth() == 0);
         check("a Character at 0 health is fainted", sample.isFainted());
         // Test 1: a Potion (HEAL, 20) raises health from 50 to 70
-        Character sample = new Character("Sample", 100, 1.0, 1,new Type(ElementTypes.FIRE), 10, 10);
-        samplee.setHealth(50);
+        Character sample1 = new Character("Sample", 100, 1.0, 1,new Type(ElementTypes.FIRE), 10, 10);
+        sample1.setHealth(50);
         UsableItem potion = new UsableItem("Neww", ItemType.HEAL, 20, null);
-        potion.use(samplee);
-        check("potion raises health from 50 to 70", samplee.getHealth() == 70);
+        potion.use(sample1);
+        check("potion raises health from 50 to 70", sample1.getHealth() == 70);
         // Test 2: a Potion used at 95 out of 100 health stops at 100
 
         // Test 3: a Potion used on a fainted Character leaves health at 0
@@ -33,9 +33,21 @@ public class TestUsableItem {
         System.out.println(newone.getAttack());
         check("new one has raised attack", newone.getAttack() == 17);
         // Test 5: the constructor throws an IllegalArgumentException for amount 0
-        UsableItem neww = new UsableItem("neww", ItemType.BUFF, 0, StatType.ATTACK);
+        boolean zeroAmountThrows = false;
+        try {
+            new UsableItem("neww", ItemType.BUFF, 0, StatType.ATTACK);
+        } catch (IllegalArgumentException e) {
+            zeroAmountThrows = true;
+        }
+        check("amount 0 throws IllegalArgumentException", zeroAmountThrows);
         // Test 6: the constructor throws an IllegalArgumentException for a BUFF item with a null stat
-        UsableItem newwy = new UsableItem("neww", ItemType.BUFF, 10, null);
+        boolean nullStatThrows = false;
+        try {
+            new UsableItem("neww", ItemType.BUFF, 10, null);
+        } catch (IllegalArgumentException e) {
+            nullStatThrows = true;
+        }
+        check("BUFF item with null stat throws IllegalArgumentException", nullStatThrows);
         // Test 7: after useItem(1, ...), slot 1 is empty
 
         // Test 8: hasItems() is true with one item left and false after all three are used

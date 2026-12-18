@@ -28,10 +28,13 @@ public class Screen {
     // instead of clearing)
     private static final String CLEAR_CODE = "\033[H\033[2J";
 
+    private static Screen current; // the one and only screen, created by Battle
+
     private final Player player;
     private final Player enemy;
     private final PrintStream terminal; // the real System.out
     private final ArrayList<String> log; // the most recent lines printed
+
 
     /** Sets up the screen and places both fighters' Sprites. */
     public Screen(Player player, Player enemy) {
@@ -41,20 +44,25 @@ public class Screen {
         this.player = player;
         this.enemy = enemy;
         this.log = new ArrayList<String>();
-        // TODO (Sprites): you have to give THIS SCREEN to each sprite so it can make render animations. 
-        // find both sprites by looking at the player.
-        // for example: sprite.setScreen(this);
+        player.getCharacter().getSprite().setScreen(this);
+        enemy.getCharacter().getSprite().setScreen(this);
 
         // From now on, everything printed still goes to the terminal, and a copy of
         // each line is saved to the log.
         this.terminal = System.out;
         System.setOut(new PrintStream(new LogStream(), true));
+
+        Screen.current = this;
+    }
+
+    public static Screen getCurrent() {
+        return current;
     }
 
     /**
      * Clears the terminal and draws both fighters, their stats, and the recent log.
      */
-    public void render() {
+    public final void render() {
         char[][] canvas = new char[HEIGHT][WIDTH];
         for (int row = 0; row < HEIGHT; row++) {
             for (int col = 0; col < WIDTH; col++) {
@@ -64,17 +72,13 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        // TODO (Sprites): fix this to use the actual sprite's width and height instead
-        // of hardcoding it.
-        int SPRITE_WIDTH = 14;
-        int SPRITE_HEIGHT = 6;
+        
         // set the enemy sprite's location at the top right in this file, the player
         // at the bottom left.
-        draw(canvas, enemySprite, WIDTH - SPRITE_WIDTH - 3, 3);
-        draw(canvas, playerSprite, 3, HEIGHT - SPRITE_HEIGHT - 1);
+        draw(canvas, enemySprite, WIDTH - enemySprite.getWidth() - 3, 3);
+        draw(canvas, playerSprite, 3, HEIGHT - playerSprite.getHeight() - 1);
         drawInfo(canvas, enemy, 1, 1);
         drawInfo(canvas, player, WIDTH - INFO_WIDTH - 1, HEIGHT - 4);
-        
 
         StringBuilder frame = new StringBuilder();
         frame.append(CLEAR_CODE);
@@ -106,7 +110,7 @@ public class Screen {
      * Draws a fighter's name, level, type, and HP bar with its top-left at (col,
      * row).
      */
-    private void drawInfo(char[][] canvas, Player owner, int col, int row) {
+    private static void drawInfo(char[][] canvas, Player owner, int col, int row) {
         Character c = owner.getCharacter();
         writeText(canvas, col, row, c.getName() + " (" + owner.getName() + ")  Lv" + c.getLevel());
         writeText(canvas, col, row + 1, "HP:" + c.getHealth() + "/" + c.getMaxHp());
@@ -118,28 +122,24 @@ public class Screen {
      * Copies the picture onto canvas with its top-left corner at (x, y).
      * Spaces are see-through, and any part that falls off the canvas is cut off.
      */
-    
-    static int cycle = 0; // TODO (Sprites): remove cycle when the sprite's offsets are used for more interesting animation
-    private void draw(char[][] canvas, Sprite sprite, int x, int y) {
-        // TODO (Sprites): load the sprite art onto the canvas at (x, y)
-        String[] art = {
-                "LOAD",
-                "SPRITE",
-                "o.o",
-                "HERE" };
+    private static void draw(char[][] canvas, Sprite sprite, int x, int y) {
+        String[] art = sprite.getArt();
+        int left = x + sprite.getOffsetX();
+        int top = y + sprite.getOffsetY();
+
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
                 char c = art[row].charAt(col);
-                int canvasRow = y + cycle + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
-                int canvasCol = x + col;
-                boolean onCanvas = canvasRow >= 0 && canvasRow < canvas.length
-                        && canvasCol >= 0 && canvasCol < canvas[canvasRow].length;
-                if (c != ' ' && onCanvas) {
-                    canvas[canvasRow][canvasCol] = c;
+                if (c != ' ') {
+                    int canvasRow = top + row;
+                    int canvasCol = left + col;
+                    if (canvasRow >= 0 && canvasRow < canvas.length && canvasCol >= 0
+                            && canvasCol < canvas[canvasRow].length) {
+                        canvas[canvasRow][canvasCol] = c;
+                    }
                 }
             }
         }
-        cycle = (cycle + 1) % 3; 
     }
 
     /**
