@@ -185,12 +185,12 @@ public class CharacterDex {
                     "  /  \\",
                     " /    \\ ",
                     " ------"
-            }, //fish - viola cafagna - original art
+            }, // fish - vixola cafagna - original art
             new String[] {
-                    " /\\,,,/\\       *",                                                                     
-                    ">|o x o|<     /",                                                                     
-                    " '-----'_____//",                                                                      
-                    " |  _______ |",                                                                     
+                    " /\\,,,/\\       *",
+                    ">|o x o|<     /",
+                    " '-----'_____//",
+                    " |  _______ |",
                     " '_;_'  '_;_'"
             }, // Caroline Kam
             new String[] { 
@@ -232,7 +232,7 @@ public class CharacterDex {
             "                         "
             
             }
-    };
+        };
 
   public static void assignSprites() {
 

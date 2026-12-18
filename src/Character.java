@@ -17,8 +17,7 @@ public class Character {
     private Move move2;
     private Move move3;
     private StatusEffect status;
-    private HeldItem heldItem;  
-
+    private HeldItem heldItem;
     /** Creates a Character at full health (health starts equal to maxHp). */
     public Character(String name, int maxHp, double height, int level,
             Type type, int attack, int speed) {
@@ -145,19 +144,19 @@ public class Character {
 
     /** Lowers health by amount, never below 0. */
     public void takeDamage(int amount) {
-    Utility.validateNonNegative(amount);
+        Utility.validateNonNegative(amount);
 
-    if (heldItem != null) {
-        amount = heldItem.modifyDefense(amount);
+        if (heldItem != null) {
+            amount = heldItem.modifyDefense(amount);
+        }
+
+        int previousHealth = health;
+        setHealth(health - amount);
+
+        if (health < previousHealth && sprite != null) {
+            sprite.animateHit();
+        }
     }
-
-    int previousHealth = health;
-    setHealth(health - amount);
-
-    if (health < previousHealth && sprite != null) {
-        sprite.animateHit();
-    }
-}
 
     // =====================================================================
     // STUBS: each team replaces the body of its own methods below.
@@ -222,16 +221,19 @@ public class Character {
 
     /** Gives this Character a copy of effect. Returns false if it didn't work. */
     public boolean applyStatus(StatusEffect effect) {
-        // TODO (StatusEffect team)
-        heldItem.blocksStatus(effect);
-       if(status != null){
+    Utility.validateNotNull(effect);
+
+    if (status != null) {
+        return false;
+    }
+
+    if (heldItem != null && heldItem.blocksStatus(effect)) {
         return false;
     }
 
     status = effect;
-
     return true;
-    }
+}
 
     /** Removes this Character's status. */
     public void clearStatus() {
@@ -252,7 +254,7 @@ public class Character {
        boolean canAct = status.onTurnStart(this);
 
        if(status.isExpired()) {
-        System.out.println(name + "is no longer" + status);
+        System.out.println(name + " is no longer affected by " + status.getType() + ".");
 
         clearStatus();
     }
@@ -271,8 +273,6 @@ public class Character {
     public void setHeldItem(HeldItem item) {
         // TODO (HeldItem team)
     }
-
-    // =====================================================================
 
     public String toString() {
         return "\n"
