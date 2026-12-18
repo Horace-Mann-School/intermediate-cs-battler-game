@@ -104,7 +104,7 @@ public class Sprite {
 
     // Validators
 
-    private void validateArt(String[] art) {
+    public void validateArt(String[] art) {
         if (art == null) {
             throw new IllegalArgumentException("art can't be null!");
         }
@@ -118,7 +118,7 @@ public class Sprite {
         }
     }
 
-    private void validateSize(int width, int height) {
+    public void validateSize(int width, int height) {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("sprite has 0 height or 0 width");
         }
@@ -130,7 +130,7 @@ public class Sprite {
         }
     }
 
-    private void validateOffset(int dx, int dy) {
+    public void validateOffset(int dx, int dy) {
         if (dx < 0 || dx + width > Screen.WIDTH) {
             throw new IllegalArgumentException("offsetX " + dx + " is off the screen");
         }
