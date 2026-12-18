@@ -81,9 +81,6 @@ public class Sprite {
         this.screen = screen;
     }
 
-
-
-
     public void animateHit() {
         for (int i = 0; i < 6; i++) {
             if (i % 2 == 0) {
@@ -127,6 +124,9 @@ public class Sprite {
         }
         if (width >= Screen.WIDTH / 2) {
             throw new IllegalArgumentException("sprite is too wide for the screen!");
+        }
+        if (height != art.length || width != art[0].length()){
+            throw new IllegalArgumentException("the art size does not match the sprite");
         }
     }
 
