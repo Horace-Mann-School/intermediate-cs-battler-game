@@ -125,8 +125,17 @@ public class Sprite {
         if (width >= Screen.WIDTH / 2) {
             throw new IllegalArgumentException("sprite is too wide for the screen!");
         }
-        if (height != art.length || width != art[0].length()){
-            throw new IllegalArgumentException("the art size does not match the sprite");
+        //tests the art and sprite match
+    }
+
+    public void validateMatch(String art[],int height, int width){
+        if (art.length != height) {
+        throw new IllegalArgumentException("height does not match!");
+    }
+        for (int i = 0; i < art.length; i++) {
+        if (art[i].length() != width) {
+            throw new IllegalArgumentException("width does not match!");
+        }
         }
     }
 

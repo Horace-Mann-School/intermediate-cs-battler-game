@@ -367,7 +367,7 @@ classDiagram
         +getWidth() int
         +getHeight() int
         +setOffset(dx: int, dy: int) void
-        +animateHit() void
+        +animateHit() voide
     }
 
     class Screen {

@@ -123,8 +123,8 @@ public class Screen {
         for (int row = 0; row < art.length; row++) {
             for (int col = 0; col < art[row].length(); col++) {
                 char c = art[row].charAt(col);
-                int canvasRow = y + sprite.offsetY + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
-                int canvasCol = x + col + sprite.offsetX;
+                int canvasRow = y + sprite.getOffsetY() + row; // TODO (Sprites): add the sprite's offsetX and offsetY to x and y
+                int canvasCol = x + col + sprite.getOffsetX();
                 boolean onCanvas = canvasRow >= 0 && canvasRow < canvas.length
                         && canvasCol >= 0 && canvasCol < canvas[canvasRow].length;
                 if (c != ' ' && onCanvas) {
