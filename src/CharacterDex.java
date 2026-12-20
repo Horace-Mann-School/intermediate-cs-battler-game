@@ -1,5 +1,3 @@
-import java.nio.file.WatchService;
-
 public class CharacterDex {
     /* A collection of all available Characters in the game. */
     public static final Character[] ALL_CHARACTERS = {
